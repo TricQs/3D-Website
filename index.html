@@ -24,7 +24,7 @@
               bg: "#EAEAE8",
               vignette: "#D2D2CF",
               ink: "#181818",
-              slate: "#6E6E6A",
+              slate: "#4E4E4A",
               platter: "#B8B9B4",
               coral: "#E05A3A"
             }
@@ -53,49 +53,59 @@
   <!-- ====================================================================
        1. TOP MINIMALIST SWISS EDITORIAL HUD NAVIGATION BAR
        ==================================================================== -->
-  <header class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-5 md:px-9 h-16 border-b border-[#181818]/10 bg-[#EAEAE8]/85 backdrop-blur-md">
+  <header id="main-studio-header" class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 sm:px-6 md:px-9 h-16 border-b /15 bg-[#EAEAE8]/95 backdrop-blur-md shadow-[0_1px_12px_rgba(24,24,24,0.04)]">
     <!-- Top-Left: DISC ARCHIVE + Category Filters -->
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-3.5 shrink-0">
       <button
         type="button"
         id="nav-brand-btn"
-        class="font-mono text-xs md:text-[13px] font-semibold tracking-[0.18em] uppercase text-[#181818] hover:text-[#E05A3A] transition-colors flex items-center gap-2"
+        class="font-mono text-xs md:text-[13px] font-bold tracking-[0.18em] uppercase text-[#181818] hover:text-[#E05A3A] transition-colors flex items-center gap-2 whitespace-nowrap"
       >
+        <span class="inline-block w-2 h-2 rounded-full bg-[#181818]" aria-hidden="true"></span>
         <span>DISC ARCHIVE</span>
-        <span class="text-[10px] text-[#6E6E6A] font-normal hidden sm:inline">/ ANIME RATING</span>
+        <span class="text-[11px] text-[#4E4E4A] font-medium hidden xl:inline">/ ANIME RATING</span>
       </button>
 
-      <div class="hidden lg:flex items-center gap-1 pl-3 border-l border-[#181818]/15 font-mono text-[11px]" id="category-tabs">
-        <button type="button" data-cat="all" class="cat-pill active px-2.5 py-1 uppercase tracking-wider">ALL (26)</button>
-        <button type="button" data-cat="TV Series" class="cat-pill px-2.5 py-1 uppercase tracking-wider">SERIES (22)</button>
-        <button type="button" data-cat="Movie" class="cat-pill px-2.5 py-1 uppercase tracking-wider">FILMS (4)</button>
-        <button type="button" data-cat="watching" class="cat-pill px-2.5 py-1 uppercase tracking-wider">ON-GOING (2)</button>
+      <div class="hidden lg:flex items-center gap-1 pl-3.5 border-l border-[#181818]/15 font-mono text-[11px]" id="category-tabs">
+        <button type="button" data-cat="all" class="cat-pill active px-2.5 py-1.5 uppercase tracking-wider">ALL (26)</button>
+        <button type="button" data-cat="TV Series" class="cat-pill px-2.5 py-1.5 uppercase tracking-wider">SERIES (22)</button>
+        <button type="button" data-cat="Movie" class="cat-pill px-2.5 py-1.5 uppercase tracking-wider">FILMS (4)</button>
+        <button type="button" data-cat="watching" class="cat-pill px-2.5 py-1.5 uppercase tracking-wider">ON-GOING (2)</button>
       </div>
     </div>
 
-    <!-- Top-Center: Coral dot (●) + ON THE PLATTER — ANM-001 YAMADA-KUN -->
-    <div class="hidden md:flex items-center gap-2.5 font-mono text-[11px] lg:text-xs tracking-[0.14em] uppercase">
-      <span class="inline-block w-2 h-2 rounded-full bg-[#E05A3A] animate-pulse" aria-hidden="true"></span>
-      <span class="text-[#6E6E6A]">ON THE PLATTER</span>
-      <span class="text-[#6E6E6A]">—</span>
-      <span id="hud-platter-title" class="font-semibold text-[#181818]">ANM-001 YAMADA-KUN</span>
-      <span id="hud-platter-score" class="px-1.5 py-0.5 text-[10px] bg-[#181818]/10 text-[#181818] font-semibold">★ 8.0</span>
+    <!-- Top-Center: Coral dot (●) + ON THE PLATTER — ACTIVE RELEASE -->
+    <div class="hidden md:flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase whitespace-nowrap min-w-0 px-3">
+      <span class="inline-block w-2 h-2 rounded-full bg-[#E05A3A] animate-pulse shrink-0" aria-hidden="true"></span>
+      <span class="text-[#52524E] hidden xl:inline">ON THE PLATTER —</span>
+      <span id="hud-platter-title" class="font-bold text-[#181818] truncate max-w-[200px] lg:max-w-[270px]">ANM-007 YOUR NAME. (2016)</span>
+      <span id="hud-platter-score" class="px-2 py-0.5 rounded-[2px] text-[10px] /15 text-[#181818] font-bold shrink-0 tabular-nums">★ 9.3</span>
     </div>
 
     <!-- Top-Right: Navigation Links (Releases, Artists, Radio) -->
-    <nav class="flex items-center gap-5 md:gap-7 text-xs md:text-[13px] font-medium tracking-tight shrink-0">
-      <button type="button" id="nav-releases-btn" class="hud-nav-link py-1 transition-colors hover:text-[#E05A3A]">
+    <nav class="flex items-center gap-4 sm:gap-6 md:gap-7 text-[13px] font-medium tracking-tight shrink-0">
+      <button type="button" id="nav-releases-btn" class="hud-nav-link py-1.5 transition-colors hover:text-[#E05A3A]">
         Releases
       </button>
-      <button type="button" id="nav-artists-btn" class="hud-nav-link py-1 transition-colors hover:text-[#E05A3A]">
+      <button type="button" id="nav-artists-btn" class="hud-nav-link py-1.5 transition-colors hover:text-[#E05A3A]">
         Artists
       </button>
-      <button type="button" id="nav-radio-btn" class="hud-nav-link inline-flex items-center gap-1.5 py-1 text-[#E05A3A] font-semibold transition-colors hover:text-[#E05A3A]">
+      <button type="button" id="nav-radio-btn" class="hud-nav-link inline-flex items-center gap-1.5 py-1.5 text-[#E05A3A] font-semibold transition-colors hover:text-[#E05A3A]">
         <span id="radio-status-dot" class="w-1.5 h-1.5 rounded-full bg-[#E05A3A] animate-ping"></span>
         <span>Radio</span>
       </button>
     </nav>
   </header>
+
+  <!-- Mobile & Tablet Compact Category Filter Bar (Below 1024px) -->
+  <div id="mobile-category-bar" class="lg:hidden fixed top-[68px] left-0 right-0 z-[25] flex justify-center px-3 pointer-events-none">
+    <div id="mobile-category-tabs" class="pointer-events-auto inline-flex items-center gap-1 p-1 /95 backdrop-blur-md border border-[#181818]/15 rounded-sm shadow-sm font-mono text-[10px]">
+      <button type="button" data-cat="all" class="cat-pill active px-2.5 py-1 uppercase tracking-wider">ALL</button>
+      <button type="button" data-cat="TV Series" class="cat-pill px-2.5 py-1 uppercase tracking-wider">SERIES</button>
+      <button type="button" data-cat="Movie" class="cat-pill px-2.5 py-1 uppercase tracking-wider">FILMS</button>
+      <button type="button" data-cat="watching" class="cat-pill px-2.5 py-1 uppercase tracking-wider">ON-GOING</button>
+    </div>
+  </div>
 
   <!-- ====================================================================
        2. CORE 3D SCENE & TURNTABLE PLATTER STAGE
@@ -104,86 +114,120 @@
     <!-- Three.js WebGL Mount Container -->
     <div id="three-canvas-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
 
-    <!-- Top-Left Editorial Shelf Slot & Score Counter -->
-    <div class="pointer-events-none fixed top-20 left-5 md:left-9 z-20 hidden sm:flex flex-col gap-1 font-mono text-[11px] uppercase tracking-widest text-[#6E6E6A]">
-      <div>
-        SHELF SLOT <span id="hud-slot-index" class="text-[#181818] font-semibold">01</span> /
-        <span id="hud-slot-total">26</span>
+    <!-- Top-Left Editorial Shelf Slot, Progress Bar & Score Counter -->
+    <div class="pointer-events-none fixed top-20 left-5 md:left-9 z-20 hidden lg:flex flex-col gap-1.5 px-3.5 py-2.5 rounded-[3px] bg-[#EAEAE8]/85 backdrop-blur-sm border border-[#181818]/10 shadow-sm font-mono text-[11px] uppercase tracking-[0.14em] text-[#4E4E4A]">
+      <div class="flex items-center gap-2 tabular-nums">
+        <span>SLOT</span>
+        <span class="text-[#181818] font-bold">
+          <span id="hud-slot-index">07</span> / <span id="hud-slot-total">26</span>
+        </span>
       </div>
-      <div class="flex items-center gap-2">
-        <span>PERSONAL SCORE:</span>
-        <span id="hud-corner-score" class="text-[#181818] font-bold">★ 8.0 / 10</span>
+      <div class="w-40 h-[2px] /15 overflow-hidden rounded-full">
+        <div id="hud-slot-progress" class="h-full bg-[#E05A3A] transition-all duration-300 ease-out" style="width: 24%;"></div>
       </div>
-      <div id="hud-ongoing-badge" class="text-[#E05A3A] font-semibold hidden"></div>
+      <div class="flex items-center gap-2 pt-0.5">
+        <span>SCORE:</span>
+        <span id="hud-corner-score" class="text-[#181818] font-bold">★ 9.3 / 10</span>
+      </div>
+      <div id="hud-ongoing-badge" class="text-[#E05A3A] font-bold hidden"></div>
+      <div id="hud-controls-hint" class="pt-1 text-[10px] tracking-[0.12em] text-[#5C5C57] transition-opacity duration-700 opacity-90">
+        DRAG / SCROLL / ← → • ENTER TO OPEN
+      </div>
+    </div>
+
+    <!-- Floating Side-Spine Hover Preview Pill (Appears when hovering an inactive lifted side sleeve) -->
+    <div
+      id="spine-hover-pill"
+      class="pointer-events-none fixed top-[106px] lg:top-20 left-1/2 z-[25] hidden items-center gap-3 px-3.5 py-2 bg-[#181818]/95 text-[#FAF9F6] border border-white/15 rounded-[3px] shadow-xl max-w-[90vw] animate-pillPop"
+    >
+      <img id="spine-hover-img" alt="Hover Cover" class="w-6 h-8 object-cover rounded-[1px] border border-white/20 shrink-0" />
+      <div class="flex flex-col leading-tight min-w-0">
+        <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#E05A3A] font-bold">
+          <span>CLICK TO VIEW</span>
+          <span class="text-white/40">•</span>
+          <span id="spine-hover-meta" class="text-[#D8D8D4]">ANM-001 (2006)</span>
+        </div>
+        <div id="spine-hover-title" class="text-xs sm:text-[13px] font-bold text-white truncate max-w-[230px] sm:max-w-[300px]">
+          The Familiar of Zero
+        </div>
+      </div>
+      <span id="spine-hover-score" class="px-2 py-0.5 bg-[#E05A3A] text-white font-mono text-[11px] font-bold rounded-[2px] shrink-0 tabular-nums">
+        ★ 9.2
+      </span>
     </div>
 
     <!-- Floating Radio Mode Live Status Bar (ON by Default, High Contrast, Plays Active Disc's Official OST!) -->
     <div
       id="radio-live-banner"
-      class="fixed top-20 right-5 md:right-9 z-20 flex items-center gap-3 px-4 py-2.5 bg-[#181818] text-[#FAF9F6] border border-[#181818] font-mono text-[10px] md:text-[11px] uppercase tracking-wider shadow-xl"
+      class="fixed top-[108px] lg:top-20 right-4 sm:right-5 md:right-9 z-20 flex items-center gap-3 px-3.5 sm:px-4 py-2.5 bg-[#181818] text-[#FAF9F6] border border-white/10 rounded-[3px] font-mono text-[10px] md:text-[11px] uppercase tracking-wider shadow-[0_12px_32px_rgba(0,0,0,0.22)]"
     >
-      <span class="w-2 h-2 rounded-full bg-[#E05A3A] animate-pulse shrink-0"></span>
-      <div class="flex flex-col leading-tight max-w-[200px] sm:max-w-[260px]">
-        <span id="radio-banner-text" class="truncate font-bold text-[#FFFFFF]">NOW PLAYING: ♪ ZENZENZENSE</span>
-        <span id="radio-banner-sub" class="text-[9px] text-[#D2D2CF] truncate">RADWIMPS • YOUR NAME.</span>
+      <span id="radio-eq-bars" class="eq-bars shrink-0" aria-hidden="true">
+        <span class="eq-bar eq-bar-1"></span>
+        <span class="eq-bar eq-bar-2"></span>
+        <span class="eq-bar eq-bar-3"></span>
+        <span class="eq-bar eq-bar-4"></span>
+      </span>
+      <div class="flex flex-col leading-tight max-w-[175px] sm:max-w-[240px]">
+        <span id="radio-banner-text" class="truncate font-bold text-[#FFFFFF]">♪ ZENZENZENSE</span>
+        <span id="radio-banner-sub" class="text-[10px] text-[#D8D8D4] truncate mt-0.5">RADWIMPS • YOUR NAME.</span>
       </div>
       <button
         type="button"
         id="radio-mute-btn"
-        class="px-2.5 py-1 bg-[#E05A3A] hover:bg-[#FFFFFF] hover:text-[#181818] text-[#FFFFFF] font-bold text-[10px] transition-colors shrink-0"
+        class="px-2.5 py-1.5 rounded-[2px] bg-[#E05A3A] hover:bg-[#FFFFFF] hover:text-[#181818] text-[#FFFFFF] font-bold text-[10px] tracking-widest transition-all active:scale-95 shrink-0"
       >
         MUTE
       </button>
     </div>
 
     <!-- ====================================================================
-         3. CLEAN FLOATING EDITORIAL RELEASE CAPTION & FLANKING 40PX CONTROLS
+         3. CLEAN FLOATING EDITORIAL RELEASE CAPTION & FLANKING CONTROLS
          ==================================================================== -->
     <section
       id="stage-caption-section"
       aria-label="Active Release Caption and Controls"
-      class="pointer-events-none fixed bottom-[88px] md:bottom-[94px] left-0 right-0 z-20 flex items-center justify-center px-4 transition-all duration-300"
+      class="pointer-events-none fixed bottom-[86px] md:bottom-[92px] left-0 right-0 z-20 flex items-center justify-center px-4 transition-all duration-300"
     >
-      <div class="pointer-events-auto flex items-center justify-between w-full max-w-2xl gap-4 md:gap-8">
+      <div class="pointer-events-auto flex items-center justify-between w-full max-w-2xl gap-3 sm:gap-5 md:gap-8">
         <button
           type="button"
           id="prev-sleeve-btn"
           aria-label="Previous Release"
-          class="w-10 h-10 rounded-full border border-[#181818]/40 flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#EAEAE8] disabled:opacity-25 disabled:pointer-events-none transition-all shrink-0"
+          class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EAEAE8]/75 backdrop-blur-sm border border-[#181818]/35 shadow-sm flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 shrink-0"
         >
-          <span class="text-base leading-none">←</span>
+          <span class="text-base leading-none font-medium">←</span>
         </button>
 
         <!-- Pure Floating Swiss Editorial Typography (Zero Box, Animated via GSAP!) -->
         <div
           id="center-caption-trigger"
-          class="flex flex-col items-center text-center cursor-pointer group overflow-hidden py-1"
+          class="flex flex-col items-center text-center cursor-pointer group overflow-hidden py-1 min-w-0"
           title="Click active cover or disc to dive through the spindle hole"
         >
-          <div class="caption-anim-line flex items-center gap-2 font-mono text-[11px] md:text-xs tracking-[0.16em] uppercase text-[#2A2A27] font-semibold">
+          <div class="caption-anim-line flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] md:text-xs tracking-[0.15em] uppercase text-[#242421] font-semibold" style="text-shadow: 0 1px 12px rgba(234,234,232,0.95)">
             <span class="inline-block w-2 h-2 rounded-full bg-[#E05A3A]"></span>
             <span id="caption-catalog-genre">ANM-007 — ROMANCE / SUPERNATURAL</span>
-            <span id="caption-rating-tag" class="text-[#E05A3A] font-bold">★ 9.3</span>
+            <span id="caption-rating-tag" class="text-[#E05A3A] font-bold tabular-nums">★ 9.3</span>
           </div>
 
           <h1
             id="caption-main-title"
-            class="caption-anim-line mt-0.5 text-2xl sm:text-3xl md:text-[34px] font-bold tracking-tight text-[#111111] group-hover:text-[#E05A3A] transition-colors line-clamp-1 leading-tight"
-            style="text-shadow: 0 1px 14px rgba(234,234,232,0.9)"
+            class="caption-anim-line mt-0.5 text-2xl sm:text-3xl md:text-[35px] font-extrabold tracking-tight text-[#111111] group-hover:text-[#E05A3A] transition-colors line-clamp-1 leading-tight"
+            style="text-shadow: 0 2px 16px rgba(234,234,232,0.95)"
           >
             Your Name.
           </h1>
 
           <p
             id="caption-subtitle"
-            class="caption-anim-line mt-0.5 text-xs sm:text-[13px] text-[#4A4A46] font-medium line-clamp-1"
-            style="text-shadow: 0 1px 10px rgba(234,234,232,0.9)"
+            class="caption-anim-line mt-0.5 text-xs sm:text-[13.5px] text-[#3B3B37] font-medium line-clamp-1"
+            style="text-shadow: 0 1px 12px rgba(234,234,232,0.95)"
           >
             Kimi no Na wa. • ♪ RADWIMPS, 2016
           </p>
 
-          <span class="caption-anim-line mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#5B5B56] group-hover:text-[#E05A3A] font-semibold transition-colors">
-            [ CLICK COVER OR DISC TO DIVE IN ↗ ]
+          <span class="caption-anim-line mt-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#4E4E4A] group-hover:text-[#E05A3A] font-semibold transition-colors" style="text-shadow: 0 1px 10px rgba(234,234,232,0.95)">
+            [ CLICK COVER OR DISC TO OPEN DOSSIER ↗ ]
           </span>
         </div>
 
@@ -191,9 +235,9 @@
           type="button"
           id="next-sleeve-btn"
           aria-label="Next Release"
-          class="w-10 h-10 rounded-full border border-[#181818]/40 flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#EAEAE8] disabled:opacity-25 disabled:pointer-events-none transition-all shrink-0"
+          class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EAEAE8]/75 backdrop-blur-sm border border-[#181818]/35 shadow-sm flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 shrink-0"
         >
-          <span class="text-base leading-none">→</span>
+          <span class="text-base leading-none font-medium">→</span>
         </button>
       </div>
     </section>
@@ -201,7 +245,7 @@
     <!-- ====================================================================
          4. BOTTOM INTERACTIVE YEAR WAVEFORM TIMELINE
          ==================================================================== -->
-    <footer class="fixed bottom-0 left-0 right-0 z-20 h-20 px-4 md:px-10 pb-3 pt-2 bg-gradient-to-t from-[#D2D2CF]/90 via-[#EAEAE8]/75 to-transparent backdrop-blur-[2px] flex flex-col justify-end">
+    <footer class="fixed bottom-0 left-0 right-0 z-20 h-[80px] px-4 md:px-10 pb-2.5 pt-1.5 bg-gradient-to-t from-[#CFCFCC]/95 /90 to-transparent backdrop-blur-[2px] flex flex-col justify-end">
       <div id="timeline-scrubber" class="relative w-full h-14 cursor-ew-resize flex flex-col justify-end select-none">
         <!-- Coral Needle Indicator Aligned to Active Release's Year -->
         <div
@@ -212,21 +256,21 @@
           <div class="relative -translate-x-1/2 flex flex-col items-center">
             <div
               id="timeline-needle-label"
-              class="px-1.5 py-0.5 bg-[#E05A3A] text-[#FAF9F6] font-mono text-[10px] font-bold tracking-wider shadow-sm"
+              class="px-2 py-0.5 rounded-[2px] bg-[#E05A3A] text-[#FFFFFF] font-mono text-[10.5px] font-bold tracking-wider shadow-md tabular-nums"
             >
-              2015
+              2016
             </div>
             <div class="w-[2px] h-8 bg-[#E05A3A]"></div>
           </div>
         </div>
 
         <!-- Dense Vertical Tick Marks of Varying Heights -->
-        <div id="timeline-ticks-row" class="w-full flex items-end justify-between h-7 px-1 border-b border-[#181818]/20"></div>
+        <div id="timeline-ticks-row" class="w-full flex items-end justify-between h-6 px-1 border-b border-[#181818]/25"></div>
 
         <!-- Year Labels Row -->
         <div
           id="timeline-years-row"
-          class="w-full flex items-center justify-between pt-1.5 font-mono text-[10px] md:text-[11px] tracking-wider uppercase text-[#6E6E6A]"
+          class="w-full flex items-center justify-between pt-1.5 font-mono text-[10px] md:text-[11px] tracking-wider uppercase text-[#4E4E4A] tabular-nums"
         ></div>
       </div>
     </footer>
@@ -238,7 +282,7 @@
   <section
     id="release-detail-view"
     aria-label="Anime Release Detail View"
-    class="fixed inset-0 z-40 pt-16 overflow-y-auto bg-[#EAEAE8]/95 backdrop-blur-md hidden"
+    class="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-[#EAEAE8] hidden"
   >
     <!-- NEXT / PREV SPINNING VINYL BOUNCE TRANSITION OVERLAY (PURE GLOSSY BLACK VINYL, NO 20% VIDEO!) -->
     <div id="detail-vinyl-bounce-layer" class="pointer-events-none fixed inset-0 z-50 hidden items-center justify-center">
@@ -249,7 +293,7 @@
           <div class="absolute inset-12 rounded-full border border-white/10"></div>
           <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-[3px] border-[#E05A3A] flex items-center justify-center bg-[#181818]">
             <img id="detail-bounce-img" alt="Vinyl Label" class="w-full h-full object-cover opacity-85" />
-            <div class="absolute inset-0 bg-[#141413]/35 flex flex-col items-center justify-between py-2.5 text-center font-mono text-[9px] sm:text-[10px] font-bold text-white">
+            <div class="absolute inset-0 bg-[#141413]/40 flex flex-col items-center justify-between py-2.5 text-center font-mono text-[9px] sm:text-[10px] font-bold text-white">
               <span id="detail-bounce-code">ANM-007</span>
               <span id="detail-bounce-title" class="truncate max-w-[90%]">YOUR NAME.</span>
             </div>
@@ -259,43 +303,45 @@
       </div>
     </div>
 
-    <div id="detail-inner-content" class="max-w-6xl mx-auto px-5 md:px-10 py-8 md:py-12">
-      <!-- Top Bar with "← Back to Shelf" Button -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#181818]/15">
+    <!-- Sticky Action Sub-Header -->
+    <div class="sticky top-0 z-20 bg-[#EAEAE8]/95 backdrop-blur-md border-b /15">
+      <div class="max-w-6xl mx-auto px-5 md:px-10 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           id="back-to-shelf-btn"
-          class="inline-flex items-center gap-2.5 px-4 py-2 border border-[#181818] bg-[#181818] text-[#EAEAE8] hover:bg-[#E05A3A] hover:border-[#E05A3A] font-mono text-xs uppercase tracking-[0.15em] transition-colors"
+          class="inline-flex items-center gap-2.5 px-4 py-2 rounded-[2px] border border-[#181818] bg-[#181818] text-[#FAF9F6] hover:bg-[#E05A3A] hover:border-[#E05A3A] font-mono text-xs uppercase tracking-[0.15em] transition-all shadow-sm active:scale-95"
         >
           <span>←</span>
           <span>Back to Shelf</span>
         </button>
 
-        <div class="flex items-center gap-3 font-mono text-xs uppercase tracking-widest">
-          <span id="detail-catalog-badge" class="px-2.5 py-1 border border-[#181818]/25 text-[#181818] font-semibold">
-            ANM-001
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wider">
+          <span id="detail-catalog-badge" class="px-2.5 py-1 rounded-[2px] bg-white/75 border border-[#181818]/20 text-[#181818] font-bold tabular-nums">
+            ANM-007 • 2016
           </span>
-          <span id="detail-score-badge" class="px-2.5 py-1 bg-[#E05A3A] text-white font-bold">
-            PERSONAL RATING: ★ 8.0 / 10
+          <span id="detail-score-badge" class="px-2.5 py-1 rounded-[2px] bg-[#E05A3A] text-white font-bold shadow-sm tabular-nums">
+            PERSONAL RATING: ★ 9.3 / 10
           </span>
-          <span id="detail-ongoing-pill" class="px-2.5 py-1 bg-[#181818] text-[#EAEAE8] hidden"></span>
+          <span id="detail-ongoing-pill" class="px-2.5 py-1 rounded-[2px] bg-[#181818] text-[#FAF9F6] font-semibold hidden"></span>
         </div>
 
         <div class="flex items-center gap-2 font-mono text-xs">
-          <button type="button" id="detail-prev-btn" class="px-3 py-1.5 border border-[#181818]/25 hover:border-[#181818]">
+          <button type="button" id="detail-prev-btn" class="px-3.5 py-1.5 rounded-[2px] bg-white/60 border border-[#181818]/25 text-[#181818] font-semibold hover:bg-[#181818] hover:text-[#FAF9F6] hover:border-[#181818] transition-all active:scale-95">
             ← PREV
           </button>
-          <button type="button" id="detail-next-btn" class="px-3 py-1.5 border border-[#181818]/25 hover:border-[#181818]">
+          <button type="button" id="detail-next-btn" class="px-3.5 py-1.5 rounded-[2px] bg-white/60 border border-[#181818]/25 text-[#181818] font-semibold hover:bg-[#181818] hover:text-[#FAF9F6] hover:border-[#181818] transition-all active:scale-95">
             NEXT →
           </button>
         </div>
       </div>
+    </div>
 
+    <div id="detail-inner-content" class="max-w-6xl mx-auto px-5 md:px-10 py-8 md:py-10">
       <!-- Two-Column Swiss Editorial Dossier -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 pt-8">
-        <!-- Left Column (5 Cols): Procedural Sleeve / Key Visual / Trailer + Rating Breakdown -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-11">
+        <!-- Left Column (5 Cols): Key Visual / Trailer + Rating Breakdown -->
         <div class="lg:col-span-5 flex flex-col gap-6">
-          <div class="flex items-center border-b border-[#181818]/15 font-mono text-[11px] uppercase tracking-wider">
+          <div class="flex items-center border-b border-[#181818]/15 font-mono text-xs uppercase tracking-wider">
             <button type="button" data-detail-tab="visual" class="detail-media-tab active px-4 py-2.5 border-b-2 border-[#E05A3A] text-[#181818] font-bold">
               Official Key Visual
             </button>
@@ -304,16 +350,24 @@
             </button>
           </div>
 
-          <div id="detail-media-box" class="relative w-full aspect-square bg-[#181818] overflow-hidden border border-[#181818]/20 shadow-lg transition-all duration-300">
-            <div id="detail-visual-wrap" class="w-full h-full relative bg-[#181818] group cursor-pointer">
-              <img id="detail-visual-img" alt="Official Anime Key Visual" class="w-full h-full object-cover object-top" />
-              <div class="absolute inset-0 bg-[#181818]/0 group-hover:bg-[#181818]/45 flex items-center justify-center transition-all">
-                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-5 py-2.5 bg-[#E05A3A] text-white font-mono text-xs font-bold uppercase tracking-widest shadow-lg">
+          <div id="detail-media-box" class="relative w-full rounded-[3px] aspect-square bg-[#141413] overflow-hidden border border-[#181818]/20 shadow-[0_18px_42px_rgba(24,24,24,0.16)] transition-all duration-300">
+            <div id="detail-visual-wrap" class="w-full h-full relative bg-[#181818] group cursor-pointer animate-fadeIn">
+              <img id="detail-visual-img" alt="Official Anime Key Visual" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+              <div class="absolute inset-0 bg-[#181818]/0 group-hover:/50 flex items-center justify-center transition-all">
+                <span class="opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 px-5 py-2.5 rounded-[2px] bg-[#E05A3A] text-white font-mono text-xs font-bold uppercase tracking-widest shadow-xl">
                   ▶ PLAY OFFICIAL TRAILER / OP
                 </span>
               </div>
+              <div class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-[2px] bg-[#141413]/85 backdrop-blur-sm text-white font-mono text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1.5 border border-white/15">
+                <span class="text-[#E05A3A]">▶</span>
+                <span>TRAILER READY</span>
+              </div>
+              <div class="pointer-events-none absolute bottom-3 left-3 right-3 px-3 py-2 rounded-[2px] /90 backdrop-blur-sm text-[#FAF9F6] font-mono text-[11px] uppercase tracking-wider flex justify-between gap-2 border border-white/10">
+                <span id="detail-cover-romaji" class="truncate font-medium">Kimi no Na wa.</span>
+                <span id="detail-cover-studio" class="shrink-0 text-[#D8D8D4] font-semibold">CoMix Wave Films</span>
+              </div>
             </div>
-            <div id="detail-trailer-wrap" class="w-full h-full hidden bg-[#111110] flex items-center justify-center">
+            <div id="detail-trailer-wrap" class="w-full h-full hidden bg-[#111110] flex items-center justify-center animate-fadeIn">
               <iframe
                 id="detail-yt-iframe"
                 title="Anime Trailer / OP"
@@ -324,76 +378,89 @@
               ></iframe>
             </div>
           </div>
-          <div id="detail-yt-external-bar" class="hidden items-center justify-between font-mono text-[11px] text-[#6E6E6A] -mt-3">
+          <div id="detail-yt-external-bar" class="hidden items-center justify-between font-mono text-xs text-[#4E4E4A] -mt-2">
             <span>OFFICIAL PV / OPENING STREAM</span>
-            <a id="detail-yt-external-link" href="#" target="_blank" rel="noopener noreferrer" class="text-[#181818] hover:text-[#E05A3A] font-semibold underline underline-offset-4">OPEN ON YOUTUBE ↗</a>
+            <a id="detail-yt-external-link" href="#" target="_blank" rel="noopener noreferrer" class="text-[#181818] hover:text-[#E05A3A] font-bold underline underline-offset-4">OPEN ON YOUTUBE ↗</a>
           </div>
 
           <!-- Personal Rating Breakdown Card -->
-          <div class="p-5 border border-[#181818]/15 bg-[#EAEAE8]/60">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#181818]/15">
-              <span class="font-mono text-xs uppercase tracking-widest text-[#6E6E6A]">ANIME RATING AUDIT</span>
-              <span id="detail-audit-score" class="font-mono text-sm font-bold text-[#181818]">★ 8.0 / 10</span>
+          <div class="p-5 rounded-[3px] border border-[#181818]/15 bg-white/65 shadow-sm">
+            <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b /15">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#181818]">RATING AUDIT</span>
+                <span id="detail-tier-badge" class="px-2 py-0.5 rounded-[2px] font-mono text-[10px] font-bold tracking-wider bg-[#181818] text-white">ESSENTIAL</span>
+              </div>
+              <span id="detail-audit-score" class="font-mono text-sm font-extrabold text-[#181818] tabular-nums">★ 9.3 / 10</span>
             </div>
-            <div id="detail-rating-bars" class="space-y-3"></div>
+            <div id="detail-rating-bars" class="space-y-3.5"></div>
           </div>
         </div>
 
-        <!-- Right Column (7 Cols): Title, Synopsis, Playable Web Audio Synth Tracklist & Credits -->
-        <div class="lg:col-span-7 flex flex-col justify-between gap-8">
+        <!-- Right Column (7 Cols): Banner, Title, Synopsis, Playable Tracklist & Credits -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-7">
           <div>
-            <div class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#E05A3A]">
-              <span>●</span>
-              <span id="detail-genres">ROMANCE / COMEDY</span>
-              <span class="text-[#6E6E6A]">—</span>
-              <span id="detail-year-bpm" class="text-[#181818]">2015 • 138 BPM • F MAJOR</span>
+            <!-- High-Legibility Wide Anime Banner with Dark Glass Badge -->
+            <div id="detail-banner-wrap" class="mb-5 w-full h-32 sm:h-40 rounded-[3px] overflow-hidden border border-[#181818]/15 relative shadow-sm group bg-[#181818] hidden">
+              <img id="detail-banner-img" alt="Official Anime Wallpaper" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#111110]/80 via-[#111110]/20 to-transparent"></div>
+              <div class="absolute bottom-3 left-3.5 inline-flex items-center gap-2 px-3 py-1 rounded-[2px] /90 backdrop-blur-sm border border-white/15 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E05A3A]"></span>
+                <span id="detail-banner-badge">ANM-007 — CoMix Wave Films (2016)</span>
+              </div>
             </div>
 
-            <h1 id="detail-title-en" class="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#181818]">
-              Yamada-kun and the Seven Witches
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#E05A3A] font-semibold">
+              <span>●</span>
+              <span id="detail-genres">ROMANCE / SUPERNATURAL</span>
+              <span class="text-[#6E6E6A]">—</span>
+              <span id="detail-year-bpm" class="text-[#3E3E3A]">2016 • 190 BPM • B MAJOR</span>
+            </div>
+
+            <h1 id="detail-title-en" class="mt-2 text-3xl sm:text-4xl md:text-[46px] font-extrabold tracking-tight text-[#111111] leading-[1.1]">
+              Your Name.
             </h1>
-            <p id="detail-title-romaji" class="mt-1 text-base md:text-lg text-[#6E6E6A]">
-              Yamada-kun to 7-nin no Majo — ♪ Kuchizuke Diamond (WEAVER)
+            <p id="detail-title-romaji" class="mt-2 text-base md:text-[17px] text-[#454540] leading-snug">
+              Kimi no Na wa. — ♪ Zenzenzense (RADWIMPS)
             </p>
 
-            <p id="detail-synopsis" class="mt-5 text-sm md:text-base leading-relaxed text-[#181818]/90"></p>
+            <p id="detail-synopsis" class="mt-5 text-[15px] md:text-base leading-[1.72] text-[#222220]"></p>
 
-            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <blockquote id="detail-quote-1" class="p-3.5 border-l-2 border-[#E05A3A] bg-[#181818]/[0.03] font-mono text-[11px] uppercase tracking-wider text-[#181818]"></blockquote>
-              <blockquote id="detail-quote-2" class="p-3.5 border-l-2 border-[#181818] bg-[#181818]/[0.03] font-mono text-[11px] uppercase tracking-wider text-[#181818]"></blockquote>
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <blockquote id="detail-quote-1" class="p-4 rounded-[2px] border-l-[3px] border-[#E05A3A] bg-white/60 shadow-[0_1px_4px_rgba(0,0,0,0.03)] font-mono text-[11.5px] leading-relaxed uppercase tracking-wide text-[#181818]"></blockquote>
+              <blockquote id="detail-quote-2" class="p-4 rounded-[2px] border-l-[3px] border-[#181818] bg-white/60 shadow-[0_1px_4px_rgba(0,0,0,0.03)] font-mono text-[11.5px] leading-relaxed uppercase tracking-wide text-[#181818]"></blockquote>
             </div>
 
-            <!-- Playable Tracklist with Web Audio Synth Preview Bars -->
+            <!-- Playable Tracklist with Seekable Official Soundtrack Previews -->
             <div class="mt-8">
-              <div class="flex items-center justify-between pb-2.5 border-b border-[#181818]">
-                <span class="font-mono text-xs font-bold uppercase tracking-[0.16em]">
-                  SOUNDTRACK &amp; SYNTH PREVIEW BARS
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-[#181818]">
+                <span class="font-mono text-xs font-bold uppercase tracking-[0.15em] text-[#181818]">
+                  OFFICIAL SOUNDTRACK PREVIEWS (5 TRACKS)
                 </span>
-                <span class="font-mono text-[11px] uppercase text-[#6E6E6A]">
-                  CLICK ANY TRACK FOR WEB AUDIO SYNTHESIS
+                <span class="font-mono text-[11px] uppercase text-[#E05A3A] font-bold">
+                  CLICK WAVEFORM TO SEEK 00:00–00:30
                 </span>
               </div>
-              <div id="detail-tracklist" class="divide-y divide-[#181818]/12"></div>
+              <div id="detail-tracklist" class="divide-y /15"></div>
             </div>
           </div>
 
-          <!-- Archival Credits Grid -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-[#181818]/15 font-mono text-xs">
-            <div>
-              <div class="text-[10px] text-[#6E6E6A] uppercase">CATALOG / FORMAT</div>
-              <div id="credit-cat-format" class="mt-0.5 font-semibold text-[#181818]">ANM-001 • TV Series</div>
+          <!-- Elevated Archival Credits Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 font-mono text-xs">
+            <div class="p-3.5 rounded-[3px] bg-white/60 border /15">
+              <div class="text-[10px] text-[#52524E] uppercase tracking-wider">CATALOG / FORMAT</div>
+              <div id="credit-cat-format" class="mt-1 font-bold text-[#181818]">ANM-007 • Movie</div>
             </div>
-            <div>
-              <div class="text-[10px] text-[#6E6E6A] uppercase">ANIMATION STUDIO</div>
-              <div id="credit-studio" class="mt-0.5 font-semibold text-[#181818]">LIDENFILMS</div>
+            <div class="p-3.5 rounded-[3px] bg-white/60 border /15">
+              <div class="text-[10px] text-[#52524E] uppercase tracking-wider">ANIMATION STUDIO</div>
+              <div id="credit-studio" class="mt-1 font-bold text-[#181818] truncate">CoMix Wave Films</div>
             </div>
-            <div>
-              <div class="text-[10px] text-[#6E6E6A] uppercase">RELEASE / AGE RATING</div>
-              <div id="credit-year-age" class="mt-0.5 font-semibold text-[#181818]">2015 • PG-13</div>
+            <div class="p-3.5 rounded-[3px] bg-white/60 border /15">
+              <div class="text-[10px] text-[#52524E] uppercase tracking-wider">RELEASE / AGE</div>
+              <div id="credit-year-age" class="mt-1 font-bold text-[#181818]">2016 • PG-13</div>
             </div>
-            <div>
-              <div class="text-[10px] text-[#6E6E6A] uppercase">PERSONAL ARCHIVE SCORE</div>
-              <div id="credit-score" class="mt-0.5 font-bold text-[#E05A3A]">★ 8.0 / 10</div>
+            <div class="p-3.5 rounded-[3px] bg-white/60 border /15">
+              <div class="text-[10px] text-[#52524E] uppercase tracking-wider">ARCHIVE SCORE</div>
+              <div id="credit-score" class="mt-1 font-extrabold text-[#E05A3A] tabular-nums">★ 9.3 / 10</div>
             </div>
           </div>
         </div>
@@ -407,15 +474,15 @@
   <aside
     id="releases-modal"
     aria-label="Complete Anime Rating Releases Index"
-    class="fixed inset-0 z-50 pt-16 bg-[#EAEAE8]/95 backdrop-blur-md overflow-y-auto hidden"
+    class="fixed inset-x-0 top-16 bottom-0 z-50 bg-[#EAEAE8] overflow-y-auto hidden"
   >
-    <div class="max-w-6xl mx-auto px-5 md:px-10 py-8">
+    <div id="releases-modal-inner" class="max-w-6xl mx-auto px-5 md:px-10 py-8">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#181818]/15">
         <div>
-          <div class="font-mono text-xs uppercase tracking-[0.18em] text-[#E05A3A]">
-            ● COMPLETE DISC ARCHIVE &amp; ANIME WATCHLIST
+          <div class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#E05A3A]">
+            ● COMPLETE DISC ARCHIVE &amp; ANIME WATCHLIST (2006 → 2026)
           </div>
-          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-[#181818]">
+          <h2 class="mt-1 text-2xl md:text-3xl font-extrabold tracking-tight text-[#111111]">
             26 Watched Releases &amp; 2 On-Going Series
           </h2>
         </div>
@@ -423,15 +490,18 @@
         <button
           type="button"
           id="close-releases-modal-btn"
-          class="px-4 py-2 border border-[#181818] bg-[#181818] text-[#EAEAE8] hover:bg-[#E05A3A] hover:border-[#E05A3A] font-mono text-xs uppercase tracking-widest transition-colors"
+          class="px-4 py-2 rounded-[2px] border border-[#181818] bg-[#181818] text-[#FAF9F6] hover:bg-[#E05A3A] hover:border-[#E05A3A] font-mono text-xs font-semibold uppercase tracking-widest transition-all active:scale-95"
         >
           Close Index ✕
         </button>
       </div>
 
+      <!-- Curated Archive Snapshot Metrics -->
+      <div id="modal-stats-strip" class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 font-mono"></div>
+
       <!-- Currently Watching (On-Going Personal Progress) -->
-      <div class="mt-6">
-        <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#181818] mb-3">
+      <div class="mt-7">
+        <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#181818] mb-3.5">
           <span class="w-2 h-2 rounded-full bg-[#E05A3A] animate-pulse"></span>
           <span>CURRENTLY WATCHING (ON-GOING PERSONAL PROGRESS)</span>
         </div>
@@ -439,41 +509,42 @@
       </div>
 
       <!-- Search, Genre & Sort Bar -->
-      <div class="mt-8 flex flex-wrap items-center gap-3 pb-4 border-b border-[#181818]">
+      <div class="mt-8 flex flex-wrap items-center gap-3 pb-4 border-b-2 border-[#181818]">
         <input
           type="text"
           id="modal-search-input"
-          placeholder="Search title, Romaji, catalog code, or artist..."
-          class="flex-1 min-w-[220px] px-3.5 py-2 bg-white/70 border border-[#181818]/25 font-mono text-xs text-[#181818] placeholder:text-[#6E6E6A] focus:outline-none focus:border-[#181818]"
+          placeholder="Search title, Romaji, studio, catalog code, or artist..."
+          class="flex-1 min-w-[220px] px-3.5 py-2.5 rounded-[2px] bg-white/85 border border-[#181818]/25 font-mono text-xs text-[#181818] placeholder:text-[#5C5C57] focus:outline-none focus:border-[#E05A3A]"
         />
         <select
           id="modal-genre-select"
-          class="px-3.5 py-2 bg-white/70 border border-[#181818]/25 font-mono text-xs text-[#181818]"
+          class="px-3.5 py-2.5 rounded-[2px] bg-white/85 border border-[#181818]/25 font-mono text-xs text-[#181818] font-medium"
         >
           <option value="All">All Genres</option>
         </select>
         <select
           id="modal-sort-select"
-          class="px-3.5 py-2 bg-white/70 border border-[#181818]/25 font-mono text-xs text-[#181818]"
+          class="px-3.5 py-2.5 rounded-[2px] bg-white/85 border border-[#181818]/25 font-mono text-xs text-[#181818] font-medium"
         >
-          <option value="catalog">Sort: Catalog Order (ANM-001 → 026)</option>
+          <option value="catalog">Sort: Chronological (2006 → 2026)</option>
           <option value="rating-desc">Sort: Highest Rated (10.0 → 7.0)</option>
           <option value="year-desc">Sort: Newest Release Year</option>
           <option value="title-asc">Sort: Title (A → Z)</option>
         </select>
+        <span id="modal-results-count" class="font-mono text-[11px] font-semibold text-[#4E4E4A] px-2 tabular-nums">26 / 26</span>
       </div>
 
       <!-- Complete 26 Watched Anime Rows -->
-      <div id="modal-releases-table" class="divide-y divide-[#181818]/12 font-mono text-xs"></div>
+      <div id="modal-releases-table" class="divide-y /15 font-mono text-xs"></div>
 
       <!-- Personal FYI Note & Warm Closing Footer -->
-      <div class="mt-10 p-6 border border-[#181818]/20 bg-[#D2D2CF]/40 space-y-2 text-sm text-[#181818]">
+      <div class="mt-10 p-6 rounded-[3px] border /20 bg-white/65 space-y-2.5 text-[14.5px] leading-relaxed text-[#181818]">
         <p>
           <strong>💡 FYI / Archivist Note:</strong> Honestly, there are still so many other anime I've watched that
           have slipped my mind! Whenever I remember their titles, I'll definitely add them to this archive—and I might
           even rewatch some of these series and movies just for the nostalgia!
         </p>
-        <p class="text-[#6E6E6A]">
+        <p class="text-[#4E4E4A]">
           ✨ Thank you for visiting my personal Anime Rating Disc Archive! Hope you found your next great watch here.
         </p>
       </div>
@@ -486,26 +557,36 @@
   <aside
     id="artists-modal"
     aria-label="Anime OST Artists Directory"
-    class="fixed inset-0 z-50 pt-16 bg-[#EAEAE8]/95 backdrop-blur-md overflow-y-auto hidden"
+    class="fixed inset-x-0 top-16 bottom-0 z-50 bg-[#EAEAE8] overflow-y-auto hidden"
   >
-    <div class="max-w-6xl mx-auto px-5 md:px-10 py-8">
+    <div id="artists-modal-inner" class="max-w-6xl mx-auto px-5 md:px-10 py-8">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#181818]/15">
         <div>
-          <div class="font-mono text-xs uppercase tracking-[0.18em] text-[#E05A3A]">
+          <div class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#E05A3A]">
             ● ANIME SOUNDTRACK ARTISTS &amp; STUDIOS
           </div>
-          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-[#181818]">
-            Opening Themes, Composers &amp; Studios
+          <h2 class="mt-1 text-2xl md:text-3xl font-extrabold tracking-tight text-[#111111]">
+            Official Opening Themes, Composers &amp; Studios
           </h2>
         </div>
 
         <button
           type="button"
           id="close-artists-modal-btn"
-          class="px-4 py-2 border border-[#181818] bg-[#181818] text-[#EAEAE8] hover:bg-[#E05A3A] hover:border-[#E05A3A] font-mono text-xs uppercase tracking-widest transition-colors"
+          class="px-4 py-2 rounded-[2px] border border-[#181818] bg-[#181818] text-[#FAF9F6] hover:bg-[#E05A3A] hover:border-[#E05A3A] font-mono text-xs font-semibold uppercase tracking-widest transition-all active:scale-95"
         >
           Close Artists ✕
         </button>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <input
+          type="text"
+          id="modal-artist-search-input"
+          placeholder="Search artist, theme song, anime title, or studio..."
+          class="flex-1 min-w-[240px] px-3.5 py-2.5 rounded-[2px] bg-white/85 border border-[#181818]/25 font-mono text-xs text-[#181818] placeholder:text-[#5C5C57] focus:outline-none focus:border-[#E05A3A]"
+        />
+        <span id="modal-artists-count" class="font-mono text-[11px] font-semibold text-[#4E4E4A] tabular-nums">28 / 28 SOUNDTRACKS</span>
       </div>
 
       <div id="modal-artists-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>

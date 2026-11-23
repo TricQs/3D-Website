@@ -4,9 +4,10 @@
 
 :root {
   --studio-bg: #EAEAE8;
+  --studio-surface: #F4F4F1;
   --studio-vignette: #D2D2CF;
   --studio-ink: #181818;
-  --studio-slate: #6E6E6A;
+  --studio-slate: #4E4E4A;
   --studio-platter: #B8B9B4;
   --studio-coral: #E05A3A;
 }
@@ -21,12 +22,43 @@ body {
   padding: 0;
   width: 100%;
   height: 100%;
-  background-color: #EAEAE8;
-  color: #181818;
+  background-color: var(--studio-bg);
+  color: var(--studio-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
+::selection {
+  background-color: #E05A3A;
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid #E05A3A;
+  outline-offset: 2px;
+}
+
+/* Custom Minimalist Swiss Studio Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EAEAE8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B4B5B0;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #181818;
+}
+
+/* Smooth Entrance & Reveal Keyframes */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -38,6 +70,91 @@ body {
   }
 }
 
+@keyframes slideUpReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pillPopIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes eqPulseA {
+  0%, 100% { transform: scaleY(0.28); }
+  45% { transform: scaleY(1); }
+  75% { transform: scaleY(0.52); }
+}
+
+@keyframes eqPulseB {
+  0%, 100% { transform: scaleY(0.62); }
+  35% { transform: scaleY(0.24); }
+  70% { transform: scaleY(0.96); }
+}
+
+@keyframes eqPulseC {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(0.88); }
+  80% { transform: scaleY(0.32); }
+}
+
 .animate-fadeIn {
-  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideUpReveal {
+  animation: slideUpReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pillPop {
+  animation: pillPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Live Audio Equalizer Micro-Bars */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eq-bar {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 1px;
+  background-color: #E05A3A;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.eq-bar-1 { animation: eqPulseA 0.78s ease-in-out infinite; }
+.eq-bar-2 { animation: eqPulseB 0.62s ease-in-out infinite 0.08s; }
+.eq-bar-3 { animation: eqPulseC 0.84s ease-in-out infinite 0.16s; }
+.eq-bar-4 { animation: eqPulseB 0.72s ease-in-out infinite 0.24s; }
+
+.eq-bars.eq-paused .eq-bar {
+  animation: none;
+  transform: scaleY(0.25);
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .animate-slideUpReveal,
+  .animate-pillPop,
+  .eq-bar {
+    animation: none !important;
+  }
 }

@@ -17,6 +17,7 @@ interface TurntableSceneProps {
   activeIndex: number;
   categoryWaveKey: number;
   onSelectIndex: (index: number) => void;
+  onHoverReleaseChange?: (release: AnimeRelease | null) => void;
   onTriggerDive: () => void;
   diveState: "shelf" | "diving-in" | "detail" | "diving-out";
   onDiveInComplete: () => void;
@@ -104,6 +105,29 @@ function createHollowDiscGeometry(
 function CleanStudioPlatterPedestal({ scrollRef }: { scrollRef: React.MutableRefObject<number> }) {
   const platterGroupRef = useRef<THREE.Group>(null);
 
+  // Soft studio ambient occlusion contact shadow texture grounding the sleeves on the platter
+  const contactShadowTex = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = 512;
+    c.height = 256;
+    const ctx = c.getContext("2d")!;
+    const grad = ctx.createRadialGradient(256, 128, 22, 256, 128, 246);
+    grad.addColorStop(0, "rgba(18, 18, 17, 0.24)");
+    grad.addColorStop(0.55, "rgba(18, 18, 17, 0.11)");
+    grad.addColorStop(1, "rgba(18, 18, 17, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 512, 256);
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      contactShadowTex.dispose();
+    };
+  }, [contactShadowTex]);
+
   useFrame(() => {
     if (!platterGroupRef.current) return;
     platterGroupRef.current.rotation.y =
@@ -111,35 +135,43 @@ function CleanStudioPlatterPedestal({ scrollRef }: { scrollRef: React.MutableRef
   });
 
   return (
-    <group position={[0, -0.22, -9.95]}>
-      <group ref={platterGroupRef}>
-        {/* Sleek Ultra-Thin Machined Brushed-Silver Platter Edge (#C2C3BE) */}
-        <mesh receiveShadow position={[0, 0.02, 0]}>
-          <cylinderGeometry args={[11.15, 11.28, 0.12, 128]} />
-          <meshStandardMaterial color="#C2C3BE" metalness={0.55} roughness={0.34} />
-        </mesh>
-
-        {/* Precision Subtle Hairline Accent Groove */}
-        <mesh receiveShadow position={[0, -0.055, 0]}>
-          <cylinderGeometry args={[11.24, 11.12, 0.035, 128]} />
-          <meshStandardMaterial color="#9FA09B" metalness={0.62} roughness={0.28} />
-        </mesh>
-
-        {/* Clean Matte Light-Silver Studio Surface Mat */}
-        <mesh receiveShadow position={[0, 0.09, 0]}>
-          <cylinderGeometry args={[11.06, 11.12, 0.03, 128]} />
-          <meshStandardMaterial color="#D6D7D2" metalness={0.18} roughness={0.78} />
-        </mesh>
-
-        {/* Delicate Concentric Architectural Hairline Rings */}
-        {[9.55, 10.15, 10.68].map((r, idx) => (
-          <mesh key={idx} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.107, 0]}>
-            <ringGeometry args={[r - 0.01, r, 128]} />
-            <meshBasicMaterial color="#A8A9A3" transparent opacity={0.45} />
+    <>
+      <group position={[0, -0.22, -9.95]}>
+        <group ref={platterGroupRef}>
+          {/* Sleek Ultra-Thin Machined Brushed-Silver Platter Edge (#C2C3BE) */}
+          <mesh receiveShadow position={[0, 0.02, 0]}>
+            <cylinderGeometry args={[11.15, 11.28, 0.12, 128]} />
+            <meshStandardMaterial color="#C2C3BE" metalness={0.55} roughness={0.34} />
           </mesh>
-        ))}
+
+          {/* Precision Subtle Hairline Accent Groove */}
+          <mesh receiveShadow position={[0, -0.055, 0]}>
+            <cylinderGeometry args={[11.24, 11.12, 0.035, 128]} />
+            <meshStandardMaterial color="#9FA09B" metalness={0.62} roughness={0.28} />
+          </mesh>
+
+          {/* Clean Matte Light-Silver Studio Surface Mat */}
+          <mesh receiveShadow position={[0, 0.09, 0]}>
+            <cylinderGeometry args={[11.06, 11.12, 0.03, 128]} />
+            <meshStandardMaterial color="#D6D7D2" metalness={0.18} roughness={0.78} />
+          </mesh>
+
+          {/* Delicate Concentric Architectural Hairline Rings */}
+          {[9.55, 10.15, 10.68].map((r, idx) => (
+            <mesh key={idx} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.107, 0]}>
+              <ringGeometry args={[r - 0.01, r, 128]} />
+              <meshBasicMaterial color="#A8A9A3" transparent opacity={0.45} />
+            </mesh>
+          ))}
+        </group>
       </group>
-    </group>
+
+      {/* Soft Grounded Studio Contact Shadow beneath the Shelf & Active Sleeve */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.15, -0.104, 0.22]} renderOrder={1}>
+        <planeGeometry args={[8.8, 2.5]} />
+        <meshBasicMaterial map={contactShadowTex} transparent depthWrite={false} opacity={0.85} />
+      </mesh>
+    </>
   );
 }
 
@@ -599,6 +631,7 @@ function ArchiveStageInner({
   activeIndex,
   categoryWaveKey,
   onSelectIndex,
+  onHoverReleaseChange,
   onTriggerDive,
   diveState,
   onDiveInComplete,
@@ -614,7 +647,7 @@ function ArchiveStageInner({
   const sleevesGroupRef = useRef<THREE.Group>(null);
   const diveDiscGroupRef = useRef<THREE.Group>(null);
   const spinBoostRef = useRef<number>(0);
-  const waveProgressRef = useRef<number>(1);
+  const waveProgressRef = useRef<number>(0);
   const pointerRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isHoveredDisc, setIsHoveredDisc] = useState(false);
@@ -625,7 +658,17 @@ function ArchiveStageInner({
     return 6.85;
   }, [size.width]);
 
-  // Track live pointer coordinates across the stage for subtle cursor-peek tilt
+  // Expose hovered inactive side-sleeve release back to the HUD for instant floating spine preview pill
+  useEffect(() => {
+    if (!onHoverReleaseChange) return;
+    if (diveState !== "shelf" || hoveredIndex === null || hoveredIndex === activeIndex) {
+      onHoverReleaseChange(null);
+    } else {
+      onHoverReleaseChange(releases[hoveredIndex] ?? null);
+    }
+  }, [hoveredIndex, activeIndex, diveState, releases, onHoverReleaseChange]);
+
+  // Track live pointer coordinates across the stage for subtle center-sleeve parallax
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
       pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -635,21 +678,23 @@ function ArchiveStageInner({
     return () => window.removeEventListener("pointermove", onMove);
   }, []);
 
-  // Trigger Kinetic Shelf Wave Unfold Animation whenever category switches (ALL / SERIES / FILMS / ON-GOING)
+  const activeIndexRef = useRef<number>(activeIndex);
+  activeIndexRef.current = activeIndex;
+
+  // Choreographed Shelf Wave Entrance on initial mount AND whenever category switches (never on normal scroll!)
   useEffect(() => {
-    if (categoryWaveKey === 0) return;
-    scrollRef.current = activeIndex;
+    scrollRef.current = activeIndexRef.current;
     velocityRef.current = 0;
     waveProgressRef.current = 0;
     const tween = gsap.to(waveProgressRef, {
       current: 1,
-      duration: 0.78,
+      duration: categoryWaveKey === 0 ? 0.92 : 0.78,
       ease: "power3.out"
     });
     return () => {
       tween.kill();
     };
-  }, [categoryWaveKey, activeIndex]);
+  }, [categoryWaveKey]);
 
   useEffect(() => {
     if (diveState === "shelf") {
@@ -773,11 +818,11 @@ function ArchiveStageInner({
 
   return (
     <>
-      <ambientLight intensity={1.42} color="#FAF9F5" />
+      <ambientLight intensity={1.08} color="#FAF9F5" />
       <directionalLight
         position={[4.5, 9.5, 7.5]}
-        intensity={1.36}
-        color="#FFFDF9"
+        intensity={0.96}
+        color="#FFFDF8"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
@@ -789,8 +834,9 @@ function ArchiveStageInner({
         shadow-camera-bottom={-5}
         shadow-bias={-0.0004}
       />
-      <directionalLight position={[-6, 4.5, 4]} intensity={0.58} color="#EAEAE6" />
-      <pointLight position={[0, 2.4, 3.8]} intensity={0.35} color="#FFFFFF" />
+      <directionalLight position={[-6, 4.5, 4]} intensity={0.4} color="#E8EAEF" />
+      <pointLight position={[1.3, 2.3, 3.6]} intensity={0.28} color="#FFFDF8" />
+      <pointLight position={[-1.8, 1.9, -1.6]} intensity={0.18} color="#FFFFFF" />
 
       {/* Clean Minimalist Brushed Silver Studio Turntable Pedestal */}
       <CleanStudioPlatterPedestal scrollRef={scrollRef} />

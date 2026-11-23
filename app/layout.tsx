@@ -27,7 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${ibmPlexMono.variable}`}>
-      <body className="bg-[#EAEAE8] text-[#181818] antialiased">{children}</body>
+      <body className="bg-[#EAEAE8] text-[#181818] antialiased selection:bg-[#E05A3A] selection:text-white">
+        {children}
+      </body>
     </html>
   );
 }

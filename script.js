@@ -1027,7 +1027,7 @@ function getSpineTexture(release, externalImg = null) {
 }
 
 function getFrontCoverTexture(release, externalImg = null) {
-  const key = `${release.id}_${externalImg ? "art_v2" : "swiss_v2"}`;
+  const key = `${release.id}_${externalImg ? "art_v3" : "dark_v3"}`;
   if (frontTexCache.has(key)) return frontTexCache.get(key);
 
   const canvas = document.createElement("canvas");
@@ -1035,98 +1035,86 @@ function getFrontCoverTexture(release, externalImg = null) {
   canvas.height = 1024;
   const ctx = canvas.getContext("2d");
 
+  ctx.fillStyle = "#161615";
+  ctx.fillRect(0, 0, 1024, 1024);
+
   if (externalImg) {
-    ctx.fillStyle = "#161615";
-    ctx.fillRect(0, 0, 1024, 1024);
-    drawCoverImage(ctx, externalImg, 0, 0, 1024, 1024, 0.24);
-
-    const topGrad = ctx.createLinearGradient(0, 0, 0, 200);
-    topGrad.addColorStop(0, "rgba(18, 18, 17, 0.82)");
-    topGrad.addColorStop(1, "rgba(18, 18, 17, 0)");
-    ctx.fillStyle = topGrad;
-    ctx.fillRect(0, 0, 1024, 200);
-
-    const botGrad = ctx.createLinearGradient(0, 620, 0, 1024);
-    botGrad.addColorStop(0, "rgba(16, 16, 15, 0)");
-    botGrad.addColorStop(0.45, "rgba(16, 16, 15, 0.78)");
-    botGrad.addColorStop(1, "rgba(16, 16, 15, 0.96)");
-    ctx.fillStyle = botGrad;
-    ctx.fillRect(0, 620, 1024, 404);
-
-    ctx.strokeStyle = "rgba(255,255,255,0.32)";
-    ctx.lineWidth = 2.5;
-    ctx.strokeRect(28, 28, 968, 968);
-
-    ctx.fillStyle = "#FAF9F6";
-    ctx.font = "700 22px 'IBM Plex Mono', monospace";
-    ctx.textAlign = "left";
-    ctx.fillText(`DISC ARCHIVE  —  ${release.catalogCode}`, 56, 76);
-    ctx.fillStyle = "rgba(250,249,246,0.78)";
-    ctx.font = "500 18px 'IBM Plex Mono', monospace";
-    ctx.fillText(`${release.releaseYear}  •  ${release.category.toUpperCase()}  •  ${release.studio.toUpperCase()}`, 56, 108);
-
-    const scoreText = release.isOngoing
-      ? `EP ${release.currentEpisode}/${release.totalEpisodes} • ★ ${release.rating.toFixed(1)}`
-      : release.rating >= 10
-      ? "👑 10.0 / 10"
-      : `★ ${release.rating.toFixed(1)} / 10`;
-
-    ctx.fillStyle = "#E05A3A";
-    ctx.fillRect(712, 48, 256, 54);
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "700 23px 'IBM Plex Mono', monospace";
-    ctx.textAlign = "center";
-    ctx.fillText(scoreText, 840, 83);
-    ctx.textAlign = "left";
-
-    ctx.fillStyle = "#E05A3A";
-    ctx.beginPath();
-    ctx.arc(66, 804, 8, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "rgba(250,249,246,0.9)";
-    ctx.font = "600 19px 'IBM Plex Mono', monospace";
-    ctx.fillText(`${release.genres.join(" / ").toUpperCase()}  •  ${release.bpm} BPM  •  ${release.ageRating}`, 88, 811);
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "800 54px 'Inter', sans-serif";
-    const disp = release.titleEnglish.length > 26 ? release.shortTitle : release.titleEnglish;
-    ctx.fillText(disp, 56, 882);
-
-    ctx.fillStyle = "rgba(234,234,232,0.82)";
-    ctx.font = "500 22px 'Inter', sans-serif";
-    ctx.fillText(release.titleRomaji, 56, 922);
-
-    ctx.fillStyle = "#F5A894";
-    ctx.font = "600 20px 'IBM Plex Mono', monospace";
-    ctx.fillText(`♪ ${release.songTitle.toUpperCase()} — ${release.songArtist.toUpperCase()}`, 56, 966);
+    drawCoverImage(ctx, externalImg, 0, 0, 1024, 1024, 0.22);
   } else {
-    const bg = release.coverBgColor;
-    const ink = release.coverInkColor;
-    const accent = release.accentColor;
-
-    ctx.fillStyle = bg;
+    const bgGrad = ctx.createLinearGradient(0, 0, 1024, 1024);
+    bgGrad.addColorStop(0, release.spineColor);
+    bgGrad.addColorStop(1, "#141413");
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, 1024, 1024);
-    drawPaperGrain(ctx, 1024, 1024, 0.035);
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(36, 36, 952, 952);
-
-    ctx.fillStyle = ink;
-    ctx.font = "700 22px 'IBM Plex Mono', monospace";
-    ctx.textAlign = "left";
-    ctx.fillText(`DISC ARCHIVE  —  ${release.catalogCode}`, 68, 86);
-
-    drawProceduralIllustration(ctx, release, 68, 170, 888, 535);
-
-    ctx.fillStyle = ink;
-    ctx.font = "800 54px 'Inter', sans-serif";
-    const disp = release.titleEnglish.length > 26 ? release.shortTitle : release.titleEnglish;
-    ctx.fillText(disp, 68, 848);
-    ctx.fillStyle = accent;
-    ctx.font = "600 21px 'IBM Plex Mono', monospace";
-    ctx.fillText(`♪ ${release.songTitle.toUpperCase()} — ${release.songArtist.toUpperCase()}`, 68, 942);
   }
+
+  const topGrad = ctx.createLinearGradient(0, 0, 0, 228);
+  topGrad.addColorStop(0, "rgba(14, 14, 13, 0.88)");
+  topGrad.addColorStop(0.55, "rgba(14, 14, 13, 0.42)");
+  topGrad.addColorStop(1, "rgba(14, 14, 13, 0)");
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, 0, 1024, 228);
+
+  const botGrad = ctx.createLinearGradient(0, 580, 0, 1024);
+  botGrad.addColorStop(0, "rgba(12, 12, 11, 0)");
+  botGrad.addColorStop(0.42, "rgba(12, 12, 11, 0.78)");
+  botGrad.addColorStop(0.75, "rgba(12, 12, 11, 0.94)");
+  botGrad.addColorStop(1, "rgba(12, 12, 11, 0.98)");
+  ctx.fillStyle = botGrad;
+  ctx.fillRect(0, 580, 1024, 444);
+
+  ctx.strokeStyle = "rgba(255,255,255,0.34)";
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(28, 28, 968, 968);
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "700 22px 'IBM Plex Mono', monospace";
+  ctx.textAlign = "left";
+  ctx.fillText(`DISC ARCHIVE  —  ${release.catalogCode}`, 56, 76);
+  ctx.fillStyle = "rgba(250,249,246,0.88)";
+  ctx.font = "600 18px 'IBM Plex Mono', monospace";
+  ctx.fillText(`${release.releaseYear}  •  ${release.category.toUpperCase()}  •  ${release.studio.toUpperCase()}`, 56, 108);
+
+  const scoreText = release.isOngoing
+    ? `EP ${release.currentEpisode}/${release.totalEpisodes} • ★ ${release.rating.toFixed(1)}`
+    : release.rating >= 10
+    ? "👑 10.0 / 10"
+    : `★ ${release.rating.toFixed(1)} / 10`;
+
+  ctx.fillStyle = "#E05A3A";
+  ctx.fillRect(706, 48, 262, 54);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "700 23px 'IBM Plex Mono', monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(scoreText, 837, 83);
+  ctx.textAlign = "left";
+
+  ctx.fillStyle = "#E05A3A";
+  ctx.beginPath();
+  ctx.arc(66, 804, 8, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "rgba(255,255,255,0.94)";
+  ctx.font = "600 19px 'IBM Plex Mono', monospace";
+  ctx.fillText(`${release.genres.join(" / ").toUpperCase()}  •  ${release.bpm} BPM  •  ${release.ageRating}`, 88, 811);
+
+  ctx.fillStyle = "#FFFFFF";
+  const disp = release.titleEnglish.length > 34 ? release.shortTitle : release.titleEnglish;
+  let titleSize = 54;
+  ctx.font = `800 ${titleSize}px 'Inter', sans-serif`;
+  while (titleSize > 34 && ctx.measureText(disp).width > 904) {
+    titleSize -= 2;
+    ctx.font = `800 ${titleSize}px 'Inter', sans-serif`;
+  }
+  ctx.fillText(disp, 56, 882);
+
+  ctx.fillStyle = "rgba(240,240,236,0.9)";
+  ctx.font = "500 22px 'Inter', sans-serif";
+  ctx.fillText(release.titleRomaji.slice(0, 56), 56, 922);
+
+  ctx.fillStyle = "#FFB4A0";
+  ctx.font = "600 20px 'IBM Plex Mono', monospace";
+  ctx.fillText(`♪ ${release.songTitle.toUpperCase()} — ${release.songArtist.toUpperCase()}`.slice(0, 56), 56, 966);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.anisotropy = 8;
@@ -1485,7 +1473,8 @@ function playPopularRadio() {
   if (!rel) return;
   const txt = document.getElementById("radio-banner-text");
   const sub = document.getElementById("radio-banner-sub");
-  if (txt) txt.textContent = `NOW PLAYING: ♪ ${rel.songTitle}`;
+  const eqBars = document.getElementById("radio-eq-bars");
+  if (txt) txt.textContent = `♪ ${rel.songTitle}`;
   if (sub) sub.textContent = `${rel.songArtist} • ${rel.shortTitle}`;
 
   const launch = () => {
@@ -1497,9 +1486,11 @@ function playPopularRadio() {
     ostAudio.src = rel.songPreviewUrl;
     ostAudio.volume = 0;
     ostAudio.play().then(() => {
+      eqBars?.classList.remove("eq-paused");
       playFadeVolume(ostAudio, 0, 0.72, 600);
     }).catch(() => {
-      if (sub) sub.textContent = `${rel.songArtist} • CLICK ANYWHERE TO UNMUTE`;
+      eqBars?.classList.add("eq-paused");
+      if (sub) sub.textContent = `${rel.songArtist} • CLICK TO UNMUTE`;
       const unlock = () => {
         playPopularRadio();
       };
@@ -1571,7 +1562,18 @@ function getBaseCameraZ() {
 }
 
 function preloadOfficialAnimeArtwork() {
-  ALL_RELEASES.forEach((rel) => {
+  const ordered = [];
+  for (let offset = 0; offset < appState.releases.length; offset++) {
+    const right = appState.releases[appState.activeIndex + offset];
+    const left = offset > 0 ? appState.releases[appState.activeIndex - offset] : null;
+    if (right) ordered.push(right);
+    if (left) ordered.push(left);
+  }
+  ALL_RELEASES.forEach((r) => {
+    if (!ordered.includes(r)) ordered.push(r);
+  });
+
+  const loadOne = (rel) => {
     if (rel.coverUrl && !loadedPosterImages[rel.id]) {
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -1580,7 +1582,7 @@ function preloadOfficialAnimeArtwork() {
         rebuildSleeveMaterials();
         updateActiveDiscTexture();
       };
-      img.src = `https://wsrv.nl/?url=${encodeURIComponent(rel.coverUrl)}&w=900&output=webp`;
+      img.src = `/api/image-proxy?url=${encodeURIComponent(rel.coverUrl)}`;
     }
     if (rel.bannerUrl && !loadedBannerImages[rel.id]) {
       const bImg = new Image();
@@ -1588,9 +1590,12 @@ function preloadOfficialAnimeArtwork() {
       bImg.onload = () => {
         loadedBannerImages[rel.id] = bImg;
       };
-      bImg.src = `https://wsrv.nl/?url=${encodeURIComponent(rel.bannerUrl)}&w=900&output=webp`;
+      bImg.src = `/api/image-proxy?url=${encodeURIComponent(rel.bannerUrl)}`;
     }
-  });
+  };
+
+  ordered.slice(0, 10).forEach(loadOne);
+  setTimeout(() => ordered.slice(10).forEach(loadOne), 350);
 }
 
 function initThreeScene() {
@@ -1610,18 +1615,26 @@ function initThreeScene() {
   container.innerHTML = "";
   container.appendChild(renderer.domElement);
 
-  scene.add(new THREE.AmbientLight("#FAF9F5", 1.42));
+  scene.add(new THREE.AmbientLight("#FAF9F5", 1.08));
 
-  const dirLight = new THREE.DirectionalLight("#FFFDF9", 1.36);
+  const dirLight = new THREE.DirectionalLight("#FFFDF8", 0.96);
   dirLight.position.set(4.5, 9.5, 7.5);
   dirLight.castShadow = true;
   dirLight.shadow.mapSize.width = 2048;
   dirLight.shadow.mapSize.height = 2048;
   scene.add(dirLight);
 
-  const fillLight = new THREE.DirectionalLight("#EAEAE6", 0.58);
+  const fillLight = new THREE.DirectionalLight("#E8EAEF", 0.4);
   fillLight.position.set(-6, 4.5, 4);
   scene.add(fillLight);
+
+  const vinylAccentLight = new THREE.PointLight("#FFFDF8", 0.28);
+  vinylAccentLight.position.set(1.3, 2.3, 3.6);
+  scene.add(vinylAccentLight);
+
+  const rimBackLight = new THREE.PointLight("#FFFFFF", 0.18);
+  rimBackLight.position.set(-1.8, 1.9, -1.6);
+  scene.add(rimBackLight);
 
   // 1. Clean Minimalist Brushed-Silver Studio Pedestal (NO chunky dark blocks behind title!)
   const platterRoot = new THREE.Group();
@@ -1653,6 +1666,30 @@ function initThreeScene() {
   matMesh.position.y = 0.09;
   matMesh.receiveShadow = true;
   platterGroup.add(matMesh);
+
+  // Soft Grounded Studio Contact Shadow Plane beneath the Shelf & Active Sleeve
+  const shadowCanvas = document.createElement("canvas");
+  shadowCanvas.width = 512;
+  shadowCanvas.height = 256;
+  const sCtx = shadowCanvas.getContext("2d");
+  const sGrad = sCtx.createRadialGradient(256, 128, 22, 256, 128, 246);
+  sGrad.addColorStop(0, "rgba(18, 18, 17, 0.24)");
+  sGrad.addColorStop(0.55, "rgba(18, 18, 17, 0.11)");
+  sGrad.addColorStop(1, "rgba(18, 18, 17, 0)");
+  sCtx.fillStyle = sGrad;
+  sCtx.fillRect(0, 0, 512, 256);
+  const contactShadowMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(8.8, 2.5),
+    new THREE.MeshBasicMaterial({
+      map: new THREE.CanvasTexture(shadowCanvas),
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.85
+    })
+  );
+  contactShadowMesh.rotation.x = -Math.PI / 2;
+  contactShadowMesh.position.set(0.15, -0.104, 0.22);
+  scene.add(contactShadowMesh);
 
   // 2. Accordion Spine-to-Cover 3D Shelf
   sleevesGroup = new THREE.Group();
@@ -1987,8 +2024,9 @@ function triggerReverseDiveOut() {
           if (veilEl) veilEl.style.opacity = "0";
           appState.spinBoost = 0;
           appState.diveState = "shelf";
+          document.getElementById("mobile-category-bar")?.classList.remove("hidden");
           if (appState.radioActive && appState.soundEnabled) {
-            playPopularRadio(appState.radioHitIndex);
+            playPopularRadio();
           }
         }
       });
@@ -2101,11 +2139,43 @@ function computeTimelinePositions() {
   });
 }
 
+function getRatingTierInfo(score) {
+  if (score >= 10) return { label: "MASTERPIECE", cls: "bg-[#E05A3A] text-white" };
+  if (score >= 9.0) return { label: "ESSENTIAL", cls: "bg-[#181818] text-[#FAF9F6]" };
+  if (score >= 8.5) return { label: "HIGHLY RATED", cls: "bg-[#181818]/85 text-[#FAF9F6]" };
+  if (score >= 8.0) return { label: "GREAT WATCH", cls: "/15 text-[#181818]" };
+  return { label: "SOLID PICK", cls: "bg-[#181818]/10 text-[#4E4E4A]" };
+}
+
+function updateSpineHoverPill(rel) {
+  const pill = document.getElementById("spine-hover-pill");
+  if (!pill) return;
+  const modalOpen =
+    !document.getElementById("releases-modal")?.classList.contains("hidden") ||
+    !document.getElementById("artists-modal")?.classList.contains("hidden");
+  if (!rel || appState.diveState !== "shelf" || modalOpen) {
+    pill.classList.add("hidden");
+    pill.classList.remove("flex");
+    return;
+  }
+  const img = document.getElementById("spine-hover-img");
+  const meta = document.getElementById("spine-hover-meta");
+  const title = document.getElementById("spine-hover-title");
+  const score = document.getElementById("spine-hover-score");
+  if (img) img.src = rel.coverUrl;
+  if (meta) meta.textContent = `${rel.catalogCode} (${rel.releaseYear})`;
+  if (title) title.textContent = rel.titleEnglish;
+  if (score) score.textContent = rel.rating >= 10 ? "👑 10.0" : `★ ${rel.rating.toFixed(1)}`;
+  pill.classList.remove("hidden");
+  pill.classList.add("flex");
+}
+
 function selectReleaseIndex(nextIndex) {
   if (appState.releases.length === 0) return;
   const clamped = Math.max(0, Math.min(appState.releases.length - 1, nextIndex));
   if (clamped !== appState.activeIndex) {
     appState.activeIndex = clamped;
+    document.getElementById("hud-controls-hint")?.classList.replace("opacity-90", "opacity-45");
     playStepClick(appState.soundEnabled);
     updateActiveDiscTexture();
     syncStageHUD();
@@ -2121,17 +2191,29 @@ function syncStageHUD() {
 
   const isTen = rel.rating >= 10;
   document.getElementById("hud-platter-title").textContent = `${rel.catalogCode} ${rel.shortTitle} (${rel.releaseYear})`;
-  document.getElementById("hud-platter-score").textContent = isTen ? "👑 10.0" : `★ ${rel.rating.toFixed(1)}`;
+  const scoreEl = document.getElementById("hud-platter-score");
+  scoreEl.textContent = isTen ? "👑 10.0" : `★ ${rel.rating.toFixed(1)}`;
+  scoreEl.className = isTen
+    ? "px-2 py-0.5 rounded-[2px] text-[10px] bg-[#E05A3A] text-white font-bold shrink-0 tabular-nums"
+    : "px-2 py-0.5 rounded-[2px] text-[10px] /15 text-[#181818] font-bold shrink-0 tabular-nums";
 
   document.getElementById("hud-slot-index").textContent = String(appState.activeIndex + 1).padStart(2, "0");
   document.getElementById("hud-slot-total").textContent = String(appState.releases.length).padStart(2, "0");
+  const progEl = document.getElementById("hud-slot-progress");
+  if (progEl) {
+    const pct =
+      appState.releases.length > 1
+        ? Math.round((appState.activeIndex / (appState.releases.length - 1)) * 100)
+        : 100;
+    progEl.style.width = `${pct}%`;
+  }
   document.getElementById("hud-corner-score").textContent = isTen
-    ? "👑 10.0 / 10 (MASTERPIECE)"
+    ? "👑 10.0 / 10 MASTERPIECE"
     : `★ ${rel.rating.toFixed(1)} / 10`;
 
   const ongoingEl = document.getElementById("hud-ongoing-badge");
   if (rel.isOngoing) {
-    ongoingEl.textContent = `● WATCHING EPISODE ${rel.currentEpisode} OF ${rel.totalEpisodes}`;
+    ongoingEl.textContent = `● WATCHING EP ${rel.currentEpisode} / ${rel.totalEpisodes}`;
     ongoingEl.classList.remove("hidden");
   } else {
     ongoingEl.classList.add("hidden");
@@ -2141,7 +2223,7 @@ function syncStageHUD() {
     .slice(0, 2)
     .join(" / ")
     .toUpperCase()}`;
-  document.getElementById("caption-rating-tag").textContent = `★ ${rel.rating.toFixed(1)}`;
+  document.getElementById("caption-rating-tag").textContent = isTen ? "👑 10.0" : `★ ${rel.rating.toFixed(1)}`;
   document.getElementById("caption-main-title").textContent = rel.titleEnglish;
   document.getElementById("caption-subtitle").textContent = `${rel.titleRomaji} • ♪ ${rel.songArtist}, ${rel.releaseYear}`;
 
@@ -2155,7 +2237,7 @@ function syncStageHUD() {
 
   const txt = document.getElementById("radio-banner-text");
   const sub = document.getElementById("radio-banner-sub");
-  if (txt) txt.textContent = `NOW PLAYING: ♪ ${rel.songTitle}`;
+  if (txt) txt.textContent = `♪ ${rel.songTitle}`;
   if (sub) sub.textContent = `${rel.songArtist} • ${rel.shortTitle}`;
 
   renderTimelineRuler();
@@ -2165,7 +2247,7 @@ function syncStageHUD() {
   if (lines.length && appState.diveState === "shelf") {
     gsap.fromTo(
       lines,
-      { y: 16, opacity: 0, filter: "blur(3px)" },
+      { y: 16, opacity: 0, filter: "blur(2.5px)" },
       { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.42, stagger: 0.05, ease: "expo.out", overwrite: true }
     );
   }
@@ -2261,6 +2343,8 @@ function setDetailMediaTab(tab) {
 }
 
 function openDetailViewDOM() {
+  updateSpineHoverPill(null);
+  document.getElementById("mobile-category-bar")?.classList.add("hidden");
   document.getElementById("shelf-stage-wrap").classList.add("opacity-0", "pointer-events-none");
   const detailView = document.getElementById("release-detail-view");
   detailView.classList.remove("hidden");
@@ -2273,7 +2357,7 @@ function openDetailViewDOM() {
     appState.playingTrackNum = "01";
     startTrackSynth(
       rel.tracks[0],
-      rel.songPreviewUrl,
+      rel.tracks[0].previewUrl || rel.songPreviewUrl,
       (prog) => {
         appState.trackProgress = prog;
         renderDetailTracklist(rel);
@@ -2304,6 +2388,29 @@ function populateDetailViewDOM() {
     ongoingPill.classList.add("hidden");
   }
 
+  const bannerWrap = document.getElementById("detail-banner-wrap");
+  const bannerImg = document.getElementById("detail-banner-img");
+  const bannerBadge = document.getElementById("detail-banner-badge");
+  if (bannerWrap && bannerImg && rel.bannerUrl) {
+    bannerImg.src = rel.bannerUrl;
+    if (bannerBadge) bannerBadge.textContent = `${rel.catalogCode} — ${rel.studio} (${rel.releaseYear})`;
+    bannerWrap.classList.remove("hidden");
+  } else if (bannerWrap) {
+    bannerWrap.classList.add("hidden");
+  }
+
+  const coverRomaji = document.getElementById("detail-cover-romaji");
+  const coverStudio = document.getElementById("detail-cover-studio");
+  if (coverRomaji) coverRomaji.textContent = rel.titleRomaji;
+  if (coverStudio) coverStudio.textContent = rel.studio;
+
+  const tierEl = document.getElementById("detail-tier-badge");
+  if (tierEl) {
+    const tier = getRatingTierInfo(rel.rating);
+    tierEl.textContent = tier.label;
+    tierEl.className = `px-2 py-0.5 rounded-[2px] font-mono text-[10px] font-bold tracking-wider ${tier.cls}`;
+  }
+
   document.getElementById("detail-genres").textContent = rel.genres.join(" / ");
   document.getElementById("detail-year-bpm").textContent = `${rel.releaseYear} • ${rel.bpm} BPM • ${rel.keySignature}`;
   document.getElementById("detail-title-en").textContent = rel.titleEnglish;
@@ -2330,21 +2437,28 @@ function populateDetailViewDOM() {
     { label: "OST & THEME DIRECTION", score: isTen ? 10 : clamp(base + 0.3) },
     { label: "PERSONAL VERDICT", score: base }
   ];
-  document.getElementById("detail-rating-bars").innerHTML = metrics
+  const barsContainer = document.getElementById("detail-rating-bars");
+  barsContainer.innerHTML = metrics
     .map(
       (m) => `
-      <div class="space-y-1">
-        <div class="flex justify-between font-mono text-[11px]">
-          <span class="text-[#575752]">${m.label}</span>
-          <span class="font-semibold text-[#181818]">${m.score.toFixed(1)}</span>
+      <div class="space-y-1.5">
+        <div class="flex justify-between font-mono text-[11.5px]">
+          <span class="text-[#454540] font-medium">${m.label}</span>
+          <span class="font-bold text-[#181818] tabular-nums">${m.score.toFixed(1)}</span>
         </div>
-        <div class="w-full h-1.5 bg-[#181818]/10 overflow-hidden">
-          <div class="h-full bg-[#E05A3A]" style="width:${(m.score / 10) * 100}%"></div>
+        <div class="w-full h-2 rounded-full bg-[#181818]/10 overflow-hidden">
+          <div class="rating-bar-fill h-full rounded-full bg-[#E05A3A]" style="width:${(m.score / 10) * 100}%"></div>
         </div>
       </div>
     `
     )
     .join("");
+
+  gsap.fromTo(
+    barsContainer.querySelectorAll(".rating-bar-fill"),
+    { scaleX: 0 },
+    { scaleX: 1, duration: 0.72, stagger: 0.065, delay: 0.12, ease: "power3.out", transformOrigin: "left center" }
+  );
 
   renderDetailTracklist(rel);
 }
@@ -2365,23 +2479,30 @@ function renderDetailTracklist(rel) {
       }).join("");
 
       return `
-        <div data-track-num="${tr.number}" class="py-3.5 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#181818]/[0.03]">
-          <div data-track-play="${tr.number}" class="flex items-center gap-3.5 min-w-0 cursor-pointer">
-            <button type="button" class="w-8 h-8 rounded-full border flex items-center justify-center font-mono text-xs shrink-0 ${
-              isPlaying ? "border-[#E05A3A] bg-[#E05A3A] text-white" : "border-[#181818]/40 text-[#181818]"
+        <div data-track-num="${tr.number}" class="py-3.5 px-2.5 -mx-1 rounded-[3px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+          isPlaying ? "bg-white/85 shadow-sm border-l-2 border-[#E05A3A]" : "hover:bg-white/50"
+        }">
+          <div data-track-play="${tr.number}" class="flex items-center gap-3.5 min-w-0 cursor-pointer flex-1">
+            <button type="button" class="w-9 h-9 rounded-full border flex items-center justify-center font-mono text-xs shrink-0 transition-all ${
+              isPlaying
+                ? "border-[#E05A3A] bg-[#E05A3A] text-white shadow-sm"
+                : "border-[#181818]/35 bg-white/70 text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-white"
             }">${isPlaying ? "■" : "▶"}</button>
-            <span class="font-mono text-xs text-[#6E6E6A] w-6 shrink-0">${tr.number}</span>
-            <div class="min-w-0">
-              <div class="font-semibold text-sm text-[#181818] truncate flex items-center gap-2">
+            <span class="font-mono text-xs font-semibold text-[#52524E] w-6 shrink-0 tabular-nums">${tr.number}</span>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-[14.5px] text-[#181818] truncate flex items-center gap-2">
                 <span class="truncate">${tr.title}</span>
-                ${tr.isOfficialOst ? `<span class="px-1.5 py-0.5 text-[9px] font-mono uppercase bg-[#E05A3A] text-white shrink-0">OFFICIAL</span>` : ""}
+                ${tr.isOfficialOst ? `<span class="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase bg-[#E05A3A] text-white shrink-0">OFFICIAL</span>` : ""}
+                ${isPlaying ? `<span class="eq-bars shrink-0"><span class="eq-bar eq-bar-1"></span><span class="eq-bar eq-bar-2"></span><span class="eq-bar eq-bar-3"></span><span class="eq-bar eq-bar-4"></span></span>` : ""}
               </div>
-              <div class="font-mono text-[11px] text-[#575752] truncate">${tr.role} • ${tr.bpm} BPM</div>
+              <div class="font-mono text-[11.5px] text-[#4E4E4A] truncate mt-0.5">${tr.role} • ${tr.bpm} BPM</div>
             </div>
           </div>
           <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-            <div data-track-seek="${tr.number}" title="Click anywhere to seek timestamp" class="relative flex items-end gap-[2px] h-8 w-44 sm:w-56 px-1.5 py-1 bg-[#181818]/[0.045] border border-[#181818]/15 hover:border-[#E05A3A] cursor-pointer">${bars}</div>
-            <span class="font-mono text-[11px] text-[#575752] w-[76px] text-right">${
+            <div data-track-seek="${tr.number}" title="Click anywhere to seek timestamp" class="relative flex items-end gap-[2px] h-9 w-36 sm:w-44 px-2 py-1.5 rounded-[2px] border cursor-ew-resize transition-colors ${
+              isPlaying ? "bg-[#EAEAE8]/90 border-[#E05A3A]/70" : "bg-[#181818]/[0.05] /20 hover:border-[#E05A3A]"
+            }">${bars}</div>
+            <span class="font-mono text-[11.5px] font-semibold text-[#454540] whitespace-nowrap min-w-[84px] text-right tabular-nums shrink-0">${
               isPlaying ? `${formatMMSS(appState.trackProgress * 30)} / 00:30` : tr.duration
             }</span>
           </div>
@@ -2468,29 +2589,61 @@ function renderDetailTracklist(rel) {
    🗂️ RELEASES & ARTISTS DRAWERS
    ============================================================================ */
 function renderReleasesModal() {
+  const statsEl = document.getElementById("modal-stats-strip");
   const cwGrid = document.getElementById("modal-cw-grid");
   const tableEl = document.getElementById("modal-releases-table");
+  const countEl = document.getElementById("modal-results-count");
   const q = (document.getElementById("modal-search-input")?.value || "").toLowerCase().trim();
   const genre = document.getElementById("modal-genre-select")?.value || "All";
   const sort = document.getElementById("modal-sort-select")?.value || "catalog";
+
+  if (statsEl) {
+    const avg = (
+      WATCHED_RELEASES.reduce((sum, r) => sum + r.rating, 0) / Math.max(1, WATCHED_RELEASES.length)
+    ).toFixed(2);
+    const mp = WATCHED_RELEASES.find((r) => r.rating >= 10) || WATCHED_RELEASES[0];
+    statsEl.innerHTML = `
+      <div class="p-4 rounded-[3px] bg-white/70 border /15">
+        <div class="text-[10.5px] uppercase tracking-wider text-[#52524E]">COMPLETED ARCHIVE</div>
+        <div class="mt-1 text-2xl font-extrabold text-[#181818] tabular-nums">${WATCHED_RELEASES.length} <span class="text-xs font-medium text-[#52524E]">TITLES</span></div>
+      </div>
+      <div class="p-4 rounded-[3px] bg-white/70 border /15">
+        <div class="text-[10.5px] uppercase tracking-wider text-[#52524E]">CURRENTLY WATCHING</div>
+        <div class="mt-1 text-2xl font-extrabold text-[#E05A3A] tabular-nums">${ONGOING_RELEASES.length} <span class="text-xs font-medium text-[#52524E]">SERIES</span></div>
+      </div>
+      <div class="p-4 rounded-[3px] bg-white/70 border /15">
+        <div class="text-[10.5px] uppercase tracking-wider text-[#52524E]">MEAN RATING</div>
+        <div class="mt-1 text-2xl font-extrabold text-[#181818] tabular-nums">★ ${avg}</div>
+      </div>
+      <button type="button" id="jump-masterpiece-btn" class="p-4 rounded-[3px] bg-[#181818] text-[#FAF9F6] border border-[#181818] hover:bg-[#E05A3A] hover:border-[#E05A3A] transition-colors text-left group">
+        <div class="text-[10.5px] uppercase tracking-wider text-[#D8D8D4]">👑 10/10 MASTERPIECE</div>
+        <div class="mt-1 text-base sm:text-lg font-extrabold truncate">${mp.shortTitle} →</div>
+      </button>
+    `;
+    document.getElementById("jump-masterpiece-btn")?.addEventListener("click", () => {
+      const idx = WATCHED_RELEASES.findIndex((r) => r.id === mp.id);
+      document.getElementById("releases-modal").classList.add("hidden");
+      switchCategory("all", Math.max(0, idx));
+    });
+  }
 
   if (cwGrid) {
     cwGrid.innerHTML = ONGOING_RELEASES.map((cw, idx) => {
       const pct = Math.min(100, Math.round((cw.currentEpisode / cw.totalEpisodes) * 100));
       return `
-        <div data-cw-idx="${idx}" class="p-4 border border-[#181818]/20 bg-[#EAEAE8] hover:border-[#E05A3A] cursor-pointer transition-all group flex gap-4">
-          <img src="${cw.coverUrl}" alt="${cw.shortTitle}" class="w-16 h-24 object-cover border border-[#181818]/20 shrink-0" />
+        <div data-cw-idx="${idx}" class="p-4 rounded-[3px] border /20 bg-white/75 hover:border-[#E05A3A] hover:-translate-y-0.5 hover:shadow-md cursor-pointer transition-all group flex gap-4">
+          <img src="${cw.coverUrl}" alt="${cw.shortTitle}" class="w-16 h-24 object-cover rounded-[2px] border border-[#181818]/20 shrink-0" />
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between font-mono text-[11px]">
               <span class="text-[#E05A3A] font-bold">● ${cw.catalogCode} — ON-GOING</span>
-              <span class="font-semibold text-[#181818]">Ep ${cw.currentEpisode}/${cw.totalEpisodes} (${pct}%)</span>
+              <span class="font-bold text-[#181818] tabular-nums">Ep ${cw.currentEpisode}/${cw.totalEpisodes} (${pct}%)</span>
             </div>
             <h3 class="mt-1 text-lg font-bold text-[#181818] group-hover:text-[#E05A3A] truncate">${cw.titleEnglish}</h3>
-            <p class="text-xs text-[#6E6E6A] truncate">${cw.titleRomaji}</p>
-            <div class="mt-2.5 w-full h-1.5 bg-[#181818]/10 overflow-hidden"><div class="h-full bg-[#E05A3A]" style="width:${pct}%"></div></div>
-            <div class="mt-2 flex items-center justify-between font-mono text-[11px] text-[#6E6E6A]">
+            <p class="text-xs text-[#4E4E4A] truncate">${cw.titleRomaji}</p>
+            <div class="mt-2.5 w-full h-2 rounded-full bg-[#181818]/10 overflow-hidden"><div class="h-full rounded-full bg-[#E05A3A]" style="width:${pct}%"></div></div>
+            <div class="mt-2.5 flex items-center justify-between font-mono text-[11px] text-[#4E4E4A]">
               <span class="truncate">♪ ${cw.songTitle} — ${cw.songArtist}</span>
-              <span class="text-[#181818] font-bold shrink-0 ml-2">★ ${cw.rating.toFixed(1)}</span>
+              <span class="text-[#181818] font-bold shrink-0 ml-2 tabular-nums">★ ${cw.rating.toFixed(1)}</span>
             </div>
           </div>
         </div>
@@ -2513,6 +2666,7 @@ function renderReleasesModal() {
         const hit =
           r.titleEnglish.toLowerCase().includes(q) ||
           r.titleRomaji.toLowerCase().includes(q) ||
+          r.studio.toLowerCase().includes(q) ||
           r.songArtist.toLowerCase().includes(q) ||
           r.catalogCode.toLowerCase().includes(q);
         if (!hit) return false;
@@ -2525,66 +2679,91 @@ function renderReleasesModal() {
       return a.releaseYear - b.releaseYear || a.catalogCode.localeCompare(b.catalogCode);
     });
 
-    tableEl.innerHTML = filtered
-      .map(
-        (rel) => `
-        <div data-rel-id="${rel.id}" class="py-3 px-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 hover:bg-[#181818]/[0.04] cursor-pointer group">
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="${rel.coverUrl}" alt="${rel.shortTitle}" class="w-8 h-11 object-cover border border-[#181818]/20 shrink-0" />
-            <span class="text-[#6E6E6A] w-16 shrink-0">${rel.catalogCode}</span>
-            <div class="min-w-0 font-sans">
-              <div class="font-semibold text-sm text-[#181818] group-hover:text-[#E05A3A] truncate">${rel.titleEnglish}</div>
-              <div class="text-xs text-[#6E6E6A] truncate">${rel.titleRomaji}</div>
+    if (countEl) countEl.textContent = `${filtered.length} / ${WATCHED_RELEASES.length}`;
+
+    if (filtered.length === 0) {
+      tableEl.innerHTML = `<div class="py-12 text-center font-mono text-xs text-[#4E4E4A]">No releases match your search filter.</div>`;
+    } else {
+      tableEl.innerHTML = filtered
+        .map(
+          (rel) => `
+          <div data-rel-id="${rel.id}" class="py-3.5 px-3 rounded-[2px] flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 hover:bg-white/75 cursor-pointer transition-all group">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <img src="${rel.coverUrl}" alt="${rel.shortTitle}" class="w-9 h-12 object-cover rounded-[2px] border border-[#181818]/20 shrink-0 shadow-sm" />
+              <span class="text-[#4E4E4A] font-semibold w-16 shrink-0">${rel.catalogCode}</span>
+              <div class="min-w-0 font-sans">
+                <div class="font-bold text-[15px] text-[#181818] group-hover:text-[#E05A3A] truncate transition-colors">${rel.titleEnglish}</div>
+                <div class="text-xs text-[#4E4E4A] truncate">${rel.titleRomaji} • ${rel.studio}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 sm:gap-5 shrink-0">
+              <span class="hidden md:inline text-[#4E4E4A]">${rel.genres.slice(0, 2).join(" / ")}</span>
+              <span class="hidden sm:inline text-[#181818] font-semibold tabular-nums">${rel.releaseYear} • ${rel.category}</span>
+              <span class="px-2.5 py-1 rounded-[2px] font-bold tabular-nums ${
+                rel.rating >= 10 ? "bg-[#E05A3A] text-white" : "/15 text-[#181818]"
+              }">${rel.rating >= 10 ? "👑 10.0 / 10" : `★ ${rel.rating.toFixed(1)}`}</span>
+              <span class="hidden sm:inline text-[#E05A3A] opacity-0 group-hover:opacity-100 transition-opacity font-bold">→</span>
             </div>
           </div>
-          <div class="flex items-center gap-5 shrink-0">
-            <span class="hidden md:inline text-[#6E6E6A]">${rel.genres.slice(0, 2).join(" / ")}</span>
-            <span class="hidden sm:inline text-[#181818] font-medium">${rel.releaseYear} • ${rel.category}</span>
-            <span class="px-2.5 py-1 font-bold ${
-              rel.rating >= 10 ? "bg-[#E05A3A] text-white" : "bg-[#181818]/10 text-[#181818]"
-            }">${rel.rating >= 10 ? "👑 10.0 / 10" : `★ ${rel.rating.toFixed(1)}`}</span>
-          </div>
-        </div>
-      `
-      )
-      .join("");
+        `
+        )
+        .join("");
 
-    tableEl.querySelectorAll("[data-rel-id]").forEach((row) => {
-      row.addEventListener("click", () => {
-        const id = row.getAttribute("data-rel-id");
-        const idx = WATCHED_RELEASES.findIndex((r) => r.id === id);
-        document.getElementById("releases-modal").classList.add("hidden");
-        switchCategory("all", Math.max(0, idx));
+      tableEl.querySelectorAll("[data-rel-id]").forEach((row) => {
+        row.addEventListener("click", () => {
+          const id = row.getAttribute("data-rel-id");
+          const idx = WATCHED_RELEASES.findIndex((r) => r.id === id);
+          document.getElementById("releases-modal").classList.add("hidden");
+          switchCategory("all", Math.max(0, idx));
+        });
       });
-    });
+    }
   }
 }
 
 function renderArtistsModal() {
   const grid = document.getElementById("modal-artists-grid");
+  const countEl = document.getElementById("modal-artists-count");
   if (!grid) return;
 
-  grid.innerHTML = ALL_RELEASES.map(
-    (rel) => `
-    <div data-artist-rel="${rel.id}" class="p-4 border border-[#181818]/20 bg-[#EAEAE8] hover:border-[#E05A3A] cursor-pointer transition-all flex gap-3.5 group">
-      <img src="${rel.coverUrl}" alt="${rel.shortTitle}" class="w-12 h-16 object-cover border border-[#181818]/20 shrink-0" />
+  const q = (document.getElementById("modal-artist-search-input")?.value || "").toLowerCase().trim();
+  const filtered = q
+    ? ALL_RELEASES.filter(
+        (rel) =>
+          rel.songArtist.toLowerCase().includes(q) ||
+          rel.songTitle.toLowerCase().includes(q) ||
+          rel.studio.toLowerCase().includes(q) ||
+          rel.titleEnglish.toLowerCase().includes(q) ||
+          rel.titleRomaji.toLowerCase().includes(q) ||
+          rel.catalogCode.toLowerCase().includes(q)
+      )
+    : ALL_RELEASES;
+
+  if (countEl) countEl.textContent = `${filtered.length} / ${ALL_RELEASES.length} SOUNDTRACKS`;
+
+  grid.innerHTML = filtered
+    .map(
+      (rel) => `
+    <div data-artist-rel="${rel.id}" class="p-4 rounded-[3px] border /20 bg-white/75 hover:border-[#E05A3A] hover:-translate-y-0.5 hover:shadow-md cursor-pointer transition-all flex gap-3.5 group">
+      <img src="${rel.coverUrl}" alt="${rel.shortTitle}" class="w-[52px] h-[72px] object-cover rounded-[2px] border border-[#181818]/20 shrink-0 shadow-sm" />
       <div class="flex-1 min-w-0 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between font-mono text-[10px] text-[#6E6E6A]">
-            <span class="truncate">${rel.catalogCode} • ${rel.studio}</span>
-            <span class="text-[#E05A3A] font-bold shrink-0 ml-1">${rel.bpm} BPM</span>
+          <div class="flex items-center justify-between font-mono text-[10.5px] text-[#4E4E4A]">
+            <span class="truncate font-medium">${rel.catalogCode} • ${rel.studio}</span>
+            <span class="text-[#E05A3A] font-bold shrink-0 ml-1 tabular-nums">${rel.bpm} BPM</span>
           </div>
-          <div class="mt-1 text-base font-bold text-[#181818] group-hover:text-[#E05A3A] truncate">${rel.songArtist}</div>
-          <div class="font-mono text-xs text-[#181818] truncate">♪ “${rel.songTitle}”</div>
+          <div class="mt-1 text-base font-extrabold text-[#181818] group-hover:text-[#E05A3A] truncate transition-colors">${rel.songArtist}</div>
+          <div class="font-mono text-xs font-medium text-[#2A2A27] truncate mt-0.5">♪ “${rel.songTitle}”</div>
         </div>
-        <div class="pt-2 mt-2 border-t border-[#181818]/10 flex items-center justify-between font-mono text-[10px] text-[#6E6E6A]">
+        <div class="pt-2 mt-2.5 border-t /15 flex items-center justify-between font-mono text-[11px] text-[#4E4E4A]">
           <span class="truncate">${rel.shortTitle} (${rel.releaseYear})</span>
-          <span class="text-[#181818] font-bold shrink-0">★ ${rel.rating.toFixed(1)}</span>
+          <span class="text-[#181818] font-bold shrink-0 tabular-nums">${rel.rating >= 10 ? "👑 10.0" : `★ ${rel.rating.toFixed(1)}`}</span>
         </div>
       </div>
     </div>
   `
-  ).join("");
+    )
+    .join("");
 
   grid.querySelectorAll("[data-artist-rel]").forEach((card) => {
     card.addEventListener("click", () => {
@@ -2603,6 +2782,7 @@ function renderArtistsModal() {
 
 function switchCategory(cat, startIndex) {
   appState.category = cat;
+  updateSpineHoverPill(null);
   if (cat === "Movie") {
     appState.releases = WATCHED_RELEASES.filter((r) => r.category === "Movie");
   } else if (cat === "TV Series") {
@@ -2613,7 +2793,7 @@ function switchCategory(cat, startIndex) {
     appState.releases = [...WATCHED_RELEASES];
   }
 
-  document.querySelectorAll("#category-tabs .cat-pill").forEach((btn) => {
+  document.querySelectorAll("#category-tabs .cat-pill, #mobile-category-tabs .cat-pill").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-cat") === cat);
   });
 
@@ -2652,6 +2832,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   initThreeScene();
+  // Choreographed Initial Mount Shelf Wave & Header Reveal
+  appState.waveProgress = 0;
+  gsap.to(appState, { waveProgress: 1, duration: 0.92, ease: "power3.out" });
+  const mainHeader = document.getElementById("main-studio-header");
+  if (mainHeader) {
+    gsap.fromTo(mainHeader, { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "expo.out", clearProps: "transform" });
+  }
   syncStageHUD();
   preloadOfficialAnimeArtwork();
   playPopularRadio();
@@ -2696,10 +2883,16 @@ document.addEventListener("DOMContentLoaded", () => {
       appState.hoveredIndex =
         typeof hitObj.userData?.sleeveIndex === "number" ? hitObj.userData.sleeveIndex : null;
       canvasWrap.style.cursor = "pointer";
+      if (appState.hoveredIndex !== null && appState.hoveredIndex !== appState.activeIndex) {
+        updateSpineHoverPill(appState.releases[appState.hoveredIndex] || null);
+      } else {
+        updateSpineHoverPill(null);
+      }
     } else {
       appState.isHoveredDisc = false;
       appState.hoveredIndex = null;
       canvasWrap.style.cursor = "grab";
+      updateSpineHoverPill(null);
     }
   });
 
@@ -2744,6 +2937,14 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   window.addEventListener("keydown", (e) => {
+    const tag = e.target?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+      if (e.key === "Escape") {
+        document.getElementById("releases-modal").classList.add("hidden");
+        document.getElementById("artists-modal").classList.add("hidden");
+      }
+      return;
+    }
     const releasesModal = document.getElementById("releases-modal");
     const artistsModal = document.getElementById("artists-modal");
     if (!releasesModal.classList.contains("hidden") || !artistsModal.classList.contains("hidden")) {
@@ -2806,17 +3007,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (appState.diveState === "detail") triggerReverseDiveOut();
   });
 
-  document.querySelectorAll("#category-tabs .cat-pill").forEach((btn) => {
+  document.querySelectorAll("#category-tabs .cat-pill, #mobile-category-tabs .cat-pill").forEach((btn) => {
     btn.addEventListener("click", () => switchCategory(btn.getAttribute("data-cat")));
-  });
-
-  document.getElementById("toggle-art-mode-btn")?.addEventListener("click", () => {
-    appState.useOfficialPosters = !appState.useOfficialPosters;
-    document.getElementById("art-mode-label").textContent = appState.useOfficialPosters
-      ? "ANIME ART"
-      : "SWISS MINIMAL";
-    rebuildSleeveMaterials();
-    updateActiveDiscTexture();
   });
 
   document.getElementById("nav-releases-btn")?.addEventListener("click", () => {
@@ -2824,7 +3016,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const modal = document.getElementById("releases-modal");
     const willOpen = modal.classList.contains("hidden");
     modal.classList.toggle("hidden", !willOpen);
-    if (willOpen) renderReleasesModal();
+    updateSpineHoverPill(null);
+    if (willOpen) {
+      renderReleasesModal();
+      const inner = document.getElementById("releases-modal-inner");
+      if (inner) gsap.fromTo(inner, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out", clearProps: "transform" });
+    }
   });
 
   document.getElementById("close-releases-modal-btn")?.addEventListener("click", () => {
@@ -2834,13 +3031,19 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("modal-search-input")?.addEventListener("input", renderReleasesModal);
   document.getElementById("modal-genre-select")?.addEventListener("change", renderReleasesModal);
   document.getElementById("modal-sort-select")?.addEventListener("change", renderReleasesModal);
+  document.getElementById("modal-artist-search-input")?.addEventListener("input", renderArtistsModal);
 
   document.getElementById("nav-artists-btn")?.addEventListener("click", () => {
     document.getElementById("releases-modal").classList.add("hidden");
     const modal = document.getElementById("artists-modal");
     const willOpen = modal.classList.contains("hidden");
     modal.classList.toggle("hidden", !willOpen);
-    if (willOpen) renderArtistsModal();
+    updateSpineHoverPill(null);
+    if (willOpen) {
+      renderArtistsModal();
+      const inner = document.getElementById("artists-modal-inner");
+      if (inner) gsap.fromTo(inner, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out", clearProps: "transform" });
+    }
   });
 
   document.getElementById("close-artists-modal-btn")?.addEventListener("click", () => {
@@ -2851,18 +3054,22 @@ document.addEventListener("DOMContentLoaded", () => {
     appState.radioActive = !appState.radioActive;
     const dot = document.getElementById("radio-status-dot");
     const banner = document.getElementById("radio-live-banner");
+    const eqBars = document.getElementById("radio-eq-bars");
     if (appState.radioActive) {
       dot.classList.remove("bg-[#6E6E6A]");
       dot.classList.add("bg-[#E05A3A]", "animate-ping");
       banner.classList.remove("hidden");
       banner.classList.add("flex");
       appState.soundEnabled = true;
-      playPopularRadio(appState.radioHitIndex);
+      document.getElementById("radio-mute-btn").textContent = "MUTE";
+      eqBars?.classList.remove("eq-paused");
+      playPopularRadio();
     } else {
       dot.classList.remove("bg-[#E05A3A]", "animate-ping");
       dot.classList.add("bg-[#6E6E6A]");
       banner.classList.add("hidden");
       banner.classList.remove("flex");
+      eqBars?.classList.add("eq-paused");
       stopTrackSynth();
     }
   });
@@ -2870,8 +3077,14 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("radio-mute-btn")?.addEventListener("click", () => {
     appState.soundEnabled = !appState.soundEnabled;
     document.getElementById("radio-mute-btn").textContent = appState.soundEnabled ? "MUTE" : "PLAY";
-    if (!appState.soundEnabled) stopTrackSynth();
-    else playPopularRadio();
+    const eqBars = document.getElementById("radio-eq-bars");
+    if (!appState.soundEnabled) {
+      eqBars?.classList.add("eq-paused");
+      stopTrackSynth();
+    } else {
+      eqBars?.classList.remove("eq-paused");
+      playPopularRadio();
+    }
   });
 
   document.getElementById("back-to-shelf-btn")?.addEventListener("click", () => triggerReverseDiveOut());

@@ -4,16 +4,17 @@
    - Studio Backdrop: #EAEAE8
    - Bottom Vignette: #D2D2CF
    - Deep Charcoal Ink: #181818
-   - Muted Slate Metadata: #6E6E6A
+   - High-Contrast Slate Metadata: #4E4E4A
    - Brushed Silver-Steel Platter Rim: #B8B9B4
    - Vermilion / Coral Accent Dot: #E05A3A
    ============================================================================ */
 
 :root {
   --studio-bg: #EAEAE8;
+  --studio-surface: #F4F4F1;
   --studio-vignette: #D2D2CF;
   --studio-ink: #181818;
-  --studio-slate: #6E6E6A;
+  --studio-slate: #4E4E4A;
   --studio-platter: #B8B9B4;
   --studio-coral: #E05A3A;
 }
@@ -32,13 +33,24 @@ body {
   color: var(--studio-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: #E05A3A;
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid #E05A3A;
+  outline-offset: 2px;
 }
 
 .studio-backdrop {
   background: radial-gradient(
-    circle at 50% 38%,
-    #EAEAE8 0%,
-    #E2E2DF 58%,
+    circle at 50% 34%,
+    #EDEDEB 0%,
+    #E4E4E1 56%,
     #D2D2CF 100%
   );
 }
@@ -48,7 +60,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 10;
-  opacity: 0.032;
+  opacity: 0.026;
   background-image: radial-gradient(#181818 0.75px, transparent 0.75px),
     radial-gradient(#181818 0.75px, #EAEAE8 0.75px);
   background-size: 24px 24px;
@@ -57,23 +69,25 @@ body {
 
 .cat-pill {
   color: var(--studio-slate);
-  transition: all 0.18s ease;
+  border-radius: 2px;
+  transition: all 0.2s ease;
 }
 
 .cat-pill:hover {
   color: var(--studio-ink);
+  background-color: rgba(24, 24, 24, 0.07);
 }
 
 .cat-pill.active {
   background-color: var(--studio-ink);
-  color: var(--studio-bg);
-  font-weight: 600;
+  color: #FAF9F6;
+  font-weight: 700;
 }
 
 .hud-nav-link.active {
   color: var(--studio-coral);
   font-weight: 600;
-  border-bottom: 1.5px solid var(--studio-coral);
+  border-bottom: 2px solid var(--studio-coral);
 }
 
 .detail-media-tab.active {
@@ -82,10 +96,87 @@ body {
   font-weight: 700;
 }
 
+/* Entrance & Micro-Interaction Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pillPopIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes eqPulseA {
+  0%, 100% { transform: scaleY(0.28); }
+  45% { transform: scaleY(1); }
+  75% { transform: scaleY(0.52); }
+}
+
+@keyframes eqPulseB {
+  0%, 100% { transform: scaleY(0.62); }
+  35% { transform: scaleY(0.24); }
+  70% { transform: scaleY(0.96); }
+}
+
+@keyframes eqPulseC {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(0.88); }
+  80% { transform: scaleY(0.32); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pillPop {
+  animation: pillPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Live Audio Equalizer Micro-Bars */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eq-bar {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 1px;
+  background-color: #E05A3A;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.eq-bar-1 { animation: eqPulseA 0.78s ease-in-out infinite; }
+.eq-bar-2 { animation: eqPulseB 0.62s ease-in-out infinite 0.08s; }
+.eq-bar-3 { animation: eqPulseC 0.84s ease-in-out infinite 0.16s; }
+.eq-bar-4 { animation: eqPulseB 0.72s ease-in-out infinite 0.24s; }
+
+.eq-bars.eq-paused .eq-bar {
+  animation: none;
+  transform: scaleY(0.25);
+  opacity: 0.45;
+}
+
 /* Custom Minimalist Scrollbar for Detail & Index Overlays */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -93,7 +184,8 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #B8B9B4;
+  background: #B4B5B0;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {

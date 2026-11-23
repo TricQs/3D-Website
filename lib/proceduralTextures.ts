@@ -120,21 +120,28 @@ export function getSpineTexture(
     ctx.fill();
   }
 
-  // Vertical Spine Title & Artist (Centered cleanly below artwork inset)
+  // Vertical Spine Title & Artist (Centered cleanly below artwork inset, auto-fitted)
   ctx.save();
   ctx.translate(128, 590);
   ctx.rotate(Math.PI / 2);
 
   ctx.fillStyle = release.spineTextColor;
-  ctx.font = "800 32px 'Inter', 'Helvetica Neue', sans-serif";
+  const spineTitleUpper = release.shortTitle.toUpperCase();
+  let spineFontSize = 32;
+  ctx.font = `800 ${spineFontSize}px 'Inter', 'Helvetica Neue', sans-serif`;
+  while (spineFontSize > 22 && ctx.measureText(spineTitleUpper).width > 540) {
+    spineFontSize -= 2;
+    ctx.font = `800 ${spineFontSize}px 'Inter', 'Helvetica Neue', sans-serif`;
+  }
   ctx.textAlign = "center";
   ctx.textBaseline = "bottom";
-  ctx.fillText(release.shortTitle.toUpperCase(), 0, -4);
+  ctx.fillText(spineTitleUpper, 0, -4);
 
-  ctx.globalAlpha = 0.78;
-  ctx.font = "500 18px 'IBM Plex Mono', monospace";
+  ctx.globalAlpha = 0.86;
+  ctx.font = "600 18px 'IBM Plex Mono', monospace";
   ctx.textBaseline = "top";
-  ctx.fillText(`${release.songArtist.toUpperCase()}  •  ${release.studio.toUpperCase()}`, 0, 8);
+  const spineMeta = `${release.songArtist.toUpperCase()}  •  ${release.studio.toUpperCase()}`.slice(0, 40);
+  ctx.fillText(spineMeta, 0, 8);
   ctx.restore();
 
   // Bottom Personal Rating Seal on Spine
@@ -193,60 +200,74 @@ export function getFrontCoverTexture(
   }
 
   // Editorial top & bottom scrims for razor-sharp typography over any anime art
-  const topGrad = ctx.createLinearGradient(0, 0, 0, 210);
-  topGrad.addColorStop(0, "rgba(16, 16, 15, 0.84)");
-  topGrad.addColorStop(1, "rgba(16, 16, 15, 0.0)");
+  const topGrad = ctx.createLinearGradient(0, 0, 0, 228);
+  topGrad.addColorStop(0, "rgba(14, 14, 13, 0.88)");
+  topGrad.addColorStop(0.55, "rgba(14, 14, 13, 0.42)");
+  topGrad.addColorStop(1, "rgba(14, 14, 13, 0.0)");
   ctx.fillStyle = topGrad;
-  ctx.fillRect(0, 0, 1024, 210);
+  ctx.fillRect(0, 0, 1024, 228);
 
-  const botGrad = ctx.createLinearGradient(0, 610, 0, 1024);
-  botGrad.addColorStop(0, "rgba(14, 14, 13, 0.0)");
-  botGrad.addColorStop(0.46, "rgba(14, 14, 13, 0.78)");
-  botGrad.addColorStop(1, "rgba(14, 14, 13, 0.96)");
+  const botGrad = ctx.createLinearGradient(0, 580, 0, 1024);
+  botGrad.addColorStop(0, "rgba(12, 12, 11, 0.0)");
+  botGrad.addColorStop(0.42, "rgba(12, 12, 11, 0.78)");
+  botGrad.addColorStop(0.75, "rgba(12, 12, 11, 0.94)");
+  botGrad.addColorStop(1, "rgba(12, 12, 11, 0.98)");
   ctx.fillStyle = botGrad;
-  ctx.fillRect(0, 610, 1024, 414);
+  ctx.fillRect(0, 580, 1024, 444);
 
-  // Subtle Inner Margin Framing
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.30)";
+  // Subtle Studio Edge Gloss & Inner Margin Framing
+  const sheenGrad = ctx.createLinearGradient(0, 0, 1024, 420);
+  sheenGrad.addColorStop(0, "rgba(255, 255, 255, 0.14)");
+  sheenGrad.addColorStop(0.32, "rgba(255, 255, 255, 0.02)");
+  sheenGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = sheenGrad;
+  ctx.fillRect(0, 0, 1024, 420);
+
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
   ctx.lineWidth = 2.5;
   ctx.strokeRect(28, 28, 968, 968);
 
   // Top-Left Metadata
-  ctx.fillStyle = "#FAF9F6";
+  ctx.fillStyle = "#FFFFFF";
   ctx.font = "700 22px 'IBM Plex Mono', monospace";
   ctx.textAlign = "left";
   ctx.fillText(`DISC ARCHIVE  —  ${release.catalogCode}`, 56, 76);
 
-  ctx.fillStyle = "rgba(250, 249, 246, 0.80)";
-  ctx.font = "500 18px 'IBM Plex Mono', monospace";
+  ctx.fillStyle = "rgba(250, 249, 246, 0.88)";
+  ctx.font = "600 18px 'IBM Plex Mono', monospace";
   ctx.fillText(
     `${release.releaseYear}  •  ${release.category.toUpperCase()}  •  ${release.studio.toUpperCase()}`,
     56,
     108
   );
 
-  // Top-Right Score Stamp
+  // Top-Right Score Stamp with Crisp Shadow
   const scoreBadgeText = release.isOngoing
     ? `EP ${release.currentEpisode}/${release.totalEpisodes} • ★ ${release.rating.toFixed(1)}`
     : release.rating >= 10
     ? "👑 10.0 / 10"
     : `★ ${release.rating.toFixed(1)} / 10`;
 
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.38)";
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetY = 4;
   ctx.fillStyle = "#E05A3A";
-  ctx.fillRect(710, 48, 258, 54);
+  ctx.fillRect(706, 48, 262, 54);
+  ctx.restore();
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "700 23px 'IBM Plex Mono', monospace";
   ctx.textAlign = "center";
-  ctx.fillText(scoreBadgeText, 839, 83);
+  ctx.fillText(scoreBadgeText, 837, 83);
   ctx.textAlign = "left";
 
-  // Bottom Title Block
+  // Bottom Title Block (Auto-fitted so long English titles stay razor-sharp inside margins)
   ctx.fillStyle = "#E05A3A";
   ctx.beginPath();
   ctx.arc(66, 804, 8, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = "rgba(250, 249, 246, 0.92)";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
   ctx.font = "600 19px 'IBM Plex Mono', monospace";
   ctx.fillText(
     `${release.genres.join(" / ").toUpperCase()}  •  ${release.bpm} BPM  •  ${release.ageRating}`,
@@ -255,17 +276,26 @@ export function getFrontCoverTexture(
   );
 
   ctx.fillStyle = "#FFFFFF";
-  ctx.font = "800 54px 'Inter', 'Helvetica Neue', sans-serif";
-  const displayTitle = release.titleEnglish.length > 26 ? release.shortTitle : release.titleEnglish;
+  const displayTitle = release.titleEnglish.length > 34 ? release.shortTitle : release.titleEnglish;
+  let titleFontSize = 54;
+  ctx.font = `800 ${titleFontSize}px 'Inter', 'Helvetica Neue', sans-serif`;
+  while (titleFontSize > 34 && ctx.measureText(displayTitle).width > 904) {
+    titleFontSize -= 2;
+    ctx.font = `800 ${titleFontSize}px 'Inter', 'Helvetica Neue', sans-serif`;
+  }
   ctx.fillText(displayTitle, 56, 882);
 
-  ctx.fillStyle = "rgba(234, 234, 232, 0.84)";
+  ctx.fillStyle = "rgba(240, 240, 236, 0.9)";
   ctx.font = "500 22px 'Inter', 'Helvetica Neue', sans-serif";
-  ctx.fillText(release.titleRomaji, 56, 922);
+  ctx.fillText(release.titleRomaji.slice(0, 56), 56, 922);
 
-  ctx.fillStyle = "#F5A894";
+  ctx.fillStyle = "#FFB4A0";
   ctx.font = "600 20px 'IBM Plex Mono', monospace";
-  ctx.fillText(`♪ ${release.songTitle.toUpperCase()} — ${release.songArtist.toUpperCase()}`, 56, 966);
+  ctx.fillText(
+    `♪ ${release.songTitle.toUpperCase()} — ${release.songArtist.toUpperCase()}`.slice(0, 56),
+    56,
+    966
+  );
 
   const tex = configureTexture(new THREE.CanvasTexture(canvas));
   frontTextureCache.set(cacheKey, tex);
@@ -459,7 +489,11 @@ export function getVinylDiscTexture(
 
   if (externalPosterImg) {
     drawCoverImage(ctx, externalPosterImg, cx - 198, cy - 198, 396, 396, 0.24);
-    ctx.fillStyle = "rgba(16, 16, 15, 0.44)";
+    const labelShade = ctx.createRadialGradient(cx, cy, 42, cx, cy, 198);
+    labelShade.addColorStop(0, "rgba(14, 14, 13, 0.42)");
+    labelShade.addColorStop(0.65, "rgba(14, 14, 13, 0.56)");
+    labelShade.addColorStop(1, "rgba(10, 10, 9, 0.78)");
+    ctx.fillStyle = labelShade;
     ctx.fillRect(cx - 198, cy - 198, 396, 396);
   } else {
     ctx.fillStyle = release.spineColor;
