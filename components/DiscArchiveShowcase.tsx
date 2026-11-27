@@ -12,12 +12,15 @@ import {
   WATCHED_ANIME_RELEASES
 } from "@/lib/animeArchiveData";
 import {
+  attachTrackProgressListener,
   formatTimeMMSS,
   generateWaveformBars,
+  isTrackKeyCurrentlyPlaying,
   playBounceSwapSound,
   playDiveTransitionSound,
   playMechanicalStepSound,
   seekTrackPreview,
+  setCurrentTrackLoop,
   startTrackSynthPreview,
   stopAllTrackPreviews
 } from "@/lib/webAudioEngine";
@@ -55,6 +58,14 @@ function formatRulerYear(yr: number): string {
   return `'${String(yr).slice(2)}`;
 }
 
+function parseTrackDurationSec(durStr: string): number {
+  const parts = durStr.split(":").map(Number);
+  if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
+    return Math.max(10, parts[0] * 60 + parts[1]);
+  }
+  return 210;
+}
+
 function getRatingTier(score: number): { label: string; badgeClass: string } {
   if (score >= 10) {
     return { label: "MASTERPIECE", badgeClass: "bg-[#E05A3A] text-white" };
@@ -66,7 +77,7 @@ function getRatingTier(score: number): { label: string; badgeClass: string } {
     return { label: "HIGHLY RATED", badgeClass: "bg-[#181818]/85 text-[#FAF9F6]" };
   }
   if (score >= 8.0) {
-    return { label: "GREAT WATCH", badgeClass: "/15 text-[#181818]" };
+    return { label: "GREAT WATCH", badgeClass: "bg-[#181818]/15 text-[#181818]" };
   }
   return { label: "SOLID PICK", badgeClass: "bg-[#181818]/10 text-[#4E4E4A]" };
 }
@@ -319,14 +330,26 @@ export default function DiscArchiveShowcase() {
     }
   }, [activeModal]);
 
-  // Play the currently viewed disc's own Official Theme Song with smooth fade-out -> fade-in crossfade
+  // Play the currently viewed disc's own Official Theme Song seamlessly (no restart if already playing!)
   const playActiveDiscRadio = useCallback(
     (rel: AnimeRelease | undefined, fadeOutPrevMs = 260) => {
       if (!soundEnabled || !radioActive || !rel) return;
 
       const track = rel.tracks[0];
+      if (!track) return;
+      const trackKey = `${rel.id}::${track.number}`;
+
+      // If this exact disc's Track 01 is ALREADY playing (e.g. returning from Detail View), continue seamlessly!
+      if (isTrackKeyCurrentlyPlaying(trackKey)) {
+        setCurrentTrackLoop(true);
+        attachTrackProgressListener(undefined, undefined);
+        return;
+      }
+
       startTrackSynthPreview(track, {
-        useRealOstUrl: rel.songPreviewUrl,
+        trackKey,
+        youtubeId: track.youtubeId,
+        useRealOstUrl: track.previewUrl || rel.songPreviewUrl,
         fadeInMs: 620,
         fadeOutPrevMs,
         loop: true,
@@ -412,19 +435,23 @@ export default function DiscArchiveShowcase() {
             setBounceDiscRelease(null);
             if (soundEnabled) {
               const tr = nextRel.tracks[0];
-              setPlayingTrackNum(tr.number);
-              startTrackSynthPreview(tr, {
-                useRealOstUrl: tr.previewUrl || nextRel.songPreviewUrl,
-                fadeInMs: 520,
-                fadeOutPrevMs: 0,
-                onProgress: ({ progress, currentTimeSec, durationSec, levels }) => {
-                  setTrackProgress(progress);
-                  setTrackCurrentSec(currentTimeSec);
-                  setTrackDurationSec(durationSec);
-                  setLiveWaveLevels(levels);
-                },
-                onEnded: () => setPlayingTrackNum(null)
-              });
+              if (tr) {
+                setPlayingTrackNum(tr.number);
+                startTrackSynthPreview(tr, {
+                  trackKey: `${nextRel.id}::${tr.number}`,
+                  youtubeId: tr.youtubeId,
+                  useRealOstUrl: tr.previewUrl || nextRel.songPreviewUrl,
+                  fadeInMs: 520,
+                  fadeOutPrevMs: 0,
+                  onProgress: ({ progress, currentTimeSec, durationSec, levels }) => {
+                    setTrackProgress(progress);
+                    setTrackCurrentSec(currentTimeSec);
+                    setTrackDurationSec(durationSec);
+                    setLiveWaveLevels(levels);
+                  },
+                  onEnded: () => setPlayingTrackNum(null)
+                });
+              }
             }
           }
         });
@@ -498,12 +525,11 @@ export default function DiscArchiveShowcase() {
     [isDetailSwitching, releases, safeIndex, soundEnabled]
   );
 
-  // Trigger Signature GSAP Spindle-Hole Camera Dive
+  // Trigger Signature GSAP Spindle-Hole Camera Dive (KEEP active disc audio playing seamlessly!)
   const handleTriggerDive = useCallback(() => {
     if (diveState !== "shelf") return;
     setHasInteracted(true);
     setHoveredSpineRelease(null);
-    stopAllTrackPreviews(260);
     playDiveTransitionSound(true, soundEnabled);
     setDetailMediaMode("key-visual");
     setDiveState("diving-in");
@@ -513,20 +539,49 @@ export default function DiscArchiveShowcase() {
     setDiveState("detail");
     if (soundEnabled && activeRelease) {
       const tr = activeRelease.tracks[0];
+      if (!tr) return;
+      const trackKey = `${activeRelease.id}::${tr.number}`;
       setPlayingTrackNum(tr.number);
+
+      const handleProgress = ({
+        progress,
+        currentTimeSec,
+        durationSec,
+        levels
+      }: {
+        progress: number;
+        currentTimeSec: number;
+        durationSec: number;
+        levels: number[];
+      }) => {
+        setTrackProgress(progress);
+        setTrackCurrentSec(currentTimeSec);
+        setTrackDurationSec(durationSec);
+        setLiveWaveLevels(levels);
+      };
+
+      const handleEnded = () => {
+        setPlayingTrackNum(null);
+      };
+
+      // SEAMLESS CONTINUITY: If Track 01 is ALREADY playing from the shelf, DO NOT replay it — just sync UI!
+      if (isTrackKeyCurrentlyPlaying(trackKey)) {
+        setCurrentTrackLoop(false);
+        attachTrackProgressListener(handleProgress, handleEnded);
+        return;
+      }
+
       setTrackProgress(0);
       setTrackCurrentSec(0);
+      setTrackDurationSec(parseTrackDurationSec(tr.duration));
       startTrackSynthPreview(tr, {
+        trackKey,
+        youtubeId: tr.youtubeId,
         useRealOstUrl: tr.previewUrl || activeRelease.songPreviewUrl,
         fadeInMs: 560,
         fadeOutPrevMs: 180,
-        onProgress: ({ progress, currentTimeSec, durationSec, levels }) => {
-          setTrackProgress(progress);
-          setTrackCurrentSec(currentTimeSec);
-          setTrackDurationSec(durationSec);
-          setLiveWaveLevels(levels);
-        },
-        onEnded: () => setPlayingTrackNum(null)
+        onProgress: handleProgress,
+        onEnded: handleEnded
       });
     }
   }, [activeRelease, soundEnabled]);
@@ -570,7 +625,19 @@ export default function DiscArchiveShowcase() {
   // Reverse GSAP Camera Dive back out through the spinning spindle hole
   const handleBackToShelf = useCallback(() => {
     if (diveState !== "detail" || isDetailSwitching) return;
-    stopAllTrackPreviews(240);
+    const isSameMainTrackPlaying =
+      radioActive &&
+      soundEnabled &&
+      activeRelease?.tracks[0] &&
+      isTrackKeyCurrentlyPlaying(`${activeRelease.id}::${activeRelease.tracks[0].number}`);
+
+    if (isSameMainTrackPlaying) {
+      // Keep Track 01 playing seamlessly when returning to the 3D shelf!
+      setCurrentTrackLoop(true);
+      attachTrackProgressListener(undefined, undefined);
+    } else {
+      stopAllTrackPreviews(240);
+    }
     setPlayingTrackNum(null);
     playDiveTransitionSound(false, soundEnabled);
 
@@ -587,7 +654,7 @@ export default function DiscArchiveShowcase() {
     } else {
       setDiveState("diving-out");
     }
-  }, [diveState, isDetailSwitching, soundEnabled]);
+  }, [activeRelease, diveState, isDetailSwitching, radioActive, soundEnabled]);
 
   const handleDiveOutComplete = useCallback(() => {
     setDiveState("shelf");
@@ -781,11 +848,14 @@ export default function DiscArchiveShowcase() {
       return;
     }
 
+    const estDur = parseTrackDurationSec(track.duration);
     setPlayingTrackNum(track.number);
     setTrackProgress(seekRatio ?? 0);
-    setTrackCurrentSec((seekRatio ?? 0) * 30);
-    setTrackDurationSec(30);
+    setTrackCurrentSec((seekRatio ?? 0) * estDur);
+    setTrackDurationSec(estDur);
     startTrackSynthPreview(track, {
+      trackKey: `${activeRelease.id}::${track.number}`,
+      youtubeId: track.youtubeId,
       useRealOstUrl: track.previewUrl || activeRelease.songPreviewUrl,
       fadeInMs: 280,
       fadeOutPrevMs: 120,
@@ -797,7 +867,14 @@ export default function DiscArchiveShowcase() {
         setLiveWaveLevels(levels);
       },
       onEnded: () => {
-        setPlayingTrackNum(null);
+        // Auto-advance to the next OP/ED track in this anime's full tracklist!
+        const curIdx = activeRelease.tracks.findIndex((t) => t.number === track.number);
+        const nextTr = curIdx >= 0 ? activeRelease.tracks[curIdx + 1] : undefined;
+        if (nextTr) {
+          handleTrackPlayOrSeek(nextTr, 0);
+        } else {
+          setPlayingTrackNum(null);
+        }
       }
     });
   };
@@ -917,7 +994,7 @@ export default function DiscArchiveShowcase() {
           ==================================================================== */}
       <header
         ref={headerRef}
-        className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 sm:px-6 md:px-9 h-16 border-b /15 bg-[#EAEAE8]/95 backdrop-blur-md shadow-[0_1px_12px_rgba(24,24,24,0.04)]"
+        className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 sm:px-6 md:px-9 h-16 border-b border-[#181818]/15 bg-[#EAEAE8]/95 backdrop-blur-md shadow-[0_1px_12px_rgba(24,24,24,0.04)]"
       >
         {/* Top-Left: DISC ARCHIVE + Kinetic Category Filter Tabs */}
         <div className="flex items-center gap-3.5 shrink-0">
@@ -972,7 +1049,7 @@ export default function DiscArchiveShowcase() {
             className={`px-2 py-0.5 rounded-[2px] text-[10px] font-bold shrink-0 tabular-nums ${
               activeRelease?.rating >= 10
                 ? "bg-[#E05A3A] text-white"
-                : "/15 text-[#181818]"
+                : "bg-[#181818]/15 text-[#181818]"
             }`}
           >
             {activeRelease?.rating >= 10 ? "👑 10.0" : `★ ${activeRelease?.rating.toFixed(1)}`}
@@ -1034,7 +1111,7 @@ export default function DiscArchiveShowcase() {
       {/* Mobile & Tablet Compact Category Filter Bar (Accessible below 1024px) */}
       {diveState === "shelf" && activeModal === "none" && (
         <div className="lg:hidden fixed top-[68px] left-0 right-0 z-[25] flex justify-center px-3 pointer-events-none">
-          <div className="pointer-events-auto inline-flex items-center gap-1 p-1 /95 backdrop-blur-md border border-[#181818]/15 rounded-sm shadow-sm font-mono text-[10px]">
+          <div className="pointer-events-auto inline-flex items-center gap-1 p-1 bg-[#EAEAE8]/95 backdrop-blur-md border border-[#181818]/15 rounded-sm shadow-sm font-mono text-[10px]">
             {CATEGORY_TABS.map((tab) => {
               const active = category === tab.id;
               return (
@@ -1095,7 +1172,7 @@ export default function DiscArchiveShowcase() {
             <span className="font-semibold text-[#181818]">{activeRelease?.releaseYear}</span>
           </div>
 
-          <div className="w-40 h-[2px] /15 overflow-hidden rounded-full">
+          <div className="w-40 h-[2px] bg-[#181818]/15 overflow-hidden rounded-full">
             <div
               className="h-full bg-[#E05A3A] transition-all duration-300 ease-out"
               style={{ width: `${shelfProgressPct}%` }}
@@ -1192,27 +1269,43 @@ export default function DiscArchiveShowcase() {
         )}
 
         {/* ====================================================================
-            3. CLEAN FLOATING EDITORIAL RELEASE CAPTION + GSAP TEXT REVEAL
+            3. LEFT & RIGHT EDGE SHELF NAVIGATION BUTTONS (← PREV / NEXT →)
+            ==================================================================== */}
+        <button
+          type="button"
+          onClick={() => selectReleaseIndex(safeIndex - 1)}
+          disabled={safeIndex <= 0}
+          aria-label="Previous Release"
+          className={`fixed left-3 sm:left-5 md:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#EAEAE8]/90 backdrop-blur-sm border border-[#181818]/30 shadow-md flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] hover:scale-105 disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 ${
+            diveState === "shelf" ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
+        >
+          <span className="text-lg leading-none font-semibold">←</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => selectReleaseIndex(safeIndex + 1)}
+          disabled={safeIndex >= releases.length - 1}
+          aria-label="Next Release"
+          className={`fixed right-3 sm:right-5 md:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#EAEAE8]/90 backdrop-blur-sm border border-[#181818]/30 shadow-md flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] hover:scale-105 disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 ${
+            diveState === "shelf" ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
+        >
+          <span className="text-lg leading-none font-semibold">→</span>
+        </button>
+
+        {/* ====================================================================
+            3B. CLEAN FLOATING EDITORIAL RELEASE CAPTION + GSAP TEXT REVEAL
             (NO boxy card, NO chunky blocks behind — pure Swiss clarity!)
             ==================================================================== */}
         <section
-          aria-label="Active Release Caption and Shelf Controls"
+          aria-label="Active Release Caption"
           className={`pointer-events-none fixed bottom-[86px] md:bottom-[92px] left-0 right-0 z-20 flex items-center justify-center px-4 transition-all duration-300 ${
             diveState === "shelf" ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          <div className="pointer-events-auto flex items-center justify-between w-full max-w-2xl gap-3 sm:gap-5 md:gap-8">
-            {/* Left Circular Outlined Button (←) */}
-            <button
-              type="button"
-              onClick={() => selectReleaseIndex(safeIndex - 1)}
-              disabled={safeIndex <= 0}
-              aria-label="Previous Release"
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EAEAE8]/75 backdrop-blur-sm border border-[#181818]/35 shadow-sm flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 shrink-0"
-            >
-              <span className="text-base leading-none font-medium">←</span>
-            </button>
-
+          <div className="pointer-events-auto flex items-center justify-center w-full max-w-2xl">
             {/* Pure Floating Swiss Editorial Typography (Zero Box, Animated via GSAP!) */}
             <div
               ref={captionRef}
@@ -1256,17 +1349,6 @@ export default function DiscArchiveShowcase() {
                 [ CLICK COVER OR DISC TO OPEN DOSSIER ↗ ]
               </span>
             </div>
-
-            {/* Right Circular Outlined Button (→) */}
-            <button
-              type="button"
-              onClick={() => selectReleaseIndex(safeIndex + 1)}
-              disabled={safeIndex >= releases.length - 1}
-              aria-label="Next Release"
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#EAEAE8]/75 backdrop-blur-sm border border-[#181818]/35 shadow-sm flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 shrink-0"
-            >
-              <span className="text-base leading-none font-medium">→</span>
-            </button>
           </div>
         </section>
 
@@ -1275,7 +1357,7 @@ export default function DiscArchiveShowcase() {
             (Hold & drag anywhere all the way to the top of the website!)
             ==================================================================== */}
         <footer
-          className={`fixed bottom-0 left-0 right-0 z-20 h-[80px] px-4 md:px-10 pb-2.5 pt-1.5 bg-gradient-to-t from-[#CFCFCC]/95 /90 to-transparent backdrop-blur-[2px] flex flex-col justify-end transition-opacity duration-300 ${
+          className={`fixed bottom-0 left-0 right-0 z-20 h-[80px] px-4 md:px-10 pb-2.5 pt-1.5 bg-gradient-to-t from-[#CFCFCC]/95 via-[#EAEAE8]/90 to-transparent backdrop-blur-[2px] flex flex-col justify-end transition-opacity duration-300 ${
             diveState === "shelf" ? "opacity-100" : "opacity-0"
           }`}
         >
@@ -1408,7 +1490,7 @@ export default function DiscArchiveShowcase() {
           )}
 
           {/* Sticky Detail Sub-Header so Back / Prev / Next remain effortlessly accessible while scrolling */}
-          <div className="sticky top-0 z-20 bg-[#EAEAE8]/95 backdrop-blur-md border-b /15">
+          <div className="sticky top-0 z-20 bg-[#EAEAE8]/95 backdrop-blur-md border-b border-[#181818]/15">
             <div className="max-w-6xl mx-auto px-5 md:px-10 py-3.5 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
@@ -1514,7 +1596,7 @@ export default function DiscArchiveShowcase() {
                           setPlayingTrackNum(null);
                           setDetailMediaMode("trailer");
                         }}
-                        className="absolute inset-0 bg-[#181818]/0 group-hover:/50 flex items-center justify-center transition-all"
+                        className="absolute inset-0 bg-[#181818]/0 group-hover:bg-[#181818]/50 flex items-center justify-center transition-all"
                       >
                         <span className="opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 px-5 py-2.5 rounded-[2px] bg-[#E05A3A] text-white font-mono text-xs font-bold uppercase tracking-widest shadow-xl">
                           ▶ PLAY OFFICIAL TRAILER / OP
@@ -1527,7 +1609,7 @@ export default function DiscArchiveShowcase() {
                         <span>TRAILER READY</span>
                       </div>
 
-                      <div className="pointer-events-none absolute bottom-3 left-3 right-3 px-3 py-2 rounded-[2px] /90 backdrop-blur-sm text-[#FAF9F6] font-mono text-[11px] uppercase tracking-wider flex justify-between gap-2 border border-white/10">
+                      <div className="pointer-events-none absolute bottom-3 left-3 right-3 px-3 py-2 rounded-[2px] bg-[#141413]/90 backdrop-blur-sm text-[#FAF9F6] font-mono text-[11px] uppercase tracking-wider flex justify-between gap-2 border border-white/10">
                         <span className="truncate font-medium">{activeRelease.titleRomaji}</span>
                         <span className="shrink-0 text-[#D8D8D4] font-semibold">{activeRelease.studio}</span>
                       </div>
@@ -1565,7 +1647,7 @@ export default function DiscArchiveShowcase() {
 
                 {/* Elevated Anime Personal Rating Audit Card with GSAP Animated Score Bars */}
                 <div className="p-5 rounded-[3px] border border-[#181818]/15 bg-white/65 shadow-sm">
-                  <div className="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b /15">
+                  <div className="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-[#181818]/15">
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#181818]">
                         RATING AUDIT
@@ -1613,7 +1695,7 @@ export default function DiscArchiveShowcase() {
                       />
                       {/* Guaranteed High-Contrast Scrim + Dark Glass Pill for ANY Bright/Patterned Banner */}
                       <div className="absolute inset-0 bg-gradient-to-t from-[#111110]/80 via-[#111110]/20 to-transparent" />
-                      <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-2 px-3 py-1 rounded-[2px] /90 backdrop-blur-sm border border-white/15 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow">
+                      <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#141413]/90 backdrop-blur-sm border border-white/15 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#E05A3A]" />
                         <span>
                           {activeRelease.catalogCode} — {activeRelease.studio} ({activeRelease.releaseYear})
@@ -1653,18 +1735,18 @@ export default function DiscArchiveShowcase() {
                     </blockquote>
                   </div>
 
-                  {/* PLAYABLE & SEEKABLE OFFICIAL SOUNDTRACK PREVIEWS */}
+                  {/* PLAYABLE & SEEKABLE FULL-LENGTH OFFICIAL OP & ED TRACKLIST */}
                   <div className="mt-8">
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-[#181818]">
                       <span className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-[#181818]">
-                        OFFICIAL SOUNDTRACK PREVIEWS (5 TRACKS)
+                        OFFICIAL OP &amp; ED TRACKLIST ({activeRelease.tracks.length} FULL TRACKS)
                       </span>
                       <span className="font-mono text-[11px] uppercase text-[#E05A3A] font-bold">
-                        CLICK OR DRAG WAVEFORM TO SEEK
+                        FULL SONG • CLICK OR DRAG WAVEFORM TO SEEK
                       </span>
                     </div>
 
-                    <div className="divide-y /15">
+                    <div className="divide-y divide-[#181818]/15">
                       {activeRelease.tracks.map((track) => {
                         const isPlaying = playingTrackNum === track.number;
                         const bars = generateWaveformBars(track.waveformSeed, 44);
@@ -1737,7 +1819,9 @@ export default function DiscArchiveShowcase() {
                                     0,
                                     Math.min(1, (e.clientX - rect.left) / rect.width)
                                   );
-                                  const estDur = isPlaying ? trackDurationSec : 30;
+                                  const estDur = isPlaying
+                                    ? trackDurationSec
+                                    : parseTrackDurationSec(track.duration);
                                   setHoverSeekLabel({
                                     trackNum: track.number,
                                     time: formatTimeMMSS(ratio * estDur),
@@ -1751,7 +1835,7 @@ export default function DiscArchiveShowcase() {
                                 className={`relative flex items-end gap-[2px] h-9 w-36 sm:w-44 px-2 py-1.5 rounded-[2px] border cursor-ew-resize transition-colors select-none ${
                                   isPlaying
                                     ? "bg-[#EAEAE8]/90 border-[#E05A3A]/70"
-                                    : "bg-[#181818]/[0.05] /20 hover:border-[#E05A3A]"
+                                    : "bg-[#181818]/[0.05] border-[#181818]/20 hover:border-[#E05A3A]"
                                 }`}
                               >
                                 {bars.map((barH, bIdx) => {
@@ -1809,23 +1893,23 @@ export default function DiscArchiveShowcase() {
 
                 {/* Elevated Archival Credits & Specifications Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 font-mono text-xs">
-                  <div className="p-3.5 rounded-[3px] bg-white/60 border /15">
+                  <div className="p-3.5 rounded-[3px] bg-white/60 border border-[#181818]/15">
                     <div className="text-[10px] text-[#52524E] uppercase tracking-wider">CATALOG / FORMAT</div>
                     <div className="mt-1 font-bold text-[#181818]">
                       {activeRelease.catalogCode} • {activeRelease.category}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-[3px] bg-white/60 border /15">
+                  <div className="p-3.5 rounded-[3px] bg-white/60 border border-[#181818]/15">
                     <div className="text-[10px] text-[#52524E] uppercase tracking-wider">ANIMATION STUDIO</div>
                     <div className="mt-1 font-bold text-[#181818] truncate">{activeRelease.studio}</div>
                   </div>
-                  <div className="p-3.5 rounded-[3px] bg-white/60 border /15">
+                  <div className="p-3.5 rounded-[3px] bg-white/60 border border-[#181818]/15">
                     <div className="text-[10px] text-[#52524E] uppercase tracking-wider">RELEASE / AGE</div>
                     <div className="mt-1 font-bold text-[#181818]">
                       {activeRelease.releaseYear} • {activeRelease.ageRating}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-[3px] bg-white/60 border /15">
+                  <div className="p-3.5 rounded-[3px] bg-white/60 border border-[#181818]/15">
                     <div className="text-[10px] text-[#52524E] uppercase tracking-wider">ARCHIVE SCORE</div>
                     <div className="mt-1 font-extrabold text-[#E05A3A] tabular-nums">
                       ★ {activeRelease.rating.toFixed(1)} / 10
@@ -1868,19 +1952,19 @@ export default function DiscArchiveShowcase() {
 
             {/* Curated Archive Snapshot Metrics */}
             <div className="drawer-stagger mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 font-mono">
-              <div className="p-4 rounded-[3px] bg-white/70 border /15">
+              <div className="p-4 rounded-[3px] bg-white/70 border border-[#181818]/15">
                 <div className="text-[10.5px] uppercase tracking-wider text-[#52524E]">COMPLETED ARCHIVE</div>
                 <div className="mt-1 text-2xl font-extrabold text-[#181818] tabular-nums">
                   {archiveStats.watchedCount} <span className="text-xs font-medium text-[#52524E]">TITLES</span>
                 </div>
               </div>
-              <div className="p-4 rounded-[3px] bg-white/70 border /15">
+              <div className="p-4 rounded-[3px] bg-white/70 border border-[#181818]/15">
                 <div className="text-[10.5px] uppercase tracking-wider text-[#52524E]">CURRENTLY WATCHING</div>
                 <div className="mt-1 text-2xl font-extrabold text-[#E05A3A] tabular-nums">
                   {archiveStats.ongoingCount} <span className="text-xs font-medium text-[#52524E]">SERIES</span>
                 </div>
               </div>
-              <div className="p-4 rounded-[3px] bg-white/70 border /15">
+              <div className="p-4 rounded-[3px] bg-white/70 border border-[#181818]/15">
                 <div className="text-[10.5px] uppercase tracking-wider text-[#52524E]">MEAN RATING</div>
                 <div className="mt-1 text-2xl font-extrabold text-[#181818] tabular-nums">
                   ★ {archiveStats.averageRating}
@@ -1926,7 +2010,7 @@ export default function DiscArchiveShowcase() {
                         setActiveModal("none");
                         handleCategorySwitch("watching", idx);
                       }}
-                      className="p-4 rounded-[3px] border /20 bg-white/75 hover:border-[#E05A3A] hover:-translate-y-0.5 hover:shadow-md cursor-pointer transition-all group flex gap-4"
+                      className="p-4 rounded-[3px] border border-[#181818]/20 bg-white/75 hover:border-[#E05A3A] hover:-translate-y-0.5 hover:shadow-md cursor-pointer transition-all group flex gap-4"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -2013,7 +2097,7 @@ export default function DiscArchiveShowcase() {
                 </button>
               </div>
             ) : (
-              <div className="divide-y /15 font-mono text-xs">
+              <div className="divide-y divide-[#181818]/15 font-mono text-xs">
                 {filteredCatalogList.map((rel) => {
                   const watchedIdx = WATCHED_ANIME_RELEASES.findIndex((x) => x.id === rel.id);
                   return (
@@ -2054,7 +2138,7 @@ export default function DiscArchiveShowcase() {
                           className={`px-2.5 py-1 rounded-[2px] font-bold tabular-nums ${
                             rel.rating >= 10
                               ? "bg-[#E05A3A] text-white"
-                              : "/15 text-[#181818]"
+                              : "bg-[#181818]/15 text-[#181818]"
                           }`}
                         >
                           {rel.rating >= 10 ? "👑 10.0 / 10" : `★ ${rel.rating.toFixed(1)}`}
@@ -2069,7 +2153,7 @@ export default function DiscArchiveShowcase() {
               </div>
             )}
 
-            <div className="drawer-stagger mt-10 p-6 rounded-[3px] border /20 bg-white/65 space-y-2.5 text-[14.5px] leading-relaxed text-[#181818]">
+            <div className="drawer-stagger mt-10 p-6 rounded-[3px] border border-[#181818]/20 bg-white/65 space-y-2.5 text-[14.5px] leading-relaxed text-[#181818]">
               <p>
                 <strong>💡 FYI / Archivist Note:</strong> Honestly, there are still so many other anime I&apos;ve
                 watched that have slipped my mind! Whenever I remember their titles, I&apos;ll definitely add them to
@@ -2153,7 +2237,7 @@ export default function DiscArchiveShowcase() {
                         setActiveModal("none");
                         handleCategorySwitch(targetCat, Math.max(0, idxInCat));
                       }}
-                      className="drawer-stagger p-4 rounded-[3px] border /20 bg-white/75 hover:border-[#E05A3A] hover:-translate-y-0.5 hover:shadow-md cursor-pointer transition-all flex gap-3.5 group"
+                      className="drawer-stagger p-4 rounded-[3px] border border-[#181818]/20 bg-white/75 hover:border-[#E05A3A] hover:-translate-y-0.5 hover:shadow-md cursor-pointer transition-all flex gap-3.5 group"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -2179,7 +2263,7 @@ export default function DiscArchiveShowcase() {
                           </div>
                         </div>
 
-                        <div className="pt-2 mt-2.5 border-t /15 flex items-center justify-between font-mono text-[11px] text-[#4E4E4A]">
+                        <div className="pt-2 mt-2.5 border-t border-[#181818]/15 flex items-center justify-between font-mono text-[11px] text-[#4E4E4A]">
                           <span className="truncate">
                             {rel.shortTitle} ({rel.releaseYear})
                           </span>

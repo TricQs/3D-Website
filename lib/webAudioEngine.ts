@@ -1,4 +1,4 @@
-import { AnimeRelease, ArchiveTrack } from "./animeArchiveData";
+import { ArchiveTrack } from "./animeArchiveData";
 
 export interface ResolvedExternalMedia {
   posterUrl?: string;
@@ -14,16 +14,73 @@ export interface TrackProgressPayload {
   levels: number[];
 }
 
+interface YTPlayerInstance {
+  loadVideoById: (opts: { videoId: string; startSeconds?: number }) => void;
+  playVideo: () => void;
+  pauseVideo: () => void;
+  stopVideo: () => void;
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
+  setVolume: (vol: number) => void;
+  getVolume: () => number;
+  getCurrentTime: () => number;
+  getDuration: () => number;
+  getPlayerState: () => number;
+  mute: () => void;
+  unMute: () => void;
+}
+
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (
+        el: HTMLElement | string,
+        opts: {
+          height?: string | number;
+          width?: string | number;
+          videoId?: string;
+          playerVars?: Record<string, string | number>;
+          events?: {
+            onReady?: () => void;
+            onStateChange?: (e: { data: number }) => void;
+            onError?: (e: { data: number }) => void;
+          };
+        }
+      ) => YTPlayerInstance;
+      PlayerState?: {
+        ENDED: number;
+        PLAYING: number;
+        PAUSED: number;
+        BUFFERING: number;
+      };
+    };
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
 let sharedAudioCtx: AudioContext | null = null;
 let activeSynthInterval: ReturnType<typeof setInterval> | null = null;
 let activeProgressInterval: ReturnType<typeof setInterval> | null = null;
 let htmlAudioPlayer: HTMLAudioElement | null = null;
+let ytPlayer: YTPlayerInstance | null = null;
+let ytReady = false;
+let ytScriptRequested = false;
+let ytPendingLaunch: (() => void) | null = null;
+let ytBlockCheckTimer: ReturnType<typeof setTimeout> | null = null;
+
 let fadeFrameId: number | null = null;
 let currentSynthDurationSec = 24;
 let currentSynthElapsedSec = 0;
 let currentSynthLastTick = 0;
-let isPlayingRealAudio = false;
-let currentTargetVolume = 0.74;
+let activeMode: "none" | "youtube" | "html" | "synth" = "none";
+let currentTargetVolume = 0.78;
+let currentPlayingTrackKey: string | null = null;
+let currentLoopMode = false;
+let currentTrackObj: ArchiveTrack | null = null;
+let currentFallbackUrl: string | undefined = undefined;
+
+let progressListener: ((payload: TrackProgressPayload) => void) | undefined = undefined;
+let endedListener: (() => void) | undefined = undefined;
+let blockedListener: (() => void) | undefined = undefined;
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -48,8 +105,35 @@ export function formatTimeMMSS(seconds: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-function animateAudioVolume(
-  audio: HTMLAudioElement,
+export function getCurrentPlayingTrackKey(): string | null {
+  return activeMode !== "none" ? currentPlayingTrackKey : null;
+}
+
+export function isTrackKeyCurrentlyPlaying(trackKey: string): boolean {
+  return activeMode !== "none" && currentPlayingTrackKey === trackKey;
+}
+
+export function setCurrentTrackLoop(loop: boolean) {
+  currentLoopMode = loop;
+  if (htmlAudioPlayer) {
+    htmlAudioPlayer.loop = loop;
+  }
+}
+
+/**
+ * Re-attaches UI progress/ended callbacks to the ALREADY playing track without restarting it!
+ * Enables seamless shelf <-> detail view continuity.
+ */
+export function attachTrackProgressListener(
+  onProgress?: (payload: TrackProgressPayload) => void,
+  onEnded?: () => void
+) {
+  progressListener = onProgress;
+  endedListener = onEnded;
+}
+
+function animateScalarVolume(
+  setter: (vol: number) => void,
   from: number,
   to: number,
   durationMs: number,
@@ -61,12 +145,12 @@ function animateAudioVolume(
   }
   const start = performance.now();
   const clamp = (v: number) => Math.max(0, Math.min(1, v));
-  audio.volume = clamp(from);
+  setter(clamp(from));
 
   const step = (now: number) => {
     const t = Math.min(1, (now - start) / Math.max(1, durationMs));
     const eased = t * t * (3 - 2 * t);
-    audio.volume = clamp(from + (to - from) * eased);
+    setter(clamp(from + (to - from) * eased));
     if (t < 1) {
       fadeFrameId = requestAnimationFrame(step);
     } else {
@@ -75,6 +159,110 @@ function animateAudioVolume(
     }
   };
   fadeFrameId = requestAnimationFrame(step);
+}
+
+function ensureYouTubeAudioDeck(onReadyCb: () => void) {
+  if (typeof window === "undefined") return;
+  if (ytReady && ytPlayer) {
+    onReadyCb();
+    return;
+  }
+
+  ytPendingLaunch = onReadyCb;
+
+  const createDeck = () => {
+    if (ytPlayer || !window.YT?.Player) return;
+    let host = document.getElementById("disc-archive-yt-audio-deck");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "disc-archive-yt-audio-deck";
+      host.style.position = "fixed";
+      host.style.left = "-9999px";
+      host.style.top = "-9999px";
+      host.style.width = "1px";
+      host.style.height = "1px";
+      host.style.opacity = "0";
+      host.style.pointerEvents = "none";
+      document.body.appendChild(host);
+    }
+
+    const inner = document.createElement("div");
+    host.innerHTML = "";
+    host.appendChild(inner);
+
+    ytPlayer = new window.YT.Player(inner, {
+      height: "1",
+      width: "1",
+      playerVars: {
+        autoplay: 1,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        iv_load_policy: 3,
+        modestbranding: 1,
+        playsinline: 1,
+        rel: 0,
+        origin: window.location.origin
+      },
+      events: {
+        onReady: () => {
+          ytReady = true;
+          const pending = ytPendingLaunch;
+          ytPendingLaunch = null;
+          pending?.();
+        },
+        onStateChange: (ev) => {
+          if (ev.data === 1 || ev.data === 3) {
+            // PLAYING or BUFFERING -> clear autoplay-blocked watchdog
+            if (ytBlockCheckTimer) {
+              clearTimeout(ytBlockCheckTimer);
+              ytBlockCheckTimer = null;
+            }
+          }
+          if (ev.data === 0) {
+            // ENDED
+            if (activeMode !== "youtube") return;
+            if (currentLoopMode && ytPlayer) {
+              ytPlayer.seekTo(0, true);
+              ytPlayer.playVideo();
+            } else {
+              const cb = endedListener;
+              stopAllTrackPreviews(0);
+              cb?.();
+            }
+          }
+        },
+        onError: () => {
+          // Automatic fallback to iTunes/HTML audio preview if a YouTube video fails to embed
+          if (activeMode === "youtube" && currentTrackObj) {
+            if (ytBlockCheckTimer) {
+              clearTimeout(ytBlockCheckTimer);
+              ytBlockCheckTimer = null;
+            }
+            launchHtmlOrSynthFallback(currentTrackObj, currentFallbackUrl, 0, 320);
+          }
+        }
+      }
+    });
+  };
+
+  if (window.YT?.Player) {
+    createDeck();
+    return;
+  }
+
+  if (!ytScriptRequested) {
+    ytScriptRequested = true;
+    const prevReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      prevReady?.();
+      createDeck();
+    };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.async = true;
+    document.head.appendChild(tag);
+  }
 }
 
 export function playMechanicalStepSound(enabled = true) {
@@ -157,6 +345,11 @@ export function playDiveTransitionSound(divingIn = true, enabled = true) {
 }
 
 export function stopAllTrackPreviews(fadeOutMs = 0) {
+  ytPendingLaunch = null;
+  if (ytBlockCheckTimer) {
+    clearTimeout(ytBlockCheckTimer);
+    ytBlockCheckTimer = null;
+  }
   if (activeSynthInterval) {
     clearInterval(activeSynthInterval);
     activeSynthInterval = null;
@@ -168,9 +361,17 @@ export function stopAllTrackPreviews(fadeOutMs = 0) {
   if (htmlAudioPlayer) {
     const audio = htmlAudioPlayer;
     if (fadeOutMs > 0 && !audio.paused && audio.volume > 0.01) {
-      animateAudioVolume(audio, audio.volume, 0, fadeOutMs, () => {
-        audio.pause();
-      });
+      animateScalarVolume(
+        (v) => {
+          audio.volume = v;
+        },
+        audio.volume,
+        0,
+        fadeOutMs,
+        () => {
+          audio.pause();
+        }
+      );
     } else {
       if (fadeFrameId !== null && typeof cancelAnimationFrame !== "undefined") {
         cancelAnimationFrame(fadeFrameId);
@@ -180,15 +381,57 @@ export function stopAllTrackPreviews(fadeOutMs = 0) {
       audio.currentTime = 0;
     }
   }
-  isPlayingRealAudio = false;
+  if (ytPlayer && ytReady) {
+    try {
+      if (fadeOutMs > 0 && activeMode === "youtube") {
+        const startVol = (ytPlayer.getVolume?.() ?? 75) / 100;
+        const p = ytPlayer;
+        animateScalarVolume(
+          (v) => {
+            try {
+              p.setVolume(Math.round(v * 100));
+            } catch {}
+          },
+          startVol,
+          0,
+          fadeOutMs,
+          () => {
+            try {
+              p.pauseVideo();
+            } catch {}
+          }
+        );
+      } else {
+        ytPlayer.pauseVideo();
+      }
+    } catch {}
+  }
+  activeMode = "none";
+  currentPlayingTrackKey = null;
+}
+
+function parseDurationString(durStr: string): number {
+  const parts = durStr.split(":").map(Number);
+  if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
+    return Math.max(10, parts[0] * 60 + parts[1]);
+  }
+  return 210;
 }
 
 /**
- * Seeks the currently playing Official Theme Song or Synth track directly to ratio (0..1)
+ * Seeks the currently playing Full-Length YouTube Track, HTML Audio, or Synth directly to ratio (0..1)
  */
 export function seekTrackPreview(ratio0to1: number): { currentTimeSec: number; durationSec: number } {
   const clamped = Math.max(0, Math.min(0.995, ratio0to1));
-  if (isPlayingRealAudio && htmlAudioPlayer && htmlAudioPlayer.duration > 0) {
+  if (activeMode === "youtube" && ytPlayer && ytReady) {
+    try {
+      const dur = ytPlayer.getDuration() || currentSynthDurationSec;
+      const target = clamped * dur;
+      ytPlayer.seekTo(target, true);
+      return { currentTimeSec: target, durationSec: dur };
+    } catch {}
+  }
+  if (activeMode === "html" && htmlAudioPlayer && htmlAudioPlayer.duration > 0) {
     const target = clamped * htmlAudioPlayer.duration;
     htmlAudioPlayer.currentTime = target;
     return { currentTimeSec: target, durationSec: htmlAudioPlayer.duration };
@@ -198,13 +441,131 @@ export function seekTrackPreview(ratio0to1: number): { currentTimeSec: number; d
   return { currentTimeSec: currentSynthElapsedSec, durationSec: currentSynthDurationSec };
 }
 
+function startProgressTicker(track: ArchiveTrack) {
+  if (activeProgressInterval) {
+    clearInterval(activeProgressInterval);
+    activeProgressInterval = null;
+  }
+
+  activeProgressInterval = setInterval(() => {
+    const now = performance.now();
+    let currentTimeSec = currentSynthElapsedSec;
+    let durationSec = currentSynthDurationSec;
+
+    if (activeMode === "youtube" && ytPlayer && ytReady) {
+      try {
+        const ytDur = ytPlayer.getDuration();
+        const ytCur = ytPlayer.getCurrentTime();
+        if (ytDur > 0) {
+          durationSec = ytDur;
+          currentSynthDurationSec = ytDur;
+        }
+        if (Number.isFinite(ytCur) && ytCur >= 0) {
+          currentTimeSec = ytCur;
+        }
+      } catch {}
+    } else if (activeMode === "html" && htmlAudioPlayer && htmlAudioPlayer.duration > 0) {
+      currentTimeSec = htmlAudioPlayer.currentTime;
+      durationSec = htmlAudioPlayer.duration;
+    } else if (activeMode === "synth") {
+      const dtSec = (now - currentSynthLastTick) / 1000;
+      currentSynthLastTick = now;
+      currentSynthElapsedSec += dtSec;
+      currentTimeSec = currentSynthElapsedSec;
+    }
+
+    const progress = Math.min(1, currentTimeSec / Math.max(1, durationSec));
+    const t = now * 0.0075;
+    const levels = Array.from({ length: 28 }, (_, i) => {
+      const wave =
+        Math.sin(t + i * 0.45 + track.waveformSeed) * 0.36 +
+        Math.cos(t * 1.8 - i * 0.31) * 0.28 +
+        0.46;
+      return Math.max(0.14, Math.min(1, wave));
+    });
+
+    progressListener?.({ progress, currentTimeSec, durationSec, levels });
+
+    if (activeMode === "synth" && progress >= 1) {
+      if (currentLoopMode) {
+        currentSynthElapsedSec = 0;
+      } else {
+        const cb = endedListener;
+        stopAllTrackPreviews();
+        cb?.();
+      }
+    }
+  }, 80);
+}
+
+function launchHtmlOrSynthFallback(
+  track: ArchiveTrack,
+  url: string | undefined,
+  startRatio: number,
+  fadeInMs: number
+) {
+  const ctx = getAudioContext();
+  if (url && typeof window !== "undefined") {
+    try {
+      if (!htmlAudioPlayer) {
+        htmlAudioPlayer = new Audio();
+        htmlAudioPlayer.crossOrigin = "anonymous";
+      }
+      const audio = htmlAudioPlayer;
+      audio.loop = currentLoopMode;
+      audio.src = url;
+      audio.volume = 0;
+      activeMode = "html";
+
+      audio.onloadedmetadata = () => {
+        if (startRatio > 0 && audio.duration > 0) {
+          audio.currentTime = startRatio * audio.duration;
+        }
+      };
+
+      audio.onended = () => {
+        if (!audio.loop) {
+          const cb = endedListener;
+          stopAllTrackPreviews();
+          cb?.();
+        }
+      };
+
+      audio
+        .play()
+        .then(() => {
+          animateScalarVolume(
+            (v) => {
+              audio.volume = v;
+            },
+            0,
+            currentTargetVolume,
+            fadeInMs
+          );
+        })
+        .catch(() => {
+          activeMode = "none";
+          blockedListener?.();
+        });
+      startProgressTicker(track);
+      return;
+    } catch {}
+  }
+
+  activeMode = "synth";
+  runProceduralSynthLoop(ctx, track);
+  startProgressTicker(track);
+}
+
 /**
- * Starts Official Theme Song (with smooth fade-out of previous track & fade-in of new track!)
- * or procedural multi-voice Web Audio synth preview with real-time timestamp & seek support.
+ * Starts Full-Length Official YouTube OP/ED Audio (plays entire track to the very end!),
+ * with seamless continuity when trackKey matches, smooth crossfade, and automatic fallback.
  */
 export function startTrackSynthPreview(
   track: ArchiveTrack,
   options: {
+    trackKey?: string;
+    youtubeId?: string;
     useRealOstUrl?: string;
     fadeInMs?: number;
     fadeOutPrevMs?: number;
@@ -216,9 +577,37 @@ export function startTrackSynthPreview(
   } = {}
 ) {
   const fadeInMs = options.fadeInMs ?? 520;
-  const fadeOutPrevMs = options.fadeOutPrevMs ?? 240;
+  const fadeOutPrevMs = options.fadeOutPrevMs ?? 200;
   const startRatio = Math.max(0, Math.min(0.98, options.startRatio ?? 0));
+  const resolvedTrackKey = options.trackKey || `${track.number}::${track.title}`;
+  const ytId = options.youtubeId || track.youtubeId;
 
+  // SEAMLESS CONTINUITY: If this exact track is ALREADY playing & no explicit seek was requested, keep playing!
+  if (
+    activeMode !== "none" &&
+    currentPlayingTrackKey === resolvedTrackKey &&
+    options.startRatio === undefined
+  ) {
+    currentLoopMode = Boolean(options.loop);
+    if (htmlAudioPlayer) htmlAudioPlayer.loop = currentLoopMode;
+    progressListener = options.onProgress;
+    endedListener = options.onEnded;
+    blockedListener = options.onPlayBlocked;
+    return;
+  }
+
+  progressListener = options.onProgress;
+  endedListener = options.onEnded;
+  blockedListener = options.onPlayBlocked;
+  currentLoopMode = Boolean(options.loop);
+  currentTrackObj = track;
+  currentFallbackUrl = options.useRealOstUrl || track.previewUrl;
+  currentPlayingTrackKey = resolvedTrackKey;
+
+  if (ytBlockCheckTimer) {
+    clearTimeout(ytBlockCheckTimer);
+    ytBlockCheckTimer = null;
+  }
   if (activeSynthInterval) {
     clearInterval(activeSynthInterval);
     activeSynthInterval = null;
@@ -228,110 +617,108 @@ export function startTrackSynthPreview(
     activeProgressInterval = null;
   }
 
-  const ctx = getAudioContext();
-  currentSynthDurationSec = 30;
-  currentSynthElapsedSec = startRatio * currentSynthDurationSec;
+  const estimatedDur = parseDurationString(track.duration);
+  currentSynthDurationSec = estimatedDur;
+  currentSynthElapsedSec = startRatio * estimatedDur;
   currentSynthLastTick = performance.now();
 
-  const launchNextAudio = () => {
-    if (options.useRealOstUrl && typeof window !== "undefined") {
-      try {
-        if (!htmlAudioPlayer) {
-          htmlAudioPlayer = new Audio();
-          htmlAudioPlayer.crossOrigin = "anonymous";
+  const launchNext = () => {
+    if (ytId && typeof window !== "undefined") {
+      if (htmlAudioPlayer) {
+        htmlAudioPlayer.pause();
+      }
+      activeMode = "youtube";
+      startProgressTicker(track);
+
+      ensureYouTubeAudioDeck(() => {
+        if (!ytPlayer || activeMode !== "youtube" || currentPlayingTrackKey !== resolvedTrackKey) {
+          return;
         }
-        const audio = htmlAudioPlayer;
-        audio.loop = Boolean(options.loop);
-        audio.src = options.useRealOstUrl;
-        audio.volume = 0;
-        isPlayingRealAudio = true;
-
-        audio.onloadedmetadata = () => {
-          if (startRatio > 0 && audio.duration > 0) {
-            audio.currentTime = startRatio * audio.duration;
-          }
-        };
-
-        audio.onended = () => {
-          if (!audio.loop) {
-            stopAllTrackPreviews();
-            options.onEnded?.();
-          }
-        };
-
-        audio
-          .play()
-          .then(() => {
-            animateAudioVolume(audio, 0, currentTargetVolume, fadeInMs);
-          })
-          .catch(() => {
-            isPlayingRealAudio = false;
-            options.onPlayBlocked?.();
+        try {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(0);
+          ytPlayer.loadVideoById({
+            videoId: ytId,
+            startSeconds: startRatio > 0 ? Math.floor(startRatio * estimatedDur) : 0
           });
-      } catch {
-        isPlayingRealAudio = false;
-        runProceduralSynthLoop(ctx, track);
-      }
-    } else {
-      isPlayingRealAudio = false;
-      runProceduralSynthLoop(ctx, track);
-    }
+          ytPlayer.playVideo();
 
-    activeProgressInterval = setInterval(() => {
-      const now = performance.now();
-      let currentTimeSec = currentSynthElapsedSec;
-      let durationSec = currentSynthDurationSec;
+          const p = ytPlayer;
+          animateScalarVolume(
+            (v) => {
+              try {
+                p.setVolume(Math.round(v * 100));
+              } catch {}
+            },
+            0,
+            currentTargetVolume,
+            fadeInMs
+          );
 
-      if (isPlayingRealAudio && htmlAudioPlayer && htmlAudioPlayer.duration > 0) {
-        currentTimeSec = htmlAudioPlayer.currentTime;
-        durationSec = htmlAudioPlayer.duration;
-      } else {
-        const dtSec = (now - currentSynthLastTick) / 1000;
-        currentSynthLastTick = now;
-        currentSynthElapsedSec += dtSec;
-        currentTimeSec = currentSynthElapsedSec;
-      }
-
-      const progress = Math.min(1, currentTimeSec / Math.max(1, durationSec));
-      const t = now * 0.0075;
-      const levels = Array.from({ length: 28 }, (_, i) => {
-        const wave =
-          Math.sin(t + i * 0.45 + track.waveformSeed) * 0.36 +
-          Math.cos(t * 1.8 - i * 0.31) * 0.28 +
-          0.46;
-        return Math.max(0.14, Math.min(1, wave));
-      });
-
-      options.onProgress?.({ progress, currentTimeSec, durationSec, levels });
-
-      if (!isPlayingRealAudio && progress >= 1) {
-        if (options.loop) {
-          currentSynthElapsedSec = 0;
-        } else {
-          stopAllTrackPreviews();
-          options.onEnded?.();
+          // Autoplay-blocked watchdog: if YT stays unstarted (-1) or cued (5) after 1.6s, notify UI
+          ytBlockCheckTimer = setTimeout(() => {
+            if (activeMode !== "youtube" || currentPlayingTrackKey !== resolvedTrackKey) return;
+            try {
+              const st = ytPlayer?.getPlayerState?.();
+              if (st === -1 || st === 5 || st === 2) {
+                blockedListener?.();
+              }
+            } catch {}
+          }, 1600);
+        } catch {
+          launchHtmlOrSynthFallback(track, currentFallbackUrl, startRatio, fadeInMs);
         }
+      });
+    } else {
+      if (ytPlayer && ytReady) {
+        try {
+          ytPlayer.pauseVideo();
+        } catch {}
       }
-    }, 60);
+      launchHtmlOrSynthFallback(track, currentFallbackUrl, startRatio, fadeInMs);
+    }
   };
 
-  // Smooth fade-out of previous track before fading in the new track (DJ-style crossfade)
-  if (
+  // Smooth fade-out of previous track before switching to new track
+  if (activeMode === "youtube" && ytPlayer && ytReady && fadeOutPrevMs > 0) {
+    const startVol = (ytPlayer.getVolume?.() ?? 70) / 100;
+    const p = ytPlayer;
+    animateScalarVolume(
+      (v) => {
+        try {
+          p.setVolume(Math.round(v * 100));
+        } catch {}
+      },
+      startVol,
+      0,
+      fadeOutPrevMs,
+      () => {
+        launchNext();
+      }
+    );
+  } else if (
+    activeMode === "html" &&
     htmlAudioPlayer &&
     !htmlAudioPlayer.paused &&
     htmlAudioPlayer.volume > 0.02 &&
     fadeOutPrevMs > 0
   ) {
     const prevAudio = htmlAudioPlayer;
-    animateAudioVolume(prevAudio, prevAudio.volume, 0, fadeOutPrevMs, () => {
-      prevAudio.pause();
-      launchNextAudio();
-    });
+    animateScalarVolume(
+      (v) => {
+        prevAudio.volume = v;
+      },
+      prevAudio.volume,
+      0,
+      fadeOutPrevMs,
+      () => {
+        prevAudio.pause();
+        launchNext();
+      }
+    );
   } else {
-    if (htmlAudioPlayer) {
-      htmlAudioPlayer.pause();
-    }
-    launchNextAudio();
+    if (htmlAudioPlayer) htmlAudioPlayer.pause();
+    launchNext();
   }
 }
 
@@ -348,31 +735,31 @@ function runProceduralSynthLoop(ctx: AudioContext | null, track: ArchiveTrack) {
       const bassFreq = notes[0] * 0.5;
 
       const osc = ctx.createOscillator();
-      const subOsc = ctx.createOscillator();
+      const sub = ctx.createOscillator();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
 
       osc.type = step % 4 === 0 ? "triangle" : "sine";
-      subOsc.type = "sine";
+      sub.type = "sine";
       osc.frequency.setValueAtTime(freq, now);
-      subOsc.frequency.setValueAtTime(step % 4 === 0 ? bassFreq : freq * 0.5, now);
+      sub.frequency.setValueAtTime(bassFreq, now);
 
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1350 + (step % 3) * 320, now);
+      filter.frequency.setValueAtTime(1450, now);
 
       gain.gain.setValueAtTime(0.0008, now);
       gain.gain.linearRampToValueAtTime(0.032, now + 0.025);
       gain.gain.exponentialRampToValueAtTime(0.0006, now + stepMs * 0.0014);
 
       osc.connect(filter);
-      subOsc.connect(filter);
+      sub.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
 
       osc.start(now);
-      subOsc.start(now);
+      sub.start(now);
       osc.stop(now + stepMs * 0.0015);
-      subOsc.stop(now + stepMs * 0.0015);
+      sub.stop(now + stepMs * 0.0015);
       step++;
     } catch {}
   };
@@ -381,21 +768,13 @@ function runProceduralSynthLoop(ctx: AudioContext | null, track: ArchiveTrack) {
   activeSynthInterval = setInterval(triggerStep, stepMs);
 }
 
-export function generateWaveformBars(seed: number, count = 48): number[] {
-  return Array.from({ length: count }, (_, i) => {
-    const v1 = Math.abs(Math.sin(seed * 1.7 + i * 0.43));
-    const v2 = Math.abs(Math.cos(seed * 0.9 - i * 0.29));
-    return Math.max(0.18, Math.min(1, v1 * 0.6 + v2 * 0.4));
+export function generateWaveformBars(seed: number, count = 44): number[] {
+  return Array.from({ length: count }, (_, idx) => {
+    const val =
+      Math.abs(
+        Math.sin(seed * 1.7 + idx * 0.42) * 0.58 +
+          Math.cos(seed * 0.9 - idx * 0.27) * 0.34
+      ) + 0.16;
+    return Math.max(0.16, Math.min(1, val));
   });
-}
-
-export async function resolveAnimeExternalMedia(
-  release: AnimeRelease
-): Promise<ResolvedExternalMedia> {
-  return {
-    posterUrl: release.coverUrl,
-    bannerUrl: release.bannerUrl || release.coverUrl,
-    youtubeId: release.youtubeId,
-    songPreviewUrl: release.songPreviewUrl
-  };
 }

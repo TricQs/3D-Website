@@ -787,7 +787,7 @@ const CHORD_BANK = [
   [277.18, 329.63, 415.3, 493.88, 622.25]
 ];
 
-const OFFICIAL_TRACKS_BY_ID = {"1":[{"title":"くちづけDiamond","artist":"WEAVER","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/c4/90/80c4904b-7485-686d-bf5d-c279dd24188d/mzaf_10698822257358362061.plus.aac.p.m4a"},{"title":"くちづけDiamond (LIVE)","artist":"WEAVER","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/83/67/9383678b-dfd7-da9c-85c9-7a19faa3d989/mzaf_12909180013204887028.plus.aac.p.m4a"},{"title":"Shall we dance〜くちづけDiamond (LIVE)","artist":"WEAVER","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/75/fb/9975fb89-de16-5f5f-6df2-b012b853c90b/mzaf_17551312488002729651.plus.aac.p.m4a"},{"title":"Beloved","artist":"WEAVER","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/c8/df/26c8df3e-56d8-d5b5-1a5a-49d643fc76b0/mzaf_18425117046241338032.plus.aac.p.m4a"},{"title":"Inception","artist":"WEAVER","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/66/ca/2066caa2-c662-f4d8-1452-93cff8da683f/mzaf_2716632395375623549.plus.aac.p.m4a"}],"2":[{"title":"恋人以上、好き未満 (Full Size)","artist":"=LOVE","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/67/cb/4467cb87-4231-b75a-b4f9-4bfd729c7a41/mzaf_13539162494623898650.plus.aac.p.m4a"},{"title":"恋人以上、好き未満 (=LOVE ARENA TOUR 2025「～Timeless Tales～」)","artist":"=LOVE","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/bc/1f/cebc1fa1-e11d-4a09-dbba-0ce33ddc4b74/mzaf_14066876057770121556.plus.aac.p.m4a"},{"title":"恋人以上、好き未満 (=LOVE 8th ANNIVERSARY PREMIUM TOUR)","artist":"=LOVE","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4e/ce/b6/4eceb6d9-05fc-6023-80bc-97ac8d80b28c/mzaf_4333175518401490154.plus.aac.p.m4a"},{"title":"恋人以上、好き未満 (TV Size)","artist":"=LOVE","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/4c/be/e04cbef6-5e67-85af-226b-ba90bc9a5081/mzaf_14938006972721253808.plus.aac.p.m4a"},{"title":"とくべチュ、して","artist":"=LOVE","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/af/f2/00aff2da-500a-cae3-22d1-e0160e29204b/mzaf_6307710514933024967.plus.aac.p.m4a"}],"3":[{"title":"SURVIVE","artist":"MindaRyn","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9f/61/ff/9f61ffe6-e59d-59bf-e2a5-a5740bd7e1ac/mzaf_8165454170293598556.plus.aac.p.m4a"},{"title":"Fireworks","artist":"MindaRyn","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/08/d2/4a08d2db-8867-3a01-5919-373b31c46a3d/mzaf_6403195680951941636.plus.aac.p.m4a"},{"title":"The Reason of Kindness (English Version)","artist":"MindaRyn","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/f9/aa/e0f9aa64-3b88-76f1-41a6-a5c4c485b1db/mzaf_11677860719770396752.plus.aac.p.m4a"},{"title":"Remaining Story","artist":"MindaRyn","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/76/36/78/76367821-8afb-e1d6-e0cf-f3e825ccda6d/mzaf_16180693394954479069.plus.aac.p.m4a"},{"title":"KUUSOU MESOROGII (English Version)","artist":"MindaRyn","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/8e/f7/e7/8ef7e78b-4c75-b0fa-2447-581754cefc4b/mzaf_10520766103010161288.plus.aac.p.m4a"}],"4":[{"title":"ワタシノテンシ (Cover)","artist":"CocoTsuki","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/33/34/79/33347921-4ec9-6bac-7b86-e08cafff53d2/mzaf_2923877196214728477.plus.aac.p.m4a"},{"title":"月の天使","artist":"CHAQLA.","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/64/bc/cf64bc48-e6f4-deb1-35d5-c4ce8723bec2/mzaf_15583980525055094753.plus.aac.p.m4a"},{"title":"月の光","artist":"川越好博","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c9/10/dc/c910dcd7-431f-528c-393b-5c238a5422fb/mzaf_3437454154400018632.plus.aac.p.m4a"},{"title":"Pray","artist":"[Alexandros]","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/b8/4d/fdb84dba-f885-533c-f61e-6d6d5847bac3/mzaf_15202257343005143730.plus.aac.p.m4a"},{"title":"answer","artist":"Janne Da Arc","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/04/f4/57/04f45710-483d-7c77-d006-f04d96010cdd/mzaf_14612406285185217171.plus.aac.p.m4a"}],"5":[{"title":"Donna Hoshizora Yori Mo, Donna Omoide Yori Mo (From \"Imouto sae Ireba Ii\") [Ending]","artist":"Fonzi M","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/90/0e/0e/900e0e34-7f88-4f28-5506-2a81befe04b2/mzaf_13214241906341084344.plus.aac.p.m4a"},{"title":"明日の君さえいればいい。","artist":"ChouCho","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/b6/d2/59b6d20e-c85a-f5b2-9f79-9acc8dbcdb59/mzaf_4446349734059029313.plus.aac.p.m4a"},{"title":"明日の君さえいればいい。 (Acoustic Album \"naked garden\" Ver.)","artist":"ChouCho","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/3f/bd/0a3fbd87-af13-bd66-f47a-905d9362f4c5/mzaf_17690654521689884135.plus.aac.p.m4a"},{"title":"アンダンテ","artist":"ChouCho","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/2a/dd/752add36-aba1-b640-d7f8-e7520025d9e4/mzaf_11144937223416869631.plus.aac.p.m4a"},{"title":"明日の君さえいればいい。 (TV SIZE)","artist":"ChouCho","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview118/v4/59/c6/36/59c6368e-272f-06f1-312a-d95e644898aa/mzaf_7307430442645450981.plus.aac.p.m4a"}],"6":[{"title":"Papapa (From \"Oresuki: Ore wo Suki nano wa Omae dake ka yo\") [Opening]","artist":"Fonzi M","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/fe/66/7b/fe667bb1-9938-c73b-3d17-b2fcd73ded32/mzaf_3845652231522774784.plus.aac.p.m4a"},{"title":"Hanakotoba (From \"Ore wo Suki nano wa Omae dake ka yo\")","artist":"Steve Hansen","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/40/4b/86/404b8613-8d25-4272-c898-eea180cb3f2b/mzaf_3644602209253144651.plus.aac.p.m4a"},{"title":"パパパ","artist":"Steve Hansen","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/be/9e/31/be9e31bf-047c-3df0-231a-c133265b860d/mzaf_10999197111142291022.plus.aac.p.m4a"},{"title":"Labyrinth","artist":"RAZOR","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/22/d5/cd/22d5cddf-a98f-75fc-ddad-d05ad73cf81d/mzaf_1991191645922371093.plus.aac.p.m4a"},{"title":"Eternal Destination","artist":"MINMI, TMG & 4WD","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/47/04/e04704f5-9a25-5484-42fa-e100fa93971e/mzaf_14614972781345340461.plus.aac.p.m4a"}],"7":[{"title":"あのね、","artist":"ポルカドットスティングレイ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/eb/e9/f2/ebe9f23b-d68f-e971-3684-301c5f4ac1ac/mzaf_12586668274530331524.plus.aac.p.m4a"},{"title":"ねてもさめても","artist":"ポルカドットスティングレイ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/ba/b3/8ebab32a-9d14-459a-cc8a-5072ad9acbb9/mzaf_16400766503623144093.plus.aac.p.m4a"},{"title":"DENKOUSEKKA","artist":"ポルカドットスティングレイ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/9e/da/9d9edad1-abfc-5625-1842-211beef0402c/mzaf_12143963573980163883.plus.aac.p.m4a"},{"title":"エレクトリック・パブリック","artist":"ポルカドットスティングレイ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/ac/13/3fac134d-407d-e5ae-983c-0f30c7ad9500/mzaf_673991187519765564.plus.aac.p.m4a"},{"title":"リドー","artist":"ポルカドットスティングレイ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/cf/2f/f4cf2f55-c1bc-d3a3-4ab2-0235eacdf409/mzaf_12745061973797487490.plus.aac.p.m4a"}],"8":[{"title":"残念系隣人部★★☆(星二つ半)","artist":"友達つくり隊/三日月夜空(CV:井上麻里奈)、柏崎星奈(CV:伊藤かな恵)、 楠幸村(CV:山本希望)、志熊理科(CV:福圓美里)、羽瀬川小鳩(CV:花澤香 菜)、高山マリア(CV:井口裕香)","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/3b/46/463b469f-7932-c7cd-127e-fa5797ffbe51/mzaf_9331505858828125381.plus.aac.p.m4a"},{"title":"TVアニメ「僕は友達が少ない」オープニングテーマ「残念系隣人部★★☆(星ふたつ半)(TVサイズ)」","artist":"TOM-H@CK","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c2/e7/a4/c2e7a42c-50d3-73b1-e0d7-d3d640872888/mzaf_13155000197396596269.plus.aac.p.m4a"},{"title":"残念系隣人部★★☆(星二つ半) オリジナルカラオケ","artist":"友達つくり隊/三日月夜空(CV:井上麻里奈)、柏崎星奈(CV:伊藤かな恵)、 楠幸村(CV:山本希望)、志熊理科(CV:福圓美里)、羽瀬川小鳩(CV:花澤香 菜)、高山マリア(CV:井口裕香)","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/55/4f/a7554f43-63c1-4d1b-1ca3-b09241638690/mzaf_16144212266088032333.plus.aac.p.m4a"},{"title":"残念系隣人部★★☆","artist":"ANIME PROJECT","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/ff/4e/aa/ff4eaa4c-2beb-89d2-721f-bce0589c2a98/mzaf_3103245856644361038.plus.aac.p.m4a"},{"title":"笑顔のデッサン","artist":"三日月夜空(CV:井上麻里奈)、柏崎星奈(CV:伊藤かな恵)","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/5a/c4/175ac412-e8c7-fc75-0ee2-eb1b3e5900da/mzaf_9202665197653078259.plus.aac.p.m4a"}],"9":[{"title":"Kishuku Gakkou no Juliet RAP","artist":"AeAone","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/48/f1/47/48f147bc-4311-4e33-569f-d534bde89c2e/mzaf_17502360879918715097.plus.aac.p.m4a"},{"title":"Kishuku Gakkou no Juliet | Opening (Love wth You)","artist":"Just Let That Sh*t Go","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/37/c8/74/37c87442-37d6-446a-dc03-e6db3fe69dba/mzaf_10001675570626272367.plus.aac.p.m4a"},{"title":"Love with You","artist":"fripSide","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b3/51/99/b35199fb-33fc-fd85-6fd1-a020a2d8be93/mzaf_9717050700522262997.plus.aac.p.m4a"},{"title":"Love with You<Phase2> (20th Anniversary Festival) [Live]","artist":"fripSide","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/79/a9/ae/79a9ae92-7cd4-ca54-22b0-3649fddb6f30/mzaf_13519758861802008241.plus.aac.p.m4a"},{"title":"Blue Moon","artist":"fripSide","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/f4/6c/3bf46c86-6480-6b30-4fd7-64ab5dca6495/mzaf_17349727270845411020.plus.aac.p.m4a"}],"10":[{"title":"I SAY YES(主題歌/ゼロの使い魔~双月の騎士~(TVアニメ))(カバー)","artist":"YURIE","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fb/53/a7/fb53a779-8b29-6bfb-e1ca-0a751c26a74c/mzaf_1687469877260158986.plus.aac.p.m4a"},{"title":"First kiss (ゼロの使い魔 OP)","artist":"Kanae","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/e5/b7/8fe5b7a9-91bd-a87e-b4f8-d63ed9d657ee/mzaf_2488651955026471644.plus.aac.p.m4a"},{"title":"First Kiss (主題歌/ゼロの使い魔(TVアニメ))(カバー)","artist":"YURIE","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/22/03/40/22034073-f7b8-5985-1141-472fa96f5043/mzaf_3702811055522076896.plus.aac.p.m4a"},{"title":"YOU'RE THE ONE(主題歌/ゼロの使い魔~三美姫の輪舞~(TVアニメ)) feat.たまゆら(カバー)","artist":"DJ Sa9","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/84/13/cc/8413ccef-3e00-9cc2-5421-75631ae68a91/mzaf_18196265185344865535.plus.aac.p.m4a"},{"title":"I say yes / Ichiko (marimba short) ゼロの使い魔","artist":"アニソン倶楽部♪ JAPAN","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e2/0c/d4/e20cd478-4dad-9d61-cb7f-b0b6b8ee5f53/mzaf_2293024403880262778.plus.aac.p.m4a"}],"11":[{"title":"質問、恋って何でしょうか? (feat. ハコニワリリィ)","artist":"MARUMOCHI from HoneyWorks","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/85/c9/0f85c911-2932-31e0-893b-13cb49b77067/mzaf_6950154421065402166.plus.aac.p.m4a"},{"title":"質問、恋って何でしょうか? (feat. Hanon)","artist":"MARUMOCHI from HoneyWorks","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b0/0d/40/b00d40f9-1c7b-4964-5410-05daa0a52ee8/mzaf_18108244798710156328.plus.aac.p.m4a"},{"title":"質問、恋って何でしょうか? (feat. Kotoha)","artist":"MARUMOCHI from HoneyWorks","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/45/b6/f145b64c-5498-97c0-5bcf-b32350caa1d8/mzaf_8192090738412714184.plus.aac.p.m4a"},{"title":"質問、恋って何でしょうか? (feat. ハコニワリリィ) [TV size ver.]","artist":"MARUMOCHI from HoneyWorks","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/46/2f/8a462fff-1950-0360-ce5d-8ce66b5690d4/mzaf_8384651782156835284.plus.aac.p.m4a"},{"title":"質問、恋って何でしょうか? (feat. 犬塚日葵(CV:鈴代紗弓))","artist":"MARUMOCHI from HoneyWorks","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/1f/41/941f418f-0a3d-3296-8371-17762f89bccb/mzaf_4527108558179615328.plus.aac.p.m4a"}],"12":[{"title":"やわく恋して ～ずっと僕らでいられますように～ (Live at 横浜スタジアム 2025.8.2)","artist":"ももいろクローバーZ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7d/c8/9c/7dc89c4e-469b-0d47-58d9-591ad9d0b114/mzaf_1962518942424014895.plus.aac.p.m4a"},{"title":"やわく恋して ～ずっと僕らでいられますように～","artist":"ももいろクローバーZ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/17/ec/9d17ec1b-b6b1-a745-9b94-7d7dac5a4833/mzaf_17775663850520350052.plus.aac.p.m4a"},{"title":"DNA狂詩曲","artist":"ももいろクローバーZ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/83/52/0c/83520c4f-ec60-ca1e-cca8-38dcae12aac5/mzaf_4239246706309089976.plus.aac.p.m4a"},{"title":"DNA狂詩曲 -ZZ ver.-","artist":"ももいろクローバーZ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/ec/68/11ec688b-7c13-914e-0e2b-49ddc1c594be/mzaf_2682565929503641639.plus.aac.p.m4a"},{"title":"僕等のセンチュリー","artist":"ももいろクローバーZ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/79/7d/ff/797dff1a-77da-39f5-fa4e-a86251bb1bb7/mzaf_8955373725244769945.plus.aac.p.m4a"}],"13":[],"14":[{"title":"Futari No Start Button","artist":"リリー・ベイカー(CV:天城サリー) & 草壁葵衣(CV:小山内怜央)","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/60/c0/3b60c018-71fe-4795-51d0-1b249b9fcc32/mzaf_14180398115083916745.plus.aac.p.m4a"},{"title":"Futariquest!","artist":"ちろぴの","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/cb/35/c7cb355b-0361-ec2f-4acd-e64a1a03d2ca/mzaf_9519220161210714109.plus.aac.p.m4a"},{"title":"Hajimari No Uta","artist":"Poppo","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/77/9e/c7/779ec732-c6e7-4032-bd7c-11e42acf7375/mzaf_9666919914609705633.plus.aac.p.m4a"},{"title":"One More Play (feat. Mayui)","artist":"T-J","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/e3/6a/9ce36a10-1d63-f23e-a900-5ab505c325c9/mzaf_870221201430594997.plus.aac.p.m4a"},{"title":"I Want to Marry a Microwave","artist":"KaedeMusic","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/a0/0c/3fa00cdf-a4fc-0562-4886-02cd03911886/mzaf_7438891477836890099.plus.aac.p.m4a"}],"15":[{"title":"Yuki No Oto (Yubisaki to Renren Opening )","artist":"Binou SZ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/10/eb/6b/10eb6bb8-cb19-25af-242f-df2944e773e2/mzaf_5375316700555201097.plus.aac.p.m4a"},{"title":"スノースプリング (From \"ゆびさきと恋々\") [カバー]","artist":"Anneka Music","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/93/1b/ab/931bab37-9a28-15cd-0cfa-41c1262e4429/mzaf_7539253019081237516.plus.aac.p.m4a"},{"title":"A Sign of Affection (Opening  Yuki no Ne) Yubisaki to Renren","artist":"Dimension Anime","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/02/36/c0/0236c06d-cd88-d519-b6e2-e53bc30bc0cf/mzaf_15469547955912405068.plus.aac.p.m4a"},{"title":"Nuestro mundo  Yubisaki to Renren  A Sign of Affection","artist":"NeithanMc","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/b3/ee/5db3ee87-d667-1151-6de2-c0c3910b8ca7/mzaf_16013425146784936244.plus.aac.p.m4a"},{"title":"A Sign of Affection  Opening 1  Yubisaki to Renren","artist":"Just Let That Sh*t Go","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/1a/b9/3a1ab9c3-61d2-0920-d38b-aa7609d4dc35/mzaf_16743277957419394211.plus.aac.p.m4a"}],"16":[{"title":"Crescendo","artist":"ASTERISM","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e9/26/fd/e926fd09-49cf-dd11-92d3-5cc2217c5537/mzaf_1705471967308512988.plus.aac.p.m4a"},{"title":"ロックは死なない","artist":"22/7","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/0f/24/d40f24e8-8efe-0063-c4f0-203057b53132/mzaf_15158454842903284490.plus.aac.p.m4a"}],"17":[{"title":"ODD NUMBER","artist":"Yoshino","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/32/9f/98329f59-06bd-bd13-ac13-e36daecb95f0/mzaf_1364021365327521390.plus.aac.p.m4a"},{"title":"ハローとグッバイ","artist":"鯨木","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/8d/91/f48d9120-8713-4bd6-edaa-6bfdb9701ad8/mzaf_13995483587802065300.plus.aac.p.m4a"},{"title":"Sleep Walking Orchestra","artist":"BUMP OF CHICKEN","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a8/55/db/a855db7c-762d-67a6-8d1c-9db333893ef9/mzaf_13857001201116124281.plus.aac.p.m4a"},{"title":"Lilac","artist":"IU","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/be/62/d2/be62d240-fe27-0514-9e20-b29645cc3dcb/mzaf_8930037822844249227.plus.aac.p.m4a"},{"title":"ノニサクウタ","artist":"Mrs. GREEN APPLE","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/96/b7/0a96b7dd-13c7-71ee-fa67-ab206be9528a/mzaf_4944176604236879570.plus.aac.p.m4a"}],"18":[{"title":"ボタン","artist":"PENGUIN RESEARCH","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/43/f0/4443f00d-c804-ba56-c43a-bf79a2d40028/mzaf_2294137931653674743.plus.aac.p.m4a"},{"title":"ReLIFE","artist":"海崎新太(CV.小野賢章)","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/a1/17/9d/a1179d38-c4b4-2fc3-8b2a-02c0ff57e204/mzaf_10499511006491450229.plus.aac.p.m4a"},{"title":"RELIFE","artist":"RUNG HYANG","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/35/b3/72/35b37261-afe4-5cbf-3589-f141f1bf6dd9/mzaf_3481373705033673767.plus.aac.p.m4a"},{"title":"Relife!","artist":"Rushex, Navjaxx & MONTAGEM","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/ec/28/f2ec283b-dcce-d789-0c8b-c43ff7a41b1a/mzaf_14122983518407755213.plus.aac.p.m4a"},{"title":"RELIFE (feat. Yackle & Show Chick Boy)","artist":"立仙愛理","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2a/1d/c5/2a1dc553-0b2f-a861-7272-6776e92d4fe5/mzaf_8449687809821949182.plus.aac.p.m4a"}],"19":[{"title":"まなざしは光","artist":"キタニタツヤ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/eb/bd/1debbd79-705c-79c3-7b57-689628483627/mzaf_234292626159871160.plus.aac.p.m4a"},{"title":"まなざし","artist":"Honey L Days","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7d/7f/77/7d7f776e-53d7-4ea8-5e36-9689c527f40b/mzaf_7884214821252625080.plus.aac.p.m4a"},{"title":"まなざし (Live from ZOZO MARINE STADIUM 2025)","artist":"SUPER BEAVER","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/4e/82/2c4e821d-855a-b6bf-ec65-f5d58ef5a582/mzaf_5082847583418597428.plus.aac.p.m4a"},{"title":"Where Our Blue Is","artist":"Tatsuya Kitani","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/c9/7a/92c97ab2-5fdd-d00b-34eb-b2b58cd3c610/mzaf_15460441178714099183.plus.aac.p.m4a"},{"title":"Fatal","artist":"GEMN, Kento Nakajima & Tatsuya Kitani","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/5f/a0/195fa0a8-5f36-1f01-fefc-ab45ddb203ba/mzaf_1909407659469478863.plus.aac.p.m4a"}],"20":[{"title":"TVアニメ「ニセコイ」オープニングテーマ (STEP)","artist":"CANDY BAND","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/27/a7/0d/27a70db0-1efe-0e5a-e577-9d92d08b5be3/mzaf_10865803798471155802.plus.aac.p.m4a"},{"title":"CLICK","artist":"ClariS","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9c/42/ff/9c42ffce-7cac-aa67-2c93-563daeed8940/mzaf_13028682713551074548.plus.aac.p.m4a"},{"title":"STEP","artist":"ClariS","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/60/e2/46/60e246da-fabe-ae82-aace-7edc9b1210b9/mzaf_950641041905031662.plus.aac.p.m4a"},{"title":"Rally Go Round","artist":"LiSA","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/1e/37/de1e37d0-87f9-98dc-9a5c-6b5fdb6f1364/mzaf_5797894343634137259.plus.aac.p.m4a"},{"title":"Nisekoi (JIRIM IN PANT$ Remix Version)","artist":"Laptopboyboy","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/5b/f2/0c/5bf20c4c-8df4-137a-9434-5ba4892243da/mzaf_4415253874888593581.plus.aac.p.m4a"}],"21":[],"22":[{"title":"Walking with you","artist":"Novelbright","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e7/cc/64/e7cc64b9-f1bd-454f-1632-60014d0c8083/mzaf_14347820585037570997.plus.aac.p.m4a"},{"title":"ツキミソウ","artist":"Novelbright","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/f1/c0/c4f1c07a-b6bc-1b09-105b-ea9cc9f8aabd/mzaf_1208978176308982864.plus.aac.p.m4a"},{"title":"愛とか恋とか","artist":"Novelbright","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/17/1a/06171a8a-3d54-fcba-9dbb-40bf5fcf4903/mzaf_14019629773222528245.plus.aac.p.m4a"},{"title":"アイビー","artist":"Novelbright","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/e9/71/67e9712d-c9ec-7b80-c473-566e9e7026ca/mzaf_13513832982156126783.plus.aac.p.m4a"},{"title":"透明","artist":"Novelbright","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/15/06/e9/1506e916-1197-f827-2f15-81c3b01cf3ff/mzaf_1656077387332112316.plus.aac.p.m4a"}],"23":[{"title":"君の名は…(だってしょうがないじゃない)","artist":"DABO","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/05/1c/be051c68-b843-09fa-f236-900b1843c5b3/mzaf_17150075874945355390.plus.aac.p.m4a"},{"title":"僕のすべては君のもの","artist":"M!LK","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/db/69/30db69c4-0cb5-c185-1ab4-aa51a4bd4553/mzaf_6118104685493205899.plus.aac.p.m4a"},{"title":"きっと大丈夫","artist":"Little Glee Monster","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/e5/ed/70e5ed39-c129-e760-95b5-bcbbabf114fc/mzaf_7221459118728140721.plus.aac.p.m4a"},{"title":"Clock Strikes","artist":"ONE OK ROCK","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/9f/ca/ed9fca40-82bd-a58d-ee7c-c25e34a36a3d/mzaf_1058779618435486381.plus.aac.p.m4a"},{"title":"Good Vibes Only (feat. JP THE WAVY & EXILE SHOKICHI)","artist":"SALU","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a5/c4/7f/a5c47f76-515a-b6ec-0eaf-855eec5427e0/mzaf_16809429808816379560.plus.aac.p.m4a"}],"24":[{"title":"lit","artist":"牛尾憲輔","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/48/3b/80/483b80fb-7dab-efc2-85b6-203515a8722f/mzaf_7738641777029768152.plus.aac.p.m4a"},{"title":"Koe No Katachi - Lit","artist":"Theishter","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/48/f2/7d/48f27d42-3b5e-e567-279e-caf9fe5e2d18/mzaf_17328171652716222071.plus.aac.p.m4a"},{"title":"See You Again (電影《聲之形》主題曲)","artist":"リア・ドウ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/0c/13/020c13bf-c336-1fb3-5f2a-a1a51e802618/mzaf_1049806549874353313.plus.aac.p.m4a"},{"title":"恋をしたのは 「聲の形」より ORIGINAL COVER","artist":"NIYARI計画","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a7/b2/1d/a7b21d94-d28b-c936-5059-353128e7630c/mzaf_13012567008041661110.plus.aac.p.m4a"},{"title":"聲の形","artist":"やるき","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/5e/24/ac5e2407-269b-d44f-572d-a55ef2504bc2/mzaf_9096242416688585351.plus.aac.p.m4a"}],"25":[{"title":"Josee to Tora to Sakana-tachi","artist":"Pasipavs","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cb/6f/31/cb6f3175-bae1-a7db-7de6-4809231d9520/mzaf_13839034177115434687.plus.aac.p.m4a"},{"title":"蒼のワルツ","artist":"Eve","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a1/17/b4/a117b473-ffb1-6c7e-771f-b50804b4004f/mzaf_3218237334022403632.plus.aac.p.m4a"},{"title":"宵の明星","artist":"Eve","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/79/38/51/7938511b-8e8c-c7f5-48bf-328c098d717f/mzaf_4319072536985724973.plus.aac.p.m4a"},{"title":"廻廻奇譚","artist":"Eve","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bd/68/58/bd6858fc-1dc4-4791-93db-72d4f2639838/mzaf_16592428111742478189.plus.aac.p.m4a"},{"title":"心海","artist":"Eve","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/c8/fd/7ac8fd15-93b0-967a-a26d-cb39957deb6d/mzaf_11445574096920082929.plus.aac.p.m4a"}],"26":[{"title":"秒速5センチメートル","artist":"kona","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/2d/c6/da/2dc6da91-ca3b-3886-6ed9-b89440d1a761/mzaf_15778050104478837105.plus.aac.p.m4a"},{"title":"byousoku 5 centimeter","artist":"enchanter & vanrssh","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/98/cd/c898cd43-7b2f-346b-7116-083af6109cbc/mzaf_11274881079094228302.plus.aac.p.m4a"},{"title":"One more time, One more chance","artist":"山崎まさよし","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/09/4c/98094c33-072b-36a5-3c8d-21a9d7d45c36/mzaf_11500047042945065618.plus.aac.p.m4a"},{"title":"One more time,One more chance","artist":"山崎まさよし","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/bc/54/b7bc545b-8186-24f3-9a89-64f006b1d4e1/mzaf_16849402651922362128.plus.aac.p.m4a"},{"title":"One more time, One more chance ('From 'Boku To Kimi' Soundtrack)","artist":"山崎まさよし","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5f/e1/1c/5fe11c45-b421-29e8-f83d-589daa0efae7/mzaf_9199035089977639277.plus.aac.p.m4a"}],"cw-1":[{"title":"あなたの花の色","artist":"aiko","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c2/4b/de/c24bde06-939d-d707-e477-a93fd315f2f3/mzaf_8399683614149580354.plus.aac.p.m4a"},{"title":"Same Blue","artist":"Official髭男dism","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0e/5d/92/0e5d92f5-17b1-0b46-af7d-f72ad7e78614/mzaf_17020336874762690964.plus.aac.p.m4a"},{"title":"然らば","artist":"マカロニえんぴつ","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/29/28/3b29287c-fe81-2564-ae3b-7c9219c6ad25/mzaf_13684848009191995626.plus.aac.p.m4a"},{"title":"コントラスト","artist":"TOMOO","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3d/f9/07/3df90767-fcf3-8019-7bf3-3e52d724b580/mzaf_18416944046661926938.plus.aac.p.m4a"},{"title":"恋色","artist":"大間々昂","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fb/a8/16/fba816cd-249f-01d4-87f1-22f2d49d8f8e/mzaf_8784821207482436854.plus.aac.p.m4a"}],"cw-2":[{"title":"1番輝く星","artist":"アーリャ(CV:上坂すみれ)","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1a/eb/03/1aeb034d-9826-8aa4-142b-bda5dad45c36/mzaf_7693415494682986218.plus.aac.p.m4a"},{"title":"CHE.R.RY","artist":"アーリャ(CV:上坂すみれ)","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/40/c1/8e/40c18ef5-054c-3c79-0be2-4434a6a522fd/mzaf_15644626656175567114.plus.aac.p.m4a"},{"title":"ワールドイズマイン","artist":"アーリャ(CV:上坂すみれ)","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3d/03/a6/3d03a631-a3fc-675f-3029-29e6852e552c/mzaf_7934578759692318076.plus.aac.p.m4a"},{"title":"可愛くてごめん","artist":"アーリャ(CV:上坂すみれ)","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/c7/3c/47c73c5b-b6da-6696-cd78-75ecee2da87c/mzaf_13557816712117716055.plus.aac.p.m4a"},{"title":"学園天国","artist":"アーリャ(CV:上坂すみれ)","previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/f4/b0/82f4b0a7-7ced-fb65-e984-456461883642/mzaf_18221218883823294.plus.aac.p.m4a"}]};
+const OFFICIAL_TRACKS_BY_ID = {"1":[{"role":"S1 OP","title":"Kuchizuke Diamond","artist":"WEAVER","youtubeId":"lugIPQPGwgI","duration":"03:45"},{"role":"S1 ED","title":"CANDY MAGIC","artist":"Mimi Meme MIMI","youtubeId":"1BOfoSc7nBM","duration":"03:45"}],"2":[{"role":"S1 OP","title":"Koibito Ijou, Suki Miman","artist":"=LOVE","youtubeId":"p-jc9qMpBb4","duration":"03:45"},{"role":"S1 ED","title":"Suki Kirai mo Oikoshite","artist":"Akane Sakuramori (CV: Hinaki Yano)","youtubeId":"53DCoTk5t9Y","duration":"03:45"}],"3":[{"role":"S1 OP","title":"SURVIVE","artist":"MindaRyn","youtubeId":"oZfX0O6ZjyQ","duration":"03:45"},{"role":"S1 ED","title":"Always and Forever","artist":"SERRA","youtubeId":"ajaPLCIGVU8","duration":"03:45"}],"4":[{"role":"S1 OP","title":"Kimi Iro no Kiseki","artist":"Yui Ogura","youtubeId":"5L2w287KVoM","duration":"03:45"},{"role":"S1 ED","title":"Sunny Canvas","artist":"SoundOrion","youtubeId":"qlz0q4P3juw","duration":"03:45"}],"5":[{"role":"S1 OP","title":"Ashita no Kimi sae Ireba Ii.","artist":"ChouCho","youtubeId":"sPsIk-Weqoc","duration":"03:45"},{"role":"S1 ED","title":"Donna Hoshizora yori mo, Donna Omoide yori mo","artist":"Aira Yuuki","youtubeId":"lgjXvzk3wCU","duration":"03:45"}],"6":[{"role":"S1 OP","title":"Papapa","artist":"Shuka Saito","youtubeId":"R3pd6h_wU6Y","duration":"03:45"},{"role":"S1 ED","title":"Hanakotoba","artist":"Pansy, Himawari & Cosmos","youtubeId":"GnNatPkD1c4","duration":"03:45"}],"7":[{"role":"S1 OP","title":"Ano ne,","artist":"Polkadot Stingray","youtubeId":"KZlnrllLdgM","duration":"03:45"},{"role":"S1 ED","title":"Futarijime","artist":"Pachae","youtubeId":"8I0tYrkShBM","duration":"03:45"}],"8":[{"role":"S1 OP","title":"Zannenkei Rinjinbu (Hoshi Futatsu Han)","artist":"Tomodachi Tsukuritai","youtubeId":"3blJbjEp30U","duration":"03:45"},{"role":"S1 ED","title":"Watashi no Ki-mo-chi","artist":"Marina Inoue","youtubeId":"klyQ_cI6qpg","duration":"03:45"},{"role":"S2 OP (NEXT)","title":"Be My Friend","artist":"Rinjinbu","youtubeId":"_JZIgClOr3Q","duration":"03:45"},{"role":"S2 ED (NEXT)","title":"Bokura no Tsubasa","artist":"Rinjinbu","youtubeId":"H9Anmeksrrw","duration":"03:45"}],"9":[{"role":"S1 OP","title":"Love with You","artist":"fripSide","youtubeId":"siAj20zBYsw","duration":"03:45"},{"role":"S1 ED","title":"Itsuka Sekai ga Kawaru made","artist":"Riho Iida","youtubeId":"-QqDXBIvktg","duration":"03:45"}],"10":[{"role":"S1 OP","title":"First kiss","artist":"ICHIKO","youtubeId":"pBIuMl6x2CM","duration":"03:45"},{"role":"S1 ED","title":"Honto no Kimochi","artist":"Rie Kugimiya","youtubeId":"MpqpCy7XdQg","duration":"03:45"},{"role":"S2 OP","title":"I SAY YES","artist":"ICHIKO","youtubeId":"U7qAjAiBhYQ","duration":"03:45"},{"role":"S2 ED","title":"Suki? Kirai!? Suki!!!","artist":"Rie Kugimiya","youtubeId":"NV_XUUDBrDM","duration":"03:45"},{"role":"S3 OP","title":"YOU'RE THE ONE","artist":"ICHIKO","youtubeId":"lsJURMIJsvw","duration":"03:45"},{"role":"S3 ED","title":"Gomen ne♥","artist":"Rie Kugimiya","youtubeId":"FRYDK5fIi58","duration":"03:45"},{"role":"S4 OP (Final)","title":"I'LL BE THERE FOR YOU","artist":"ICHIKO","youtubeId":"AgNoWTwl8is","duration":"03:45"},{"role":"S4 ED (Final)","title":"Kiss Shite Agenai","artist":"Rie Kugimiya","youtubeId":"i_KQ-P82Shk","duration":"03:45"}],"11":[{"role":"S1 OP","title":"Shitsumon, Koitte Nandeshoka?","artist":"HoneyWorks feat. HaKoniwalily","youtubeId":"5f-0JICG9GA","duration":"03:45"},{"role":"S1 ED","title":"Dear my Soleil","artist":"Hina Tachibana","youtubeId":"4qh-iBE1dv4","duration":"03:45"}],"12":[{"role":"S1 OP1","title":"Yawaku Koishite","artist":"Momoiro Clover Z","youtubeId":"V7T_1riesto","duration":"03:45"},{"role":"S1 ED1","title":"Kimi ni Koi wo Musunde","artist":"Amagami Three Sisters","youtubeId":"zZCNKIuD2Mk","duration":"03:45"},{"role":"S1 OP2","title":"Pray Pray Pray","artist":"Amagami Three Sisters","youtubeId":"C9u0M5d1X2U","duration":"03:45"},{"role":"S1 ED2","title":"Kami-sama no Iu Toori!","artist":"≠ME","youtubeId":"WlhY2wpknuc","duration":"03:45"}],"13":[{"role":"S1 OP1","title":"Alka Tale","artist":"Konomi Suzuki","youtubeId":"_r5IMxwqCNw","duration":"03:45"},{"role":"S1 ED1","title":"Lasting Moment","artist":"Konomi Suzuki","youtubeId":"olGxm3yu1Sk","duration":"03:45"},{"role":"S1 OP2","title":"Finis Terrae","artist":"Konomi Suzuki","youtubeId":"P8IeLiFTHK8","duration":"03:45"}],"14":[{"role":"S1 OP","title":"Futari no Start Button","artist":"Lily Baker (CV: Sally Amaki) & Aoi","youtubeId":"YqaazPLkmSc","duration":"03:45"},{"role":"S1 ED","title":"Amusing Flavor","artist":"Lily Baker (CV: Sally Amaki)","youtubeId":"-Ga0WZjeZ74","duration":"03:45"}],"15":[{"role":"S1 OP","title":"Yuki no Ne","artist":"Novelbright","youtubeId":"aLgPe4Scnvs","duration":"03:45"},{"role":"S1 ED","title":"snowspring","artist":"ChoQMay","youtubeId":"JKGwmoCl4Tc","duration":"03:45"}],"16":[{"role":"S1 OP","title":"Crescendo","artist":"ASTERISM","youtubeId":"WKIHw1eo5xQ","duration":"03:45"},{"role":"S1 ED","title":"Rock wa Shinanai","artist":"22/7","youtubeId":"r-UKTpVMZfs","duration":"03:45"}],"17":[{"role":"S1 OP","title":"ODD NUMBER","artist":"Yoshino","youtubeId":"IkpkevvQrbs","duration":"03:45"},{"role":"S1 ED","title":"Hello to Goodbye","artist":"Kujiragi","youtubeId":"s22oT4ORVnY","duration":"03:45"}],"18":[{"role":"S1 OP","title":"Button","artist":"PENGUIN RESEARCH","youtubeId":"jpNOdxC7HTA","duration":"03:45"},{"role":"S1 ED1","title":"Iijuu★Rider","artist":"Tamio Okuda","youtubeId":"ILOHQFpPE38","duration":"03:45"},{"role":"S1 ED2","title":"HOT LIMIT","artist":"T.M.Revolution","youtubeId":"vBmU5v2EyxM","duration":"03:45"},{"role":"S1 ED3","title":"HONEY","artist":"L'Arc-en-Ciel","youtubeId":"WmM-KTcG3QY","duration":"03:45"},{"role":"FINAL ED","title":"Natsumatsuri","artist":"Whiteberry","youtubeId":"AZRR01YOKcM","duration":"03:45"}],"19":[{"role":"S1 OP","title":"Manazashi wa Hikari","artist":"Tatsuya Kitani","youtubeId":"ESmFEjRurns","duration":"03:45"},{"role":"S1 ED","title":"Hare no Hi ni","artist":"UshioReira","youtubeId":"VuKSlOT__9s","duration":"03:45"}],"20":[{"role":"S1 OP1","title":"CLICK","artist":"ClariS","youtubeId":"0SHOuFY9_dg","duration":"03:45"},{"role":"S1 OP2","title":"STEP","artist":"ClariS","youtubeId":"WoxAx_3IhR0","duration":"03:45"},{"role":"S1 ED1","title":"Heart Pattern","artist":"Nao Touyama","youtubeId":"FMAvh-V_dqY","duration":"03:45"},{"role":"S1 ED2","title":"Recover Decoration","artist":"Kana Hanazawa","youtubeId":"sSJTqPkkd9Q","duration":"03:45"},{"role":"S2 OP","title":"Rally Go Round","artist":"LiSA","youtubeId":"0Dv2swwcSSk","duration":"03:45"},{"role":"S2 ED","title":"Aimai Hertz","artist":"Chitoge, Kosaki, Seishirou & Marika","youtubeId":"EfVxngQ3ZWk","duration":"03:45"}],"21":[{"role":"S1 OP","title":"Megane wo Hazushite","artist":"Noa (乃紫)","youtubeId":"qh4fa_g4s2I","duration":"03:45"},{"role":"S1 ED","title":"Seihantai na Kimi to Boku ED","artist":"Seihantai na Kimi to Boku","youtubeId":"b5vpRUDkhT0","duration":"03:32"}],"22":[{"role":"S1 OP","title":"Toumei","artist":"Novelbright","youtubeId":"SAtVrwS86pE","duration":"03:45"},{"role":"S1 ED","title":"Koori no Jouheki ED","artist":"Koori no Jouheki","youtubeId":"1c6rijjUIXc","duration":"03:45"}],"23":[{"role":"MAIN THEME","title":"Zenzenzense (Movie Ver.)","artist":"RADWIMPS","youtubeId":"PDSkFeMVNFs","duration":"03:45"},{"role":"OPENING","title":"Yumetourou (Dream Lantern)","artist":"RADWIMPS","youtubeId":"i_U4Xtb_hoc","duration":"03:45"},{"role":"INSERT THEME","title":"Sparkle (Movie Ver.)","artist":"RADWIMPS","youtubeId":"a2GujJZfXpg","duration":"03:45"},{"role":"ENDING THEME","title":"Nandemonaiya (Movie Ver.)","artist":"RADWIMPS","youtubeId":"n89SKAymNfA","duration":"03:45"}],"24":[{"role":"ENDING THEME","title":"Koi wo Shita no wa","artist":"aiko","youtubeId":"sAzNLC1Lu7Q","duration":"03:45"},{"role":"OPENING THEME","title":"My Generation","artist":"The Who","youtubeId":"qN5zw04WxCc","duration":"03:45"},{"role":"MAIN SCORE","title":"lit (var)","artist":"Kensuke Ushio","youtubeId":"a57-KveTE84","duration":"03:45"}],"25":[{"role":"ENDING THEME","title":"Ao no Waltz","artist":"Eve","youtubeId":"pyDCubgU57g","duration":"03:45"},{"role":"INSERT SONG","title":"Shinkai","artist":"Eve","youtubeId":"_oZs3lfgMrU","duration":"03:45"},{"role":"MAIN SCORE","title":"Take Me Far Away","artist":"Evan Call","youtubeId":"c2xKxeb0gts","duration":"03:45"}],"26":[{"role":"MAIN THEME","title":"One More Time, One More Chance","artist":"Masayoshi Yamazaki","youtubeId":"BqFftJDXii0","duration":"03:45"},{"role":"OST THEME","title":"Oukashou","artist":"Tenmon","youtubeId":"Iyn-zafVhMQ","duration":"03:45"},{"role":"END SCORE","title":"End Theme (5 Centimeters per Second)","artist":"Tenmon","youtubeId":"IG_FY3v0uWk","duration":"03:45"}],"cw-1":[{"role":"S1 OP1","title":"Same Blue","artist":"Official HIGE DANdism","youtubeId":"A7cp6OVa0Qc","duration":"03:45"},{"role":"S1 ED1","title":"Teenage Blue","artist":"Eve","youtubeId":"PW7VH5bPdj4","duration":"03:45"},{"role":"S1 OP2","title":"Saraba","artist":"Macaroni Empitsu","youtubeId":"s2wApOpofXQ","duration":"03:45"},{"role":"S1 ED2","title":"Contrast","artist":"TOMOO","youtubeId":"VXznHhTClPM","duration":"03:45"}],"cw-2":[{"role":"S1 OP","title":"1-ban Kagayaku Hoshi","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"c_yY9BfcmDk","duration":"03:45"},{"role":"S1 ED1","title":"Gakuen Tengoku","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"1UNJx4KBWqU","duration":"03:45"},{"role":"S1 ED2","title":"Kawaikute Gomen","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"8u6hcGpsJTE","duration":"03:45"},{"role":"S1 ED3","title":"Omoide ga Ippai","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"iCQnK-sgirk","duration":"03:45"},{"role":"S1 ED4","title":"Hare Hare Yukai","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"YbKqZF3wc5g","duration":"03:45"},{"role":"S1 ED5","title":"Chiisana Koi no Uta","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"Nt1lGy4Illc","duration":"03:45"}]};
 
 function hydrateChronologically(rawList, prefix, offset) {
   const sorted = [...rawList].sort((a, b) => {
@@ -799,53 +799,21 @@ function hydrateChronologically(rawList, prefix, offset) {
     const pal = ARCHIVAL_PALETTES[(idx + offset) % ARCHIVAL_PALETTES.length];
     const i = idx + offset;
     const catalogCode = `${prefix}-${String(idx + 1).padStart(3, "0")}`;
-    const tracks = [
-      {
-        number: "01",
-        title: `${entry.songTitle} (Official Theme)`,
-        role: `OFFICIAL OP / OST • ${entry.songArtist}`,
-        duration: "00:30",
-        bpm: entry.bpm,
-        notes: CHORD_BANK[i % CHORD_BANK.length],
-        waveformSeed: i * 13 + 1, isOfficialOst: true, previewUrl: entry.songPreviewUrl
-      },
-      {
-        number: "02",
-        title: `${entry.shortTitle} — Main Overture`,
-        role: `Synth Suite • ${entry.studio}`,
-        duration: "03:18",
-        bpm: Math.max(84, entry.bpm - 18),
-        notes: CHORD_BANK[(i + 2) % CHORD_BANK.length],
-        waveformSeed: i * 13 + 2, isOfficialOst: true, previewUrl: (OFFICIAL_TRACKS_BY_ID[entry.id]?.[1]?.previewUrl) || entry.songPreviewUrl
-      },
-      {
-        number: "03",
-        title: `${entry.genres[0] || "Theme"} Motif in ${entry.keySignature}`,
-        role: "Scene Score • Side A",
-        duration: "02:44",
-        bpm: Math.max(76, entry.bpm - 28),
-        notes: CHORD_BANK[(i + 4) % CHORD_BANK.length],
-        waveformSeed: i * 13 + 3, isOfficialOst: true, previewUrl: (OFFICIAL_TRACKS_BY_ID[entry.id]?.[2]?.previewUrl) || entry.songPreviewUrl
-      },
-      {
-        number: "04",
-        title: "Climax & Turning Point",
-        role: `Episode Highlight • ★ ${entry.rating.toFixed(1)}`,
-        duration: "04:05",
-        bpm: Math.min(168, entry.bpm + 10),
-        notes: CHORD_BANK[(i + 1) % CHORD_BANK.length],
-        waveformSeed: i * 13 + 4, isOfficialOst: true, previewUrl: (OFFICIAL_TRACKS_BY_ID[entry.id]?.[3]?.previewUrl) || entry.songPreviewUrl
-      },
-      {
-        number: "05",
-        title: `${entry.songTitle} (Analog Synth Dub)`,
-        role: "Ending Reprise • Side B",
-        duration: "02:56",
-        bpm: Math.max(72, Math.round(entry.bpm * 0.75)),
-        notes: CHORD_BANK[(i + 5) % CHORD_BANK.length],
-        waveformSeed: i * 13 + 5, isOfficialOst: true, previewUrl: (OFFICIAL_TRACKS_BY_ID[entry.id]?.[4]?.previewUrl) || entry.songPreviewUrl
-      }
+    const officialList = OFFICIAL_TRACKS_BY_ID[entry.id] || [
+      { role: "S1 OP", title: entry.songTitle, artist: entry.songArtist, youtubeId: entry.youtubeId, duration: "03:45" }
     ];
+    const tracks = officialList.map((tr, tIdx) => ({
+      number: String(tIdx + 1).padStart(2, "0"),
+      title: tr.title,
+      role: `${tr.role} • ${tr.artist}`,
+      duration: tr.duration || "03:45",
+      bpm: Math.max(76, Math.min(185, entry.bpm + ((tIdx % 3) - 1) * 6)),
+      notes: CHORD_BANK[(i + tIdx) % CHORD_BANK.length],
+      waveformSeed: i * 13 + tIdx + 1,
+      isOfficialOst: true,
+      youtubeId: tr.youtubeId || entry.youtubeId,
+      previewUrl: entry.songPreviewUrl
+    }));
     return { ...entry, catalogCode, ...pal, tracks };
   });
 }
@@ -1323,7 +1291,95 @@ function playDiveWhoosh(divingIn = true, enabled = true) {
   } catch {}
 }
 
+let ytAudioPlayer = null;
+let ytAudioReady = false;
+let ytScriptLoaded = false;
+let ytPendingCb = null;
+let audioMode = "none";
+let activeTrackKey = null;
+let activeLoopMode = false;
+let activeTrackObj = null;
+let activeFallbackUrl = null;
+let activeTickCb = null;
+let activeDoneCb = null;
+
+function parseDurationMMSS(str) {
+  const parts = String(str || "03:45").split(":").map(Number);
+  if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
+    return Math.max(10, parts[0] * 60 + parts[1]);
+  }
+  return 210;
+}
+
+function ensureStandaloneYouTubeDeck(cb) {
+  if (ytAudioReady && ytAudioPlayer) {
+    cb();
+    return;
+  }
+  ytPendingCb = cb;
+  const create = () => {
+    if (ytAudioPlayer || !window.YT || !window.YT.Player) return;
+    let host = document.getElementById("disc-archive-yt-audio-deck");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "disc-archive-yt-audio-deck";
+      host.style.cssText = "position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;";
+      document.body.appendChild(host);
+    }
+    const inner = document.createElement("div");
+    host.innerHTML = "";
+    host.appendChild(inner);
+    ytAudioPlayer = new window.YT.Player(inner, {
+      height: "1",
+      width: "1",
+      playerVars: { autoplay: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1 },
+      events: {
+        onReady: () => {
+          ytAudioReady = true;
+          const fn = ytPendingCb;
+          ytPendingCb = null;
+          fn && fn();
+        },
+        onStateChange: (ev) => {
+          if (ev.data === 0 && audioMode === "youtube") {
+            if (activeLoopMode && ytAudioPlayer) {
+              ytAudioPlayer.seekTo(0, true);
+              ytAudioPlayer.playVideo();
+            } else {
+              const done = activeDoneCb;
+              stopTrackSynth();
+              done && done();
+            }
+          }
+        },
+        onError: () => {
+          if (audioMode === "youtube" && activeTrackObj) {
+            startHtmlFallback(activeTrackObj, activeFallbackUrl);
+          }
+        }
+      }
+    });
+  };
+  if (window.YT && window.YT.Player) {
+    create();
+    return;
+  }
+  if (!ytScriptLoaded) {
+    ytScriptLoaded = true;
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      prev && prev();
+      create();
+    };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.async = true;
+    document.head.appendChild(tag);
+  }
+}
+
 function stopTrackSynth() {
+  ytPendingCb = null;
   if (synthTimer) {
     clearInterval(synthTimer);
     synthTimer = null;
@@ -1336,86 +1392,100 @@ function stopTrackSynth() {
     ostAudio.pause();
     ostAudio.currentTime = 0;
   }
+  if (ytAudioPlayer && ytAudioReady) {
+    try {
+      ytAudioPlayer.pauseVideo();
+    } catch {}
+  }
+  audioMode = "none";
+  activeTrackKey = null;
 }
 
-function startTrackSynth(track, realOstUrl, onTick, onDone) {
-  stopTrackSynth();
-  const ctx = ensureAudioCtx();
-  const start = performance.now();
-  let playingReal = false;
-
-  const runLoop = () => {
-    if (!ctx) return;
-    const stepMs = Math.max(180, Math.round((60 / track.bpm) * 500));
-    let step = 0;
-    const fire = () => {
-      try {
-        const now = ctx.currentTime;
-        const freq = track.notes[step % track.notes.length];
-        const osc = ctx.createOscillator();
-        const sub = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
-        const gain = ctx.createGain();
-        osc.type = step % 4 === 0 ? "triangle" : "sine";
-        sub.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        sub.frequency.setValueAtTime(freq * 0.5, now);
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1400, now);
-        gain.gain.setValueAtTime(0.0008, now);
-        gain.gain.linearRampToValueAtTime(0.032, now + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.0006, now + stepMs * 0.0014);
-        osc.connect(filter);
-        sub.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        sub.start(now);
-        osc.stop(now + stepMs * 0.0015);
-        sub.stop(now + stepMs * 0.0015);
-        step++;
-      } catch {}
-    };
-    fire();
-    synthTimer = setInterval(fire, stepMs);
-  };
-
+function startHtmlFallback(track, realOstUrl) {
   if (realOstUrl) {
-    try {
-      if (!ostAudio) {
-        ostAudio = new Audio();
-        ostAudio.crossOrigin = "anonymous";
-      }
-      ostAudio.src = realOstUrl;
-      ostAudio.volume = 0.78;
-      playingReal = true;
-      ostAudio.onended = () => {
-        stopTrackSynth();
-        onDone && onDone();
-      };
-      ostAudio.play().catch(() => {
-        playingReal = false;
-        runLoop();
-      });
-    } catch {
-      playingReal = false;
-      runLoop();
+    if (!ostAudio) {
+      ostAudio = new Audio();
+      ostAudio.crossOrigin = "anonymous";
     }
+    ostAudio.loop = activeLoopMode;
+    ostAudio.src = realOstUrl;
+    ostAudio.volume = 0.78;
+    audioMode = "html";
+    ostAudio.onended = () => {
+      if (!ostAudio.loop) {
+        const done = activeDoneCb;
+        stopTrackSynth();
+        done && done();
+      }
+    };
+    ostAudio.play().catch(() => {});
+  }
+}
+
+function startTrackSynth(track, realOstUrl, onTick, onDone, opts = {}) {
+  const trackKey = opts.trackKey || `${track.number}::${track.title}`;
+  const startRatio = opts.startRatio ?? 0;
+
+  // SEAMLESS CONTINUITY: If this exact track is ALREADY playing & no seek requested, keep playing!
+  if (audioMode !== "none" && activeTrackKey === trackKey && opts.startRatio === undefined) {
+    activeLoopMode = Boolean(opts.loop);
+    if (ostAudio) ostAudio.loop = activeLoopMode;
+    activeTickCb = onTick;
+    activeDoneCb = onDone;
+    return;
+  }
+
+  stopTrackSynth();
+  activeTrackKey = trackKey;
+  activeLoopMode = Boolean(opts.loop);
+  activeTrackObj = track;
+  activeFallbackUrl = realOstUrl || track.previewUrl;
+  activeTickCb = onTick;
+  activeDoneCb = onDone;
+
+  const estDur = parseDurationMMSS(track.duration);
+  appState.trackDurationSec = estDur;
+  appState.trackCurrentSec = startRatio * estDur;
+
+  if (track.youtubeId) {
+    audioMode = "youtube";
+    ensureStandaloneYouTubeDeck(() => {
+      if (!ytAudioPlayer || audioMode !== "youtube" || activeTrackKey !== trackKey) return;
+      try {
+        ytAudioPlayer.unMute();
+        ytAudioPlayer.setVolume(78);
+        ytAudioPlayer.loadVideoById({
+          videoId: track.youtubeId,
+          startSeconds: startRatio > 0 ? Math.floor(startRatio * estDur) : 0
+        });
+        ytAudioPlayer.playVideo();
+      } catch {
+        startHtmlFallback(track, activeFallbackUrl);
+      }
+    });
   } else {
-    runLoop();
+    startHtmlFallback(track, activeFallbackUrl);
   }
 
   progressTimer = setInterval(() => {
-    let prog = Math.min(1, (performance.now() - start) / 24000);
-    if (playingReal && ostAudio && ostAudio.duration > 0) {
-      prog = Math.min(1, ostAudio.currentTime / ostAudio.duration);
+    let cur = appState.trackCurrentSec || 0;
+    let dur = appState.trackDurationSec || estDur;
+    if (audioMode === "youtube" && ytAudioPlayer && ytAudioReady) {
+      try {
+        const d = ytAudioPlayer.getDuration();
+        const c = ytAudioPlayer.getCurrentTime();
+        if (d > 0) dur = d;
+        if (Number.isFinite(c) && c >= 0) cur = c;
+      } catch {}
+    } else if (audioMode === "html" && ostAudio && ostAudio.duration > 0) {
+      cur = ostAudio.currentTime;
+      dur = ostAudio.duration;
     }
-    onTick && onTick(prog);
-    if (!playingReal && prog >= 1) {
-      stopTrackSynth();
-      onDone && onDone();
-    }
-  }, 80);
+    appState.trackCurrentSec = cur;
+    appState.trackDurationSec = dur;
+    const prog = Math.min(1, cur / Math.max(1, dur));
+    activeTickCb && activeTickCb(prog, cur, dur);
+  }, 150);
 }
 
 /* ============================================================================
@@ -1470,43 +1540,19 @@ function playFadeVolume(audio, from, to, ms, onDone) {
 function playPopularRadio() {
   if (!appState.radioActive || !appState.soundEnabled || appState.diveState !== "shelf") return;
   const rel = appState.releases[appState.activeIndex];
-  if (!rel) return;
+  if (!rel || !rel.tracks[0]) return;
   const txt = document.getElementById("radio-banner-text");
   const sub = document.getElementById("radio-banner-sub");
   const eqBars = document.getElementById("radio-eq-bars");
   if (txt) txt.textContent = `♪ ${rel.songTitle}`;
   if (sub) sub.textContent = `${rel.songArtist} • ${rel.shortTitle}`;
+  eqBars?.classList.remove("eq-paused");
 
-  const launch = () => {
-    if (!ostAudio) {
-      ostAudio = new Audio();
-      ostAudio.crossOrigin = "anonymous";
-    }
-    ostAudio.loop = true;
-    ostAudio.src = rel.songPreviewUrl;
-    ostAudio.volume = 0;
-    ostAudio.play().then(() => {
-      eqBars?.classList.remove("eq-paused");
-      playFadeVolume(ostAudio, 0, 0.72, 600);
-    }).catch(() => {
-      eqBars?.classList.add("eq-paused");
-      if (sub) sub.textContent = `${rel.songArtist} • CLICK TO UNMUTE`;
-      const unlock = () => {
-        playPopularRadio();
-      };
-      window.addEventListener("pointerdown", unlock, { once: true });
-      window.addEventListener("keydown", unlock, { once: true });
-    });
-  };
-
-  if (ostAudio && !ostAudio.paused && ostAudio.volume > 0.02) {
-    playFadeVolume(ostAudio, ostAudio.volume, 0, 240, () => {
-      ostAudio.pause();
-      launch();
-    });
-  } else {
-    launch();
-  }
+  const tr = rel.tracks[0];
+  startTrackSynth(tr, tr.previewUrl || rel.songPreviewUrl, null, null, {
+    trackKey: `${rel.id}::${tr.number}`,
+    loop: true
+  });
 }
 
 function computeAccordionTransform(d) {
@@ -1990,7 +2036,20 @@ function triggerSignatureDiveIn() {
 
 function triggerReverseDiveOut() {
   if (appState.diveState !== "detail" || !discGroup || !sleevesGroup || appState.isDetailSwitching) return;
-  stopTrackSynth();
+  const activeRel = appState.releases[appState.activeIndex];
+  const keepPlayingMain =
+    appState.radioActive &&
+    appState.soundEnabled &&
+    activeRel?.tracks?.[0] &&
+    activeTrackKey === `${activeRel.id}::${activeRel.tracks[0].number}`;
+
+  if (keepPlayingMain) {
+    activeLoopMode = true;
+    activeTickCb = null;
+    activeDoneCb = null;
+  } else {
+    stopTrackSynth();
+  }
   appState.playingTrackNum = null;
 
   const ytEl = document.getElementById("detail-yt-iframe");
@@ -2143,7 +2202,7 @@ function getRatingTierInfo(score) {
   if (score >= 10) return { label: "MASTERPIECE", cls: "bg-[#E05A3A] text-white" };
   if (score >= 9.0) return { label: "ESSENTIAL", cls: "bg-[#181818] text-[#FAF9F6]" };
   if (score >= 8.5) return { label: "HIGHLY RATED", cls: "bg-[#181818]/85 text-[#FAF9F6]" };
-  if (score >= 8.0) return { label: "GREAT WATCH", cls: "/15 text-[#181818]" };
+  if (score >= 8.0) return { label: "GREAT WATCH", cls: "bg-[#181818]/15 text-[#181818]" };
   return { label: "SOLID PICK", cls: "bg-[#181818]/10 text-[#4E4E4A]" };
 }
 
@@ -2195,7 +2254,7 @@ function syncStageHUD() {
   scoreEl.textContent = isTen ? "👑 10.0" : `★ ${rel.rating.toFixed(1)}`;
   scoreEl.className = isTen
     ? "px-2 py-0.5 rounded-[2px] text-[10px] bg-[#E05A3A] text-white font-bold shrink-0 tabular-nums"
-    : "px-2 py-0.5 rounded-[2px] text-[10px] /15 text-[#181818] font-bold shrink-0 tabular-nums";
+    : "px-2 py-0.5 rounded-[2px] text-[10px] bg-[#181818]/15 text-[#181818] font-bold shrink-0 tabular-nums";
 
   document.getElementById("hud-slot-index").textContent = String(appState.activeIndex + 1).padStart(2, "0");
   document.getElementById("hud-slot-total").textContent = String(appState.releases.length).padStart(2, "0");
@@ -2351,21 +2410,41 @@ function openDetailViewDOM() {
   gsap.fromTo(detailView, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" });
   populateDetailViewDOM();
 
-  // Auto-play Official Theme Song preview when diving in
+  // Seamlessly continue active disc's Official Theme Song (no restart if already playing!)
   const rel = appState.releases[appState.activeIndex];
-  if (rel && appState.soundEnabled) {
-    appState.playingTrackNum = "01";
+  if (rel && rel.tracks[0] && appState.soundEnabled) {
+    const tr0 = rel.tracks[0];
+    appState.playingTrackNum = tr0.number;
     startTrackSynth(
-      rel.tracks[0],
-      rel.tracks[0].previewUrl || rel.songPreviewUrl,
+      tr0,
+      tr0.previewUrl || rel.songPreviewUrl,
       (prog) => {
         appState.trackProgress = prog;
         renderDetailTracklist(rel);
       },
       () => {
-        appState.playingTrackNum = null;
-        renderDetailTracklist(rel);
-      }
+        const nextTr = rel.tracks[1];
+        if (nextTr) {
+          appState.playingTrackNum = nextTr.number;
+          startTrackSynth(
+            nextTr,
+            nextTr.previewUrl || rel.songPreviewUrl,
+            (p) => {
+              appState.trackProgress = p;
+              renderDetailTracklist(rel);
+            },
+            () => {
+              appState.playingTrackNum = null;
+              renderDetailTracklist(rel);
+            },
+            { trackKey: `${rel.id}::${nextTr.number}`, loop: false }
+          );
+        } else {
+          appState.playingTrackNum = null;
+          renderDetailTracklist(rel);
+        }
+      },
+      { trackKey: `${rel.id}::${tr0.number}`, loop: false }
     );
   }
 }
@@ -2500,10 +2579,12 @@ function renderDetailTracklist(rel) {
           </div>
           <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
             <div data-track-seek="${tr.number}" title="Click anywhere to seek timestamp" class="relative flex items-end gap-[2px] h-9 w-36 sm:w-44 px-2 py-1.5 rounded-[2px] border cursor-ew-resize transition-colors ${
-              isPlaying ? "bg-[#EAEAE8]/90 border-[#E05A3A]/70" : "bg-[#181818]/[0.05] /20 hover:border-[#E05A3A]"
+              isPlaying ? "bg-[#EAEAE8]/90 border-[#E05A3A]/70" : "bg-[#181818]/[0.05] border-[#181818]/20 hover:border-[#E05A3A]"
             }">${bars}</div>
             <span class="font-mono text-[11.5px] font-semibold text-[#454540] whitespace-nowrap min-w-[84px] text-right tabular-nums shrink-0">${
-              isPlaying ? `${formatMMSS(appState.trackProgress * 30)} / 00:30` : tr.duration
+              isPlaying
+                ? `${formatMMSS(appState.trackCurrentSec || 0)} / ${formatMMSS(appState.trackDurationSec || parseDurationMMSS(tr.duration))}`
+                : tr.duration
             }</span>
           </div>
         </div>
@@ -2535,7 +2616,8 @@ function renderDetailTracklist(rel) {
           () => {
             appState.playingTrackNum = null;
             renderDetailTracklist(rel);
-          }
+          },
+          { trackKey: `${rel.id}::${track.number}`, loop: false }
         );
       }
     });
@@ -2551,8 +2633,16 @@ function renderDetailTracklist(rel) {
       const rect = bar.getBoundingClientRect();
       const ratio = Math.max(0, Math.min(0.99, (e.clientX - rect.left) / rect.width));
 
-      if (appState.playingTrackNum === num && ostAudio && ostAudio.duration > 0) {
-        ostAudio.currentTime = ratio * ostAudio.duration;
+      if (appState.playingTrackNum === num) {
+        if (audioMode === "youtube" && ytAudioPlayer && ytAudioReady) {
+          const dur = ytAudioPlayer.getDuration() || parseDurationMMSS(track.duration);
+          ytAudioPlayer.seekTo(ratio * dur, true);
+          appState.trackCurrentSec = ratio * dur;
+          appState.trackDurationSec = dur;
+        } else if (ostAudio && ostAudio.duration > 0) {
+          ostAudio.currentTime = ratio * ostAudio.duration;
+          appState.trackCurrentSec = ratio * ostAudio.duration;
+        }
         appState.trackProgress = ratio;
         renderDetailTracklist(rel);
       } else {
@@ -2569,17 +2659,9 @@ function renderDetailTracklist(rel) {
           () => {
             appState.playingTrackNum = null;
             renderDetailTracklist(rel);
-          }
+          },
+          { trackKey: `${rel.id}::${track.number}`, startRatio: ratio, loop: false }
         );
-        if (extUrl && ostAudio) {
-          ostAudio.addEventListener(
-            "loadedmetadata",
-            () => {
-              if (ostAudio.duration > 0) ostAudio.currentTime = ratio * ostAudio.duration;
-            },
-            { once: true }
-          );
-        }
       }
     });
   });
@@ -2603,15 +2685,15 @@ function renderReleasesModal() {
     ).toFixed(2);
     const mp = WATCHED_RELEASES.find((r) => r.rating >= 10) || WATCHED_RELEASES[0];
     statsEl.innerHTML = `
-      <div class="p-4 rounded-[3px] bg-white/70 border /15">
+      <div class="p-4 rounded-[3px] bg-white/70 border border-[#181818]/15">
         <div class="text-[10.5px] uppercase tracking-wider text-[#52524E]">COMPLETED ARCHIVE</div>
         <div class="mt-1 text-2xl font-extrabold text-[#181818] tabular-nums">${WATCHED_RELEASES.length} <span class="text-xs font-medium text-[#52524E]">TITLES</span></div>
       </div>
-      <div class="p-4 rounded-[3px] bg-white/70 border /15">
+      <div class="p-4 rounded-[3px] bg-white/70 border border-[#181818]/15">
         <div class="text-[10.5px] uppercase tracking-wider text-[#52524E]">CURRENTLY WATCHING</div>
         <div class="mt-1 text-2xl font-extrabold text-[#E05A3A] tabular-nums">${ONGOING_RELEASES.length} <span class="text-xs font-medium text-[#52524E]">SERIES</span></div>
       </div>
-      <div class="p-4 rounded-[3px] bg-white/70 border /15">
+      <div class="p-4 rounded-[3px] bg-white/70 border border-[#181818]/15">
         <div class="text-[10.5px] uppercase tracking-wider text-[#52524E]">MEAN RATING</div>
         <div class="mt-1 text-2xl font-extrabold text-[#181818] tabular-nums">★ ${avg}</div>
       </div>
@@ -2631,7 +2713,7 @@ function renderReleasesModal() {
     cwGrid.innerHTML = ONGOING_RELEASES.map((cw, idx) => {
       const pct = Math.min(100, Math.round((cw.currentEpisode / cw.totalEpisodes) * 100));
       return `
-        <div data-cw-idx="${idx}" class="p-4 rounded-[3px] border /20 bg-white/75 hover:border-[#E05A3A] hover:-translate-y-0.5 hover:shadow-md cursor-pointer transition-all group flex gap-4">
+        <div data-cw-idx="${idx}" class="p-4 rounded-[3px] border border-[#181818]/20 bg-white/75 hover:border-[#E05A3A] hover:-translate-y-0.5 hover:shadow-md cursor-pointer transition-all group flex gap-4">
           <img src="${cw.coverUrl}" alt="${cw.shortTitle}" class="w-16 h-24 object-cover rounded-[2px] border border-[#181818]/20 shrink-0" />
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between font-mono text-[11px]">
@@ -2700,7 +2782,7 @@ function renderReleasesModal() {
               <span class="hidden md:inline text-[#4E4E4A]">${rel.genres.slice(0, 2).join(" / ")}</span>
               <span class="hidden sm:inline text-[#181818] font-semibold tabular-nums">${rel.releaseYear} • ${rel.category}</span>
               <span class="px-2.5 py-1 rounded-[2px] font-bold tabular-nums ${
-                rel.rating >= 10 ? "bg-[#E05A3A] text-white" : "/15 text-[#181818]"
+                rel.rating >= 10 ? "bg-[#E05A3A] text-white" : "bg-[#181818]/15 text-[#181818]"
               }">${rel.rating >= 10 ? "👑 10.0 / 10" : `★ ${rel.rating.toFixed(1)}`}</span>
               <span class="hidden sm:inline text-[#E05A3A] opacity-0 group-hover:opacity-100 transition-opacity font-bold">→</span>
             </div>
@@ -2744,7 +2826,7 @@ function renderArtistsModal() {
   grid.innerHTML = filtered
     .map(
       (rel) => `
-    <div data-artist-rel="${rel.id}" class="p-4 rounded-[3px] border /20 bg-white/75 hover:border-[#E05A3A] hover:-translate-y-0.5 hover:shadow-md cursor-pointer transition-all flex gap-3.5 group">
+    <div data-artist-rel="${rel.id}" class="p-4 rounded-[3px] border border-[#181818]/20 bg-white/75 hover:border-[#E05A3A] hover:-translate-y-0.5 hover:shadow-md cursor-pointer transition-all flex gap-3.5 group">
       <img src="${rel.coverUrl}" alt="${rel.shortTitle}" class="w-[52px] h-[72px] object-cover rounded-[2px] border border-[#181818]/20 shrink-0 shadow-sm" />
       <div class="flex-1 min-w-0 flex flex-col justify-between">
         <div>
@@ -2755,7 +2837,7 @@ function renderArtistsModal() {
           <div class="mt-1 text-base font-extrabold text-[#181818] group-hover:text-[#E05A3A] truncate transition-colors">${rel.songArtist}</div>
           <div class="font-mono text-xs font-medium text-[#2A2A27] truncate mt-0.5">♪ “${rel.songTitle}”</div>
         </div>
-        <div class="pt-2 mt-2.5 border-t /15 flex items-center justify-between font-mono text-[11px] text-[#4E4E4A]">
+        <div class="pt-2 mt-2.5 border-t border-[#181818]/15 flex items-center justify-between font-mono text-[11px] text-[#4E4E4A]">
           <span class="truncate">${rel.shortTitle} (${rel.releaseYear})</span>
           <span class="text-[#181818] font-bold shrink-0 tabular-nums">${rel.rating >= 10 ? "👑 10.0" : `★ ${rel.rating.toFixed(1)}`}</span>
         </div>
