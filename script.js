@@ -3095,4 +3095,27 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-detail-tab]").forEach((tabBtn) => {
     tabBtn.addEventListener("click", () => setDetailMediaTab(tabBtn.getAttribute("data-detail-tab")));
   });
+
+  const disclaimerModal = document.getElementById("first-visit-disclaimer-modal");
+  const disclaimerCard = document.getElementById("first-visit-disclaimer-card");
+  const closeDisclaimerBtn = document.getElementById("close-disclaimer-btn");
+  const dismissDisclaimer = () => {
+    disclaimerModal?.classList.add("hidden");
+    disclaimerModal?.classList.remove("flex");
+    try {
+      localStorage.setItem("disc_archive_disclaimer_seen", "1");
+    } catch {}
+  };
+  try {
+    if (localStorage.getItem("disc_archive_disclaimer_seen") !== "1") {
+      disclaimerModal?.classList.remove("hidden");
+      disclaimerModal?.classList.add("flex");
+    }
+  } catch {
+    disclaimerModal?.classList.remove("hidden");
+    disclaimerModal?.classList.add("flex");
+  }
+  disclaimerCard?.addEventListener("click", (e) => e.stopPropagation());
+  disclaimerModal?.addEventListener("click", dismissDisclaimer);
+  closeDisclaimerBtn?.addEventListener("click", dismissDisclaimer);
 });

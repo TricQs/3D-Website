@@ -92,6 +92,26 @@ export default function DiscArchiveShowcase() {
   const [activeModal, setActiveModal] = useState<ActiveModal>("none");
   const [hoveredSpineRelease, setHoveredSpineRelease] = useState<AnimeRelease | null>(null);
   const [hasInteracted, setHasInteracted] = useState<boolean>(false);
+  const [showDisclaimerPopup, setShowDisclaimerPopup] = useState<boolean>(false);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("disc_archive_disclaimer_seen") !== "1") {
+        setShowDisclaimerPopup(true);
+      }
+    } catch {
+      setShowDisclaimerPopup(true);
+    }
+  }, []);
+
+  const dismissDisclaimerPopup = useCallback(() => {
+    setShowDisclaimerPopup(false);
+    try {
+      localStorage.setItem("disc_archive_disclaimer_seen", "1");
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   // Radio is ON by default on website load, playing the active disc's Official Theme Song with smooth crossfade
   const [radioActive, setRadioActive] = useState<boolean>(true);
@@ -2175,6 +2195,47 @@ export default function DiscArchiveShowcase() {
             )}
           </div>
         </aside>
+      )}
+      {/* ====================================================================
+          8. FIRST-VISIT PERSONAL OPINION DISCLAIMER POP-UP BOX
+          ==================================================================== */}
+      {showDisclaimerPopup && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="disclaimer-title-en"
+          onClick={dismissDisclaimerPopup}
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#181818]/45 backdrop-blur-sm animate-fadeIn"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md bg-white border border-[#181818]/15 rounded-[4px] p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.22)] text-center"
+          >
+            <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#E05A3A]">
+              <span>●</span>
+              <span>DISC ARCHIVE NOTE</span>
+            </div>
+
+            <p
+              id="disclaimer-title-en"
+              className="mt-3 text-lg sm:text-xl font-bold text-[#181818] leading-snug"
+            >
+              Every anime rating in this archive is my personal opinion.
+            </p>
+
+            <p className="mt-2 text-xs sm:text-sm text-[#6E6E6A] leading-relaxed">
+              Ini adalah pendapat pribadi saya untuk setiap rating animenya.
+            </p>
+
+            <button
+              type="button"
+              onClick={dismissDisclaimerPopup}
+              className="mt-6 w-full py-2.5 px-4 rounded-[2px] bg-[#181818] hover:bg-[#E05A3A] text-white font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors active:scale-[0.99]"
+            >
+              Enter Archive →
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );
