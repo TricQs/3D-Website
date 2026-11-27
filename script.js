@@ -1,5 +1,5 @@
 /* ============================================================================
-   💿 DISC ARCHIVE — INTERACTIVE 3D ANIME RATING & SOUNDTRACK SHOWCASE
+   💿 DISC ARCHIVE — INTERACTIVE 3D WEBSITE ANIME RATING & SOUNDTRACK SHOWCASE
    ============================================================================
    - Chronologically sorted Left (2006) -> Right (2026) along the 3D shelf
    - Zero-clipping 3D Accordion Spine-to-Cover Shelf + Floating Vinyl Disc
@@ -787,7 +787,7 @@ const CHORD_BANK = [
   [277.18, 329.63, 415.3, 493.88, 622.25]
 ];
 
-const OFFICIAL_TRACKS_BY_ID = {"1":[{"role":"S1 OP","title":"Kuchizuke Diamond","artist":"WEAVER","youtubeId":"lugIPQPGwgI","duration":"03:45"},{"role":"S1 ED","title":"CANDY MAGIC","artist":"Mimi Meme MIMI","youtubeId":"1BOfoSc7nBM","duration":"03:45"}],"2":[{"role":"S1 OP","title":"Koibito Ijou, Suki Miman","artist":"=LOVE","youtubeId":"p-jc9qMpBb4","duration":"03:45"},{"role":"S1 ED","title":"Suki Kirai mo Oikoshite","artist":"Akane Sakuramori (CV: Hinaki Yano)","youtubeId":"53DCoTk5t9Y","duration":"03:45"}],"3":[{"role":"S1 OP","title":"SURVIVE","artist":"MindaRyn","youtubeId":"oZfX0O6ZjyQ","duration":"03:45"},{"role":"S1 ED","title":"Always and Forever","artist":"SERRA","youtubeId":"ajaPLCIGVU8","duration":"03:45"}],"4":[{"role":"S1 OP","title":"Kimi Iro no Kiseki","artist":"Yui Ogura","youtubeId":"5L2w287KVoM","duration":"03:45"},{"role":"S1 ED","title":"Sunny Canvas","artist":"SoundOrion","youtubeId":"qlz0q4P3juw","duration":"03:45"}],"5":[{"role":"S1 OP","title":"Ashita no Kimi sae Ireba Ii.","artist":"ChouCho","youtubeId":"sPsIk-Weqoc","duration":"03:45"},{"role":"S1 ED","title":"Donna Hoshizora yori mo, Donna Omoide yori mo","artist":"Aira Yuuki","youtubeId":"lgjXvzk3wCU","duration":"03:45"}],"6":[{"role":"S1 OP","title":"Papapa","artist":"Shuka Saito","youtubeId":"R3pd6h_wU6Y","duration":"03:45"},{"role":"S1 ED","title":"Hanakotoba","artist":"Pansy, Himawari & Cosmos","youtubeId":"GnNatPkD1c4","duration":"03:45"}],"7":[{"role":"S1 OP","title":"Ano ne,","artist":"Polkadot Stingray","youtubeId":"KZlnrllLdgM","duration":"03:45"},{"role":"S1 ED","title":"Futarijime","artist":"Pachae","youtubeId":"8I0tYrkShBM","duration":"03:45"}],"8":[{"role":"S1 OP","title":"Zannenkei Rinjinbu (Hoshi Futatsu Han)","artist":"Tomodachi Tsukuritai","youtubeId":"3blJbjEp30U","duration":"03:45"},{"role":"S1 ED","title":"Watashi no Ki-mo-chi","artist":"Marina Inoue","youtubeId":"klyQ_cI6qpg","duration":"03:45"},{"role":"S2 OP (NEXT)","title":"Be My Friend","artist":"Rinjinbu","youtubeId":"_JZIgClOr3Q","duration":"03:45"},{"role":"S2 ED (NEXT)","title":"Bokura no Tsubasa","artist":"Rinjinbu","youtubeId":"H9Anmeksrrw","duration":"03:45"}],"9":[{"role":"S1 OP","title":"Love with You","artist":"fripSide","youtubeId":"siAj20zBYsw","duration":"03:45"},{"role":"S1 ED","title":"Itsuka Sekai ga Kawaru made","artist":"Riho Iida","youtubeId":"-QqDXBIvktg","duration":"03:45"}],"10":[{"role":"S1 OP","title":"First kiss","artist":"ICHIKO","youtubeId":"pBIuMl6x2CM","duration":"03:45"},{"role":"S1 ED","title":"Honto no Kimochi","artist":"Rie Kugimiya","youtubeId":"MpqpCy7XdQg","duration":"03:45"},{"role":"S2 OP","title":"I SAY YES","artist":"ICHIKO","youtubeId":"U7qAjAiBhYQ","duration":"03:45"},{"role":"S2 ED","title":"Suki? Kirai!? Suki!!!","artist":"Rie Kugimiya","youtubeId":"NV_XUUDBrDM","duration":"03:45"},{"role":"S3 OP","title":"YOU'RE THE ONE","artist":"ICHIKO","youtubeId":"lsJURMIJsvw","duration":"03:45"},{"role":"S3 ED","title":"Gomen ne♥","artist":"Rie Kugimiya","youtubeId":"FRYDK5fIi58","duration":"03:45"},{"role":"S4 OP (Final)","title":"I'LL BE THERE FOR YOU","artist":"ICHIKO","youtubeId":"AgNoWTwl8is","duration":"03:45"},{"role":"S4 ED (Final)","title":"Kiss Shite Agenai","artist":"Rie Kugimiya","youtubeId":"i_KQ-P82Shk","duration":"03:45"}],"11":[{"role":"S1 OP","title":"Shitsumon, Koitte Nandeshoka?","artist":"HoneyWorks feat. HaKoniwalily","youtubeId":"5f-0JICG9GA","duration":"03:45"},{"role":"S1 ED","title":"Dear my Soleil","artist":"Hina Tachibana","youtubeId":"4qh-iBE1dv4","duration":"03:45"}],"12":[{"role":"S1 OP1","title":"Yawaku Koishite","artist":"Momoiro Clover Z","youtubeId":"V7T_1riesto","duration":"03:45"},{"role":"S1 ED1","title":"Kimi ni Koi wo Musunde","artist":"Amagami Three Sisters","youtubeId":"zZCNKIuD2Mk","duration":"03:45"},{"role":"S1 OP2","title":"Pray Pray Pray","artist":"Amagami Three Sisters","youtubeId":"C9u0M5d1X2U","duration":"03:45"},{"role":"S1 ED2","title":"Kami-sama no Iu Toori!","artist":"≠ME","youtubeId":"WlhY2wpknuc","duration":"03:45"}],"13":[{"role":"S1 OP1","title":"Alka Tale","artist":"Konomi Suzuki","youtubeId":"_r5IMxwqCNw","duration":"03:45"},{"role":"S1 ED1","title":"Lasting Moment","artist":"Konomi Suzuki","youtubeId":"olGxm3yu1Sk","duration":"03:45"},{"role":"S1 OP2","title":"Finis Terrae","artist":"Konomi Suzuki","youtubeId":"P8IeLiFTHK8","duration":"03:45"}],"14":[{"role":"S1 OP","title":"Futari no Start Button","artist":"Lily Baker (CV: Sally Amaki) & Aoi","youtubeId":"YqaazPLkmSc","duration":"03:45"},{"role":"S1 ED","title":"Amusing Flavor","artist":"Lily Baker (CV: Sally Amaki)","youtubeId":"-Ga0WZjeZ74","duration":"03:45"}],"15":[{"role":"S1 OP","title":"Yuki no Ne","artist":"Novelbright","youtubeId":"aLgPe4Scnvs","duration":"03:45"},{"role":"S1 ED","title":"snowspring","artist":"ChoQMay","youtubeId":"JKGwmoCl4Tc","duration":"03:45"}],"16":[{"role":"S1 OP","title":"Crescendo","artist":"ASTERISM","youtubeId":"WKIHw1eo5xQ","duration":"03:45"},{"role":"S1 ED","title":"Rock wa Shinanai","artist":"22/7","youtubeId":"r-UKTpVMZfs","duration":"03:45"}],"17":[{"role":"S1 OP","title":"ODD NUMBER","artist":"Yoshino","youtubeId":"IkpkevvQrbs","duration":"03:45"},{"role":"S1 ED","title":"Hello to Goodbye","artist":"Kujiragi","youtubeId":"s22oT4ORVnY","duration":"03:45"}],"18":[{"role":"S1 OP","title":"Button","artist":"PENGUIN RESEARCH","youtubeId":"jpNOdxC7HTA","duration":"03:45"},{"role":"S1 ED1","title":"Iijuu★Rider","artist":"Tamio Okuda","youtubeId":"ILOHQFpPE38","duration":"03:45"},{"role":"S1 ED2","title":"HOT LIMIT","artist":"T.M.Revolution","youtubeId":"vBmU5v2EyxM","duration":"03:45"},{"role":"S1 ED3","title":"HONEY","artist":"L'Arc-en-Ciel","youtubeId":"WmM-KTcG3QY","duration":"03:45"},{"role":"FINAL ED","title":"Natsumatsuri","artist":"Whiteberry","youtubeId":"AZRR01YOKcM","duration":"03:45"}],"19":[{"role":"S1 OP","title":"Manazashi wa Hikari","artist":"Tatsuya Kitani","youtubeId":"ESmFEjRurns","duration":"03:45"},{"role":"S1 ED","title":"Hare no Hi ni","artist":"UshioReira","youtubeId":"VuKSlOT__9s","duration":"03:45"}],"20":[{"role":"S1 OP1","title":"CLICK","artist":"ClariS","youtubeId":"0SHOuFY9_dg","duration":"03:45"},{"role":"S1 OP2","title":"STEP","artist":"ClariS","youtubeId":"WoxAx_3IhR0","duration":"03:45"},{"role":"S1 ED1","title":"Heart Pattern","artist":"Nao Touyama","youtubeId":"FMAvh-V_dqY","duration":"03:45"},{"role":"S1 ED2","title":"Recover Decoration","artist":"Kana Hanazawa","youtubeId":"sSJTqPkkd9Q","duration":"03:45"},{"role":"S2 OP","title":"Rally Go Round","artist":"LiSA","youtubeId":"0Dv2swwcSSk","duration":"03:45"},{"role":"S2 ED","title":"Aimai Hertz","artist":"Chitoge, Kosaki, Seishirou & Marika","youtubeId":"EfVxngQ3ZWk","duration":"03:45"}],"21":[{"role":"S1 OP","title":"Megane wo Hazushite","artist":"Noa (乃紫)","youtubeId":"qh4fa_g4s2I","duration":"03:45"},{"role":"S1 ED","title":"Seihantai na Kimi to Boku ED","artist":"Seihantai na Kimi to Boku","youtubeId":"b5vpRUDkhT0","duration":"03:32"}],"22":[{"role":"S1 OP","title":"Toumei","artist":"Novelbright","youtubeId":"SAtVrwS86pE","duration":"03:45"},{"role":"S1 ED","title":"Koori no Jouheki ED","artist":"Koori no Jouheki","youtubeId":"1c6rijjUIXc","duration":"03:45"}],"23":[{"role":"MAIN THEME","title":"Zenzenzense (Movie Ver.)","artist":"RADWIMPS","youtubeId":"PDSkFeMVNFs","duration":"03:45"},{"role":"OPENING","title":"Yumetourou (Dream Lantern)","artist":"RADWIMPS","youtubeId":"i_U4Xtb_hoc","duration":"03:45"},{"role":"INSERT THEME","title":"Sparkle (Movie Ver.)","artist":"RADWIMPS","youtubeId":"a2GujJZfXpg","duration":"03:45"},{"role":"ENDING THEME","title":"Nandemonaiya (Movie Ver.)","artist":"RADWIMPS","youtubeId":"n89SKAymNfA","duration":"03:45"}],"24":[{"role":"ENDING THEME","title":"Koi wo Shita no wa","artist":"aiko","youtubeId":"sAzNLC1Lu7Q","duration":"03:45"},{"role":"OPENING THEME","title":"My Generation","artist":"The Who","youtubeId":"qN5zw04WxCc","duration":"03:45"},{"role":"MAIN SCORE","title":"lit (var)","artist":"Kensuke Ushio","youtubeId":"a57-KveTE84","duration":"03:45"}],"25":[{"role":"ENDING THEME","title":"Ao no Waltz","artist":"Eve","youtubeId":"pyDCubgU57g","duration":"03:45"},{"role":"INSERT SONG","title":"Shinkai","artist":"Eve","youtubeId":"_oZs3lfgMrU","duration":"03:45"},{"role":"MAIN SCORE","title":"Take Me Far Away","artist":"Evan Call","youtubeId":"c2xKxeb0gts","duration":"03:45"}],"26":[{"role":"MAIN THEME","title":"One More Time, One More Chance","artist":"Masayoshi Yamazaki","youtubeId":"BqFftJDXii0","duration":"03:45"},{"role":"OST THEME","title":"Oukashou","artist":"Tenmon","youtubeId":"Iyn-zafVhMQ","duration":"03:45"},{"role":"END SCORE","title":"End Theme (5 Centimeters per Second)","artist":"Tenmon","youtubeId":"IG_FY3v0uWk","duration":"03:45"}],"cw-1":[{"role":"S1 OP1","title":"Same Blue","artist":"Official HIGE DANdism","youtubeId":"A7cp6OVa0Qc","duration":"03:45"},{"role":"S1 ED1","title":"Teenage Blue","artist":"Eve","youtubeId":"PW7VH5bPdj4","duration":"03:45"},{"role":"S1 OP2","title":"Saraba","artist":"Macaroni Empitsu","youtubeId":"s2wApOpofXQ","duration":"03:45"},{"role":"S1 ED2","title":"Contrast","artist":"TOMOO","youtubeId":"VXznHhTClPM","duration":"03:45"}],"cw-2":[{"role":"S1 OP","title":"1-ban Kagayaku Hoshi","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"c_yY9BfcmDk","duration":"03:45"},{"role":"S1 ED1","title":"Gakuen Tengoku","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"1UNJx4KBWqU","duration":"03:45"},{"role":"S1 ED2","title":"Kawaikute Gomen","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"8u6hcGpsJTE","duration":"03:45"},{"role":"S1 ED3","title":"Omoide ga Ippai","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"iCQnK-sgirk","duration":"03:45"},{"role":"S1 ED4","title":"Hare Hare Yukai","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"YbKqZF3wc5g","duration":"03:45"},{"role":"S1 ED5","title":"Chiisana Koi no Uta","artist":"Alya (CV: Sumire Uesaka)","youtubeId":"Nt1lGy4Illc","duration":"03:45"}]};
+const OFFICIAL_TRACKS_BY_ID = { "1": [{ "role": "S1 OP", "title": "Kuchizuke Diamond", "artist": "WEAVER", "youtubeId": "lugIPQPGwgI", "duration": "03:45" }, { "role": "S1 ED", "title": "CANDY MAGIC", "artist": "Mimi Meme MIMI", "youtubeId": "1BOfoSc7nBM", "duration": "03:45" }], "2": [{ "role": "S1 OP", "title": "Koibito Ijou, Suki Miman", "artist": "=LOVE", "youtubeId": "p-jc9qMpBb4", "duration": "03:45" }, { "role": "S1 ED", "title": "Suki Kirai mo Oikoshite", "artist": "Akane Sakuramori (CV: Hinaki Yano)", "youtubeId": "53DCoTk5t9Y", "duration": "03:45" }], "3": [{ "role": "S1 OP", "title": "SURVIVE", "artist": "MindaRyn", "youtubeId": "oZfX0O6ZjyQ", "duration": "03:45" }, { "role": "S1 ED", "title": "Always and Forever", "artist": "SERRA", "youtubeId": "ajaPLCIGVU8", "duration": "03:45" }], "4": [{ "role": "S1 OP", "title": "Kimi Iro no Kiseki", "artist": "Yui Ogura", "youtubeId": "5L2w287KVoM", "duration": "03:45" }, { "role": "S1 ED", "title": "Sunny Canvas", "artist": "SoundOrion", "youtubeId": "qlz0q4P3juw", "duration": "03:45" }], "5": [{ "role": "S1 OP", "title": "Ashita no Kimi sae Ireba Ii.", "artist": "ChouCho", "youtubeId": "sPsIk-Weqoc", "duration": "03:45" }, { "role": "S1 ED", "title": "Donna Hoshizora yori mo, Donna Omoide yori mo", "artist": "Aira Yuuki", "youtubeId": "lgjXvzk3wCU", "duration": "03:45" }], "6": [{ "role": "S1 OP", "title": "Papapa", "artist": "Shuka Saito", "youtubeId": "R3pd6h_wU6Y", "duration": "03:45" }, { "role": "S1 ED", "title": "Hanakotoba", "artist": "Pansy, Himawari & Cosmos", "youtubeId": "GnNatPkD1c4", "duration": "03:45" }], "7": [{ "role": "S1 OP", "title": "Ano ne,", "artist": "Polkadot Stingray", "youtubeId": "KZlnrllLdgM", "duration": "03:45" }, { "role": "S1 ED", "title": "Futarijime", "artist": "Pachae", "youtubeId": "8I0tYrkShBM", "duration": "03:45" }], "8": [{ "role": "S1 OP", "title": "Zannenkei Rinjinbu (Hoshi Futatsu Han)", "artist": "Tomodachi Tsukuritai", "youtubeId": "3blJbjEp30U", "duration": "03:45" }, { "role": "S1 ED", "title": "Watashi no Ki-mo-chi", "artist": "Marina Inoue", "youtubeId": "klyQ_cI6qpg", "duration": "03:45" }, { "role": "S2 OP (NEXT)", "title": "Be My Friend", "artist": "Rinjinbu", "youtubeId": "_JZIgClOr3Q", "duration": "03:45" }, { "role": "S2 ED (NEXT)", "title": "Bokura no Tsubasa", "artist": "Rinjinbu", "youtubeId": "H9Anmeksrrw", "duration": "03:45" }], "9": [{ "role": "S1 OP", "title": "Love with You", "artist": "fripSide", "youtubeId": "siAj20zBYsw", "duration": "03:45" }, { "role": "S1 ED", "title": "Itsuka Sekai ga Kawaru made", "artist": "Riho Iida", "youtubeId": "-QqDXBIvktg", "duration": "03:45" }], "10": [{ "role": "S1 OP", "title": "First kiss", "artist": "ICHIKO", "youtubeId": "pBIuMl6x2CM", "duration": "03:45" }, { "role": "S1 ED", "title": "Honto no Kimochi", "artist": "Rie Kugimiya", "youtubeId": "MpqpCy7XdQg", "duration": "03:45" }, { "role": "S2 OP", "title": "I SAY YES", "artist": "ICHIKO", "youtubeId": "U7qAjAiBhYQ", "duration": "03:45" }, { "role": "S2 ED", "title": "Suki? Kirai!? Suki!!!", "artist": "Rie Kugimiya", "youtubeId": "NV_XUUDBrDM", "duration": "03:45" }, { "role": "S3 OP", "title": "YOU'RE THE ONE", "artist": "ICHIKO", "youtubeId": "lsJURMIJsvw", "duration": "03:45" }, { "role": "S3 ED", "title": "Gomen ne♥", "artist": "Rie Kugimiya", "youtubeId": "FRYDK5fIi58", "duration": "03:45" }, { "role": "S4 OP (Final)", "title": "I'LL BE THERE FOR YOU", "artist": "ICHIKO", "youtubeId": "AgNoWTwl8is", "duration": "03:45" }, { "role": "S4 ED (Final)", "title": "Kiss Shite Agenai", "artist": "Rie Kugimiya", "youtubeId": "i_KQ-P82Shk", "duration": "03:45" }], "11": [{ "role": "S1 OP", "title": "Shitsumon, Koitte Nandeshoka?", "artist": "HoneyWorks feat. HaKoniwalily", "youtubeId": "5f-0JICG9GA", "duration": "03:45" }, { "role": "S1 ED", "title": "Dear my Soleil", "artist": "Hina Tachibana", "youtubeId": "4qh-iBE1dv4", "duration": "03:45" }], "12": [{ "role": "S1 OP1", "title": "Yawaku Koishite", "artist": "Momoiro Clover Z", "youtubeId": "V7T_1riesto", "duration": "03:45" }, { "role": "S1 ED1", "title": "Kimi ni Koi wo Musunde", "artist": "Amagami Three Sisters", "youtubeId": "zZCNKIuD2Mk", "duration": "03:45" }, { "role": "S1 OP2", "title": "Pray Pray Pray", "artist": "Amagami Three Sisters", "youtubeId": "C9u0M5d1X2U", "duration": "03:45" }, { "role": "S1 ED2", "title": "Kami-sama no Iu Toori!", "artist": "≠ME", "youtubeId": "WlhY2wpknuc", "duration": "03:45" }], "13": [{ "role": "S1 OP1", "title": "Alka Tale", "artist": "Konomi Suzuki", "youtubeId": "_r5IMxwqCNw", "duration": "03:45" }, { "role": "S1 ED1", "title": "Lasting Moment", "artist": "Konomi Suzuki", "youtubeId": "olGxm3yu1Sk", "duration": "03:45" }, { "role": "S1 OP2", "title": "Finis Terrae", "artist": "Konomi Suzuki", "youtubeId": "P8IeLiFTHK8", "duration": "03:45" }], "14": [{ "role": "S1 OP", "title": "Futari no Start Button", "artist": "Lily Baker (CV: Sally Amaki) & Aoi", "youtubeId": "YqaazPLkmSc", "duration": "03:45" }, { "role": "S1 ED", "title": "Amusing Flavor", "artist": "Lily Baker (CV: Sally Amaki)", "youtubeId": "-Ga0WZjeZ74", "duration": "03:45" }], "15": [{ "role": "S1 OP", "title": "Yuki no Ne", "artist": "Novelbright", "youtubeId": "aLgPe4Scnvs", "duration": "03:45" }, { "role": "S1 ED", "title": "snowspring", "artist": "ChoQMay", "youtubeId": "JKGwmoCl4Tc", "duration": "03:45" }], "16": [{ "role": "S1 OP", "title": "Crescendo", "artist": "ASTERISM", "youtubeId": "WKIHw1eo5xQ", "duration": "03:45" }, { "role": "S1 ED", "title": "Rock wa Shinanai", "artist": "22/7", "youtubeId": "r-UKTpVMZfs", "duration": "03:45" }], "17": [{ "role": "S1 OP", "title": "ODD NUMBER", "artist": "Yoshino", "youtubeId": "IkpkevvQrbs", "duration": "03:45" }, { "role": "S1 ED", "title": "Hello to Goodbye", "artist": "Kujiragi", "youtubeId": "s22oT4ORVnY", "duration": "03:45" }], "18": [{ "role": "S1 OP", "title": "Button", "artist": "PENGUIN RESEARCH", "youtubeId": "jpNOdxC7HTA", "duration": "03:45" }, { "role": "S1 ED1", "title": "Iijuu★Rider", "artist": "Tamio Okuda", "youtubeId": "ILOHQFpPE38", "duration": "03:45" }, { "role": "S1 ED2", "title": "HOT LIMIT", "artist": "T.M.Revolution", "youtubeId": "vBmU5v2EyxM", "duration": "03:45" }, { "role": "S1 ED3", "title": "HONEY", "artist": "L'Arc-en-Ciel", "youtubeId": "WmM-KTcG3QY", "duration": "03:45" }, { "role": "FINAL ED", "title": "Natsumatsuri", "artist": "Whiteberry", "youtubeId": "AZRR01YOKcM", "duration": "03:45" }], "19": [{ "role": "S1 OP", "title": "Manazashi wa Hikari", "artist": "Tatsuya Kitani", "youtubeId": "ESmFEjRurns", "duration": "03:45" }, { "role": "S1 ED", "title": "Hare no Hi ni", "artist": "UshioReira", "youtubeId": "VuKSlOT__9s", "duration": "03:45" }], "20": [{ "role": "S1 OP1", "title": "CLICK", "artist": "ClariS", "youtubeId": "0SHOuFY9_dg", "duration": "03:45" }, { "role": "S1 OP2", "title": "STEP", "artist": "ClariS", "youtubeId": "WoxAx_3IhR0", "duration": "03:45" }, { "role": "S1 ED1", "title": "Heart Pattern", "artist": "Nao Touyama", "youtubeId": "FMAvh-V_dqY", "duration": "03:45" }, { "role": "S1 ED2", "title": "Recover Decoration", "artist": "Kana Hanazawa", "youtubeId": "sSJTqPkkd9Q", "duration": "03:45" }, { "role": "S2 OP", "title": "Rally Go Round", "artist": "LiSA", "youtubeId": "0Dv2swwcSSk", "duration": "03:45" }, { "role": "S2 ED", "title": "Aimai Hertz", "artist": "Chitoge, Kosaki, Seishirou & Marika", "youtubeId": "EfVxngQ3ZWk", "duration": "03:45" }], "21": [{ "role": "S1 OP", "title": "Megane wo Hazushite", "artist": "Noa (乃紫)", "youtubeId": "qh4fa_g4s2I", "duration": "03:45" }, { "role": "S1 ED", "title": "Seihantai na Kimi to Boku ED", "artist": "Seihantai na Kimi to Boku", "youtubeId": "b5vpRUDkhT0", "duration": "03:32" }], "22": [{ "role": "S1 OP", "title": "Toumei", "artist": "Novelbright", "youtubeId": "SAtVrwS86pE", "duration": "03:45" }, { "role": "S1 ED", "title": "Koori no Jouheki ED", "artist": "Koori no Jouheki", "youtubeId": "1c6rijjUIXc", "duration": "03:45" }], "23": [{ "role": "MAIN THEME", "title": "Zenzenzense (Movie Ver.)", "artist": "RADWIMPS", "youtubeId": "PDSkFeMVNFs", "duration": "03:45" }, { "role": "OPENING", "title": "Yumetourou (Dream Lantern)", "artist": "RADWIMPS", "youtubeId": "i_U4Xtb_hoc", "duration": "03:45" }, { "role": "INSERT THEME", "title": "Sparkle (Movie Ver.)", "artist": "RADWIMPS", "youtubeId": "a2GujJZfXpg", "duration": "03:45" }, { "role": "ENDING THEME", "title": "Nandemonaiya (Movie Ver.)", "artist": "RADWIMPS", "youtubeId": "n89SKAymNfA", "duration": "03:45" }], "24": [{ "role": "ENDING THEME", "title": "Koi wo Shita no wa", "artist": "aiko", "youtubeId": "sAzNLC1Lu7Q", "duration": "03:45" }, { "role": "OPENING THEME", "title": "My Generation", "artist": "The Who", "youtubeId": "qN5zw04WxCc", "duration": "03:45" }, { "role": "MAIN SCORE", "title": "lit (var)", "artist": "Kensuke Ushio", "youtubeId": "a57-KveTE84", "duration": "03:45" }], "25": [{ "role": "ENDING THEME", "title": "Ao no Waltz", "artist": "Eve", "youtubeId": "pyDCubgU57g", "duration": "03:45" }, { "role": "INSERT SONG", "title": "Shinkai", "artist": "Eve", "youtubeId": "_oZs3lfgMrU", "duration": "03:45" }, { "role": "MAIN SCORE", "title": "Take Me Far Away", "artist": "Evan Call", "youtubeId": "c2xKxeb0gts", "duration": "03:45" }], "26": [{ "role": "MAIN THEME", "title": "One More Time, One More Chance", "artist": "Masayoshi Yamazaki", "youtubeId": "BqFftJDXii0", "duration": "03:45" }, { "role": "OST THEME", "title": "Oukashou", "artist": "Tenmon", "youtubeId": "Iyn-zafVhMQ", "duration": "03:45" }, { "role": "END SCORE", "title": "End Theme (5 Centimeters per Second)", "artist": "Tenmon", "youtubeId": "IG_FY3v0uWk", "duration": "03:45" }], "cw-1": [{ "role": "S1 OP1", "title": "Same Blue", "artist": "Official HIGE DANdism", "youtubeId": "A7cp6OVa0Qc", "duration": "03:45" }, { "role": "S1 ED1", "title": "Teenage Blue", "artist": "Eve", "youtubeId": "PW7VH5bPdj4", "duration": "03:45" }, { "role": "S1 OP2", "title": "Saraba", "artist": "Macaroni Empitsu", "youtubeId": "s2wApOpofXQ", "duration": "03:45" }, { "role": "S1 ED2", "title": "Contrast", "artist": "TOMOO", "youtubeId": "VXznHhTClPM", "duration": "03:45" }], "cw-2": [{ "role": "S1 OP", "title": "1-ban Kagayaku Hoshi", "artist": "Alya (CV: Sumire Uesaka)", "youtubeId": "c_yY9BfcmDk", "duration": "03:45" }, { "role": "S1 ED1", "title": "Gakuen Tengoku", "artist": "Alya (CV: Sumire Uesaka)", "youtubeId": "1UNJx4KBWqU", "duration": "03:45" }, { "role": "S1 ED2", "title": "Kawaikute Gomen", "artist": "Alya (CV: Sumire Uesaka)", "youtubeId": "8u6hcGpsJTE", "duration": "03:45" }, { "role": "S1 ED3", "title": "Omoide ga Ippai", "artist": "Alya (CV: Sumire Uesaka)", "youtubeId": "iCQnK-sgirk", "duration": "03:45" }, { "role": "S1 ED4", "title": "Hare Hare Yukai", "artist": "Alya (CV: Sumire Uesaka)", "youtubeId": "YbKqZF3wc5g", "duration": "03:45" }, { "role": "S1 ED5", "title": "Chiisana Koi no Uta", "artist": "Alya (CV: Sumire Uesaka)", "youtubeId": "Nt1lGy4Illc", "duration": "03:45" }] };
 
 function hydrateChronologically(rawList, prefix, offset) {
   const sorted = [...rawList].sort((a, b) => {
@@ -1046,8 +1046,8 @@ function getFrontCoverTexture(release, externalImg = null) {
   const scoreText = release.isOngoing
     ? `EP ${release.currentEpisode}/${release.totalEpisodes} • ★ ${release.rating.toFixed(1)}`
     : release.rating >= 10
-    ? "👑 10.0 / 10"
-    : `★ ${release.rating.toFixed(1)} / 10`;
+      ? "👑 10.0 / 10"
+      : `★ ${release.rating.toFixed(1)} / 10`;
 
   ctx.fillStyle = "#E05A3A";
   ctx.fillRect(706, 48, 262, 54);
@@ -1240,7 +1240,7 @@ function ensureAudioCtx() {
     if (AC) audioCtx = new AC();
   }
   if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume().catch(() => {});
+    audioCtx.resume().catch(() => { });
   }
   return audioCtx;
 }
@@ -1262,7 +1262,7 @@ function playStepClick(enabled = true) {
     gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + 0.032);
-  } catch {}
+  } catch { }
 }
 
 function playDiveWhoosh(divingIn = true, enabled = true) {
@@ -1288,7 +1288,7 @@ function playDiveWhoosh(divingIn = true, enabled = true) {
     gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + 0.74);
-  } catch {}
+  } catch { }
 }
 
 let ytAudioPlayer = null;
@@ -1395,7 +1395,7 @@ function stopTrackSynth() {
   if (ytAudioPlayer && ytAudioReady) {
     try {
       ytAudioPlayer.pauseVideo();
-    } catch {}
+    } catch { }
   }
   audioMode = "none";
   activeTrackKey = null;
@@ -1418,7 +1418,7 @@ function startHtmlFallback(track, realOstUrl) {
         done && done();
       }
     };
-    ostAudio.play().catch(() => {});
+    ostAudio.play().catch(() => { });
   }
 }
 
@@ -1476,7 +1476,7 @@ function startTrackSynth(track, realOstUrl, onTick, onDone, opts = {}) {
         const c = ytAudioPlayer.getCurrentTime();
         if (d > 0) dur = d;
         if (Number.isFinite(c) && c >= 0) cur = c;
-      } catch {}
+      } catch { }
     } else if (audioMode === "html" && ostAudio && ostAudio.duration > 0) {
       cur = ostAudio.currentTime;
       dur = ostAudio.duration;
@@ -2333,8 +2333,8 @@ function renderTimelineRuler() {
       approxY === activeRel.releaseYear
         ? "bg-[#E05A3A]"
         : hasRel
-        ? "bg-[#181818]/70"
-        : "bg-[#6E6E6A]/35";
+          ? "bg-[#181818]/70"
+          : "bg-[#6E6E6A]/35";
     return `<div style="height:${h}px" class="w-[1.5px] transition-colors ${colorClass}"></div>`;
   }).join("");
 
@@ -2348,8 +2348,8 @@ function renderTimelineRuler() {
     const cls = isCur
       ? "text-[#E05A3A] font-bold"
       : hasRel
-      ? "text-[#181818] font-semibold hover:text-[#E05A3A]"
-      : "text-[#6E6E6A]/55 hover:text-[#181818]";
+        ? "text-[#181818] font-semibold hover:text-[#E05A3A]"
+        : "text-[#6E6E6A]/55 hover:text-[#181818]";
     return `<button type="button" data-timeline-year="${yr}" class="px-0.5 transition-colors ${cls}">${label}</button>`;
   }).join("");
 
@@ -2552,21 +2552,18 @@ function renderDetailTracklist(rel) {
       const bars = Array.from({ length: 42 }, (_, i) => {
         const h = Math.max(0.18, Math.min(1, Math.abs(Math.sin(tr.waveformSeed + i * 0.42)) * 0.85 + 0.15));
         const active = isPlaying && i / 42 <= appState.trackProgress;
-        return `<span style="height:${Math.round(h * 100)}%" class="flex-1 ${
-          active ? "bg-[#E05A3A]" : "bg-[#6E6E6A]/45"
-        }"></span>`;
+        return `<span style="height:${Math.round(h * 100)}%" class="flex-1 ${active ? "bg-[#E05A3A]" : "bg-[#6E6E6A]/45"
+          }"></span>`;
       }).join("");
 
       return `
-        <div data-track-num="${tr.number}" class="py-3.5 px-2.5 -mx-1 rounded-[3px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
-          isPlaying ? "bg-white/85 shadow-sm border-l-2 border-[#E05A3A]" : "hover:bg-white/50"
+        <div data-track-num="${tr.number}" class="py-3.5 px-2.5 -mx-1 rounded-[3px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${isPlaying ? "bg-white/85 shadow-sm border-l-2 border-[#E05A3A]" : "hover:bg-white/50"
         }">
           <div data-track-play="${tr.number}" class="flex items-center gap-3.5 min-w-0 cursor-pointer flex-1">
-            <button type="button" class="w-9 h-9 rounded-full border flex items-center justify-center font-mono text-xs shrink-0 transition-all ${
-              isPlaying
-                ? "border-[#E05A3A] bg-[#E05A3A] text-white shadow-sm"
-                : "border-[#181818]/35 bg-white/70 text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-white"
-            }">${isPlaying ? "■" : "▶"}</button>
+            <button type="button" class="w-9 h-9 rounded-full border flex items-center justify-center font-mono text-xs shrink-0 transition-all ${isPlaying
+          ? "border-[#E05A3A] bg-[#E05A3A] text-white shadow-sm"
+          : "border-[#181818]/35 bg-white/70 text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-white"
+        }">${isPlaying ? "■" : "▶"}</button>
             <span class="font-mono text-xs font-semibold text-[#52524E] w-6 shrink-0 tabular-nums">${tr.number}</span>
             <div class="min-w-0 flex-1">
               <div class="font-bold text-[14.5px] text-[#181818] truncate flex items-center gap-2">
@@ -2578,14 +2575,12 @@ function renderDetailTracklist(rel) {
             </div>
           </div>
           <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-            <div data-track-seek="${tr.number}" title="Click anywhere to seek timestamp" class="relative flex items-end gap-[2px] h-9 w-36 sm:w-44 px-2 py-1.5 rounded-[2px] border cursor-ew-resize transition-colors ${
-              isPlaying ? "bg-[#EAEAE8]/90 border-[#E05A3A]/70" : "bg-[#181818]/[0.05] border-[#181818]/20 hover:border-[#E05A3A]"
-            }">${bars}</div>
-            <span class="font-mono text-[11.5px] font-semibold text-[#454540] whitespace-nowrap min-w-[84px] text-right tabular-nums shrink-0">${
-              isPlaying
-                ? `${formatMMSS(appState.trackCurrentSec || 0)} / ${formatMMSS(appState.trackDurationSec || parseDurationMMSS(tr.duration))}`
-                : tr.duration
-            }</span>
+            <div data-track-seek="${tr.number}" title="Click anywhere to seek timestamp" class="relative flex items-end gap-[2px] h-9 w-36 sm:w-44 px-2 py-1.5 rounded-[2px] border cursor-ew-resize transition-colors ${isPlaying ? "bg-[#EAEAE8]/90 border-[#E05A3A]/70" : "bg-[#181818]/[0.05] border-[#181818]/20 hover:border-[#E05A3A]"
+        }">${bars}</div>
+            <span class="font-mono text-[11.5px] font-semibold text-[#454540] whitespace-nowrap min-w-[84px] text-right tabular-nums shrink-0">${isPlaying
+          ? `${formatMMSS(appState.trackCurrentSec || 0)} / ${formatMMSS(appState.trackDurationSec || parseDurationMMSS(tr.duration))}`
+          : tr.duration
+        }</span>
           </div>
         </div>
       `;
@@ -2781,9 +2776,8 @@ function renderReleasesModal() {
             <div class="flex items-center gap-4 sm:gap-5 shrink-0">
               <span class="hidden md:inline text-[#4E4E4A]">${rel.genres.slice(0, 2).join(" / ")}</span>
               <span class="hidden sm:inline text-[#181818] font-semibold tabular-nums">${rel.releaseYear} • ${rel.category}</span>
-              <span class="px-2.5 py-1 rounded-[2px] font-bold tabular-nums ${
-                rel.rating >= 10 ? "bg-[#E05A3A] text-white" : "bg-[#181818]/15 text-[#181818]"
-              }">${rel.rating >= 10 ? "👑 10.0 / 10" : `★ ${rel.rating.toFixed(1)}`}</span>
+              <span class="px-2.5 py-1 rounded-[2px] font-bold tabular-nums ${rel.rating >= 10 ? "bg-[#E05A3A] text-white" : "bg-[#181818]/15 text-[#181818]"
+            }">${rel.rating >= 10 ? "👑 10.0 / 10" : `★ ${rel.rating.toFixed(1)}`}</span>
               <span class="hidden sm:inline text-[#E05A3A] opacity-0 group-hover:opacity-100 transition-opacity font-bold">→</span>
             </div>
           </div>
@@ -2811,14 +2805,14 @@ function renderArtistsModal() {
   const q = (document.getElementById("modal-artist-search-input")?.value || "").toLowerCase().trim();
   const filtered = q
     ? ALL_RELEASES.filter(
-        (rel) =>
-          rel.songArtist.toLowerCase().includes(q) ||
-          rel.songTitle.toLowerCase().includes(q) ||
-          rel.studio.toLowerCase().includes(q) ||
-          rel.titleEnglish.toLowerCase().includes(q) ||
-          rel.titleRomaji.toLowerCase().includes(q) ||
-          rel.catalogCode.toLowerCase().includes(q)
-      )
+      (rel) =>
+        rel.songArtist.toLowerCase().includes(q) ||
+        rel.songTitle.toLowerCase().includes(q) ||
+        rel.studio.toLowerCase().includes(q) ||
+        rel.titleEnglish.toLowerCase().includes(q) ||
+        rel.titleRomaji.toLowerCase().includes(q) ||
+        rel.catalogCode.toLowerCase().includes(q)
+    )
     : ALL_RELEASES;
 
   if (countEl) countEl.textContent = `${filtered.length} / ${ALL_RELEASES.length} SOUNDTRACKS`;
@@ -3186,7 +3180,7 @@ document.addEventListener("DOMContentLoaded", () => {
     disclaimerModal?.classList.remove("flex");
     try {
       localStorage.setItem("disc_archive_disclaimer_seen", "1");
-    } catch {}
+    } catch { }
   };
   try {
     if (localStorage.getItem("disc_archive_disclaimer_seen") !== "1") {

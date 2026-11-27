@@ -15,7 +15,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DISC ARCHIVE — Interactive 3D Anime Rating & Soundtrack Showcase",
+  title: "DISC ARCHIVE — Interactive 3D Website Anime Rating & Soundtrack Showcase",
   description:
     "Swiss editorial 3D turntable platter and accordion spine-to-cover anime rating & soundtrack archive built with Next.js, React Three Fiber, Tailwind CSS, and GSAP."
 };
