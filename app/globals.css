@@ -110,8 +110,48 @@ body {
   80% { transform: scaleY(0.32); }
 }
 
+@keyframes radioBufferSlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(340%); }
+}
+
+@keyframes tabMorphIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tabMorph {
+  animation: tabMorphIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.radio-buffer-bar {
+  animation: radioBufferSlide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 5px;
+  border-radius: 2px;
+  border: 1px solid rgba(24, 24, 24, 0.22);
+  background: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-mono), monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: #181818;
 }
 
 .animate-slideUpReveal {

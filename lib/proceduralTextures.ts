@@ -215,13 +215,27 @@ export function getFrontCoverTexture(
   ctx.fillStyle = botGrad;
   ctx.fillRect(0, 580, 1024, 444);
 
-  // Subtle Studio Edge Gloss & Inner Margin Framing
+  // Subtle Studio Edge Gloss, Soft Inner Micro-Bevel & Framing
   const sheenGrad = ctx.createLinearGradient(0, 0, 1024, 420);
   sheenGrad.addColorStop(0, "rgba(255, 255, 255, 0.14)");
   sheenGrad.addColorStop(0.32, "rgba(255, 255, 255, 0.02)");
   sheenGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
   ctx.fillStyle = sheenGrad;
   ctx.fillRect(0, 0, 1024, 420);
+
+  // Subtle physical cardboard sleeve edge bevel (left crease + outer rim shadow)
+  const bevelLeft = ctx.createLinearGradient(0, 0, 26, 0);
+  bevelLeft.addColorStop(0, "rgba(0, 0, 0, 0.32)");
+  bevelLeft.addColorStop(0.45, "rgba(255, 255, 255, 0.10)");
+  bevelLeft.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = bevelLeft;
+  ctx.fillRect(0, 0, 26, 1024);
+
+  const bevelRight = ctx.createLinearGradient(1004, 0, 1024, 0);
+  bevelRight.addColorStop(0, "rgba(0, 0, 0, 0)");
+  bevelRight.addColorStop(1, "rgba(0, 0, 0, 0.24)");
+  ctx.fillStyle = bevelRight;
+  ctx.fillRect(1004, 0, 20, 1024);
 
   ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
   ctx.lineWidth = 2.5;
@@ -449,37 +463,53 @@ export function getVinylDiscTexture(
   const cx = 512;
   const cy = 512;
 
-  // Deep obsidian black vinyl pressing (NEVER removed; OP video layers cleanly on top at 20% opacity!)
-  ctx.fillStyle = "#111110";
+  // Deep obsidian black 180g vinyl pressing (NEVER removed; OP video layers cleanly on top at 20% opacity!)
+  ctx.fillStyle = "#0F0F0E";
   ctx.beginPath();
   ctx.arc(cx, cy, 508, 0, Math.PI * 2);
   ctx.fill();
 
-  // Glossy diagonal anisotropic groove reflection
+  // Multi-band anisotropic studio light catch across vinyl grooves
   ctx.save();
   ctx.translate(cx, cy);
-  const grad = ctx.createConicGradient(0.45, 0, 0);
+  const grad = ctx.createConicGradient(0.42, 0, 0);
   grad.addColorStop(0, "rgba(255,255,255,0)");
-  grad.addColorStop(0.11, "rgba(255,255,255,0.18)");
-  grad.addColorStop(0.22, "rgba(255,255,255,0)");
+  grad.addColorStop(0.08, "rgba(255,255,255,0.06)");
+  grad.addColorStop(0.12, "rgba(255,255,255,0.28)");
+  grad.addColorStop(0.16, "rgba(255,255,255,0.05)");
+  grad.addColorStop(0.24, "rgba(255,255,255,0)");
   grad.addColorStop(0.5, "rgba(255,255,255,0)");
-  grad.addColorStop(0.61, "rgba(255,255,255,0.18)");
-  grad.addColorStop(0.72, "rgba(255,255,255,0)");
+  grad.addColorStop(0.58, "rgba(255,255,255,0.06)");
+  grad.addColorStop(0.62, "rgba(255,255,255,0.26)");
+  grad.addColorStop(0.66, "rgba(255,255,255,0.05)");
+  grad.addColorStop(0.74, "rgba(255,255,255,0)");
   grad.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = grad;
   ctx.beginPath();
-  ctx.arc(0, 0, 498, 0, Math.PI * 2);
+  ctx.arc(0, 0, 500, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
-  // Concentric vinyl micro-grooves
-  for (let r = 210; r < 494; r += 3.4) {
-    ctx.strokeStyle = r % 34 < 4 ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.048)";
-    ctx.lineWidth = 1.2;
+  // Concentric audiophile micro-grooves + track-band lead-out rings
+  for (let r = 212; r < 494; r += 3.1) {
+    const isTrackDivider = Math.abs(r - 242) < 2 || Math.abs(r - 328) < 2 || Math.abs(r - 418) < 2;
+    ctx.strokeStyle = isTrackDivider
+      ? "rgba(255,255,255,0.24)"
+      : r % 31 < 3.5
+      ? "rgba(255,255,255,0.16)"
+      : "rgba(255,255,255,0.045)";
+    ctx.lineWidth = isTrackDivider ? 1.8 : 1.1;
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.stroke();
   }
+
+  // Subtle machined outer bevel ring highlight
+  ctx.strokeStyle = "rgba(255,255,255,0.22)";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 502, 0, Math.PI * 2);
+  ctx.stroke();
 
   // Color-matched & artwork-embedded center label (r = 198)
   ctx.save();

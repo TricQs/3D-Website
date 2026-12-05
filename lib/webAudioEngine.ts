@@ -7,11 +7,18 @@ export interface ResolvedExternalMedia {
   songPreviewUrl?: string;
 }
 
+export type AudioPlaybackStatus = "idle" | "buffering" | "playing" | "blocked";
+
 export interface TrackProgressPayload {
   progress: number;
   currentTimeSec: number;
   durationSec: number;
   levels: number[];
+}
+
+export interface AudioEngineSnapshot extends TrackProgressPayload {
+  status: AudioPlaybackStatus;
+  trackKey: string | null;
 }
 
 interface YTPlayerInstance {
@@ -72,7 +79,7 @@ let currentSynthDurationSec = 24;
 let currentSynthElapsedSec = 0;
 let currentSynthLastTick = 0;
 let activeMode: "none" | "youtube" | "html" | "synth" = "none";
-let currentTargetVolume = 0.78;
+const currentTargetVolume = 0.78;
 let currentPlayingTrackKey: string | null = null;
 let currentLoopMode = false;
 let currentTrackObj: ArchiveTrack | null = null;
@@ -81,6 +88,35 @@ let currentFallbackUrl: string | undefined = undefined;
 let progressListener: ((payload: TrackProgressPayload) => void) | undefined = undefined;
 let endedListener: (() => void) | undefined = undefined;
 let blockedListener: (() => void) | undefined = undefined;
+
+const snapshotSubscribers = new Set<(snap: AudioEngineSnapshot) => void>();
+let currentSnapshot: AudioEngineSnapshot = {
+  status: "idle",
+  trackKey: null,
+  progress: 0,
+  currentTimeSec: 0,
+  durationSec: 0,
+  levels: []
+};
+
+function emitSnapshot(partial: Partial<AudioEngineSnapshot>) {
+  currentSnapshot = { ...currentSnapshot, ...partial };
+  snapshotSubscribers.forEach((fn) => fn(currentSnapshot));
+}
+
+export function getAudioEngineSnapshot(): AudioEngineSnapshot {
+  return currentSnapshot;
+}
+
+export function subscribeAudioEngine(
+  listener: (snap: AudioEngineSnapshot) => void
+): () => void {
+  snapshotSubscribers.add(listener);
+  listener(currentSnapshot);
+  return () => {
+    snapshotSubscribers.delete(listener);
+  };
+}
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -212,15 +248,17 @@ function ensureYouTubeAudioDeck(onReadyCb: () => void) {
           pending?.();
         },
         onStateChange: (ev) => {
-          if (ev.data === 1 || ev.data === 3) {
-            // PLAYING or BUFFERING -> clear autoplay-blocked watchdog
+          if (ev.data === 3 && activeMode === "youtube") {
+            emitSnapshot({ status: "buffering" });
+          }
+          if (ev.data === 1 && activeMode === "youtube") {
             if (ytBlockCheckTimer) {
               clearTimeout(ytBlockCheckTimer);
               ytBlockCheckTimer = null;
             }
+            emitSnapshot({ status: "playing" });
           }
           if (ev.data === 0) {
-            // ENDED
             if (activeMode !== "youtube") return;
             if (currentLoopMode && ytPlayer) {
               ytPlayer.seekTo(0, true);
@@ -233,7 +271,6 @@ function ensureYouTubeAudioDeck(onReadyCb: () => void) {
           }
         },
         onError: () => {
-          // Automatic fallback to iTunes/HTML audio preview if a YouTube video fails to embed
           if (activeMode === "youtube" && currentTrackObj) {
             if (ytBlockCheckTimer) {
               clearTimeout(ytBlockCheckTimer);
@@ -408,6 +445,13 @@ export function stopAllTrackPreviews(fadeOutMs = 0) {
   }
   activeMode = "none";
   currentPlayingTrackKey = null;
+  emitSnapshot({
+    status: "idle",
+    trackKey: null,
+    progress: 0,
+    currentTimeSec: 0,
+    levels: []
+  });
 }
 
 function parseDurationString(durStr: string): number {
@@ -428,16 +472,27 @@ export function seekTrackPreview(ratio0to1: number): { currentTimeSec: number; d
       const dur = ytPlayer.getDuration() || currentSynthDurationSec;
       const target = clamped * dur;
       ytPlayer.seekTo(target, true);
+      emitSnapshot({ progress: clamped, currentTimeSec: target, durationSec: dur });
       return { currentTimeSec: target, durationSec: dur };
     } catch {}
   }
   if (activeMode === "html" && htmlAudioPlayer && htmlAudioPlayer.duration > 0) {
     const target = clamped * htmlAudioPlayer.duration;
     htmlAudioPlayer.currentTime = target;
+    emitSnapshot({
+      progress: clamped,
+      currentTimeSec: target,
+      durationSec: htmlAudioPlayer.duration
+    });
     return { currentTimeSec: target, durationSec: htmlAudioPlayer.duration };
   }
   currentSynthElapsedSec = clamped * currentSynthDurationSec;
   currentSynthLastTick = performance.now();
+  emitSnapshot({
+    progress: clamped,
+    currentTimeSec: currentSynthElapsedSec,
+    durationSec: currentSynthDurationSec
+  });
   return { currentTimeSec: currentSynthElapsedSec, durationSec: currentSynthDurationSec };
 }
 
@@ -484,7 +539,9 @@ function startProgressTicker(track: ArchiveTrack) {
       return Math.max(0.14, Math.min(1, wave));
     });
 
-    progressListener?.({ progress, currentTimeSec, durationSec, levels });
+    const payload: TrackProgressPayload = { progress, currentTimeSec, durationSec, levels };
+    progressListener?.(payload);
+    emitSnapshot(payload);
 
     if (activeMode === "synth" && progress >= 1) {
       if (currentLoopMode) {
@@ -516,6 +573,7 @@ function launchHtmlOrSynthFallback(
       audio.src = url;
       audio.volume = 0;
       activeMode = "html";
+      emitSnapshot({ status: "buffering" });
 
       audio.onloadedmetadata = () => {
         if (startRatio > 0 && audio.duration > 0) {
@@ -534,6 +592,7 @@ function launchHtmlOrSynthFallback(
       audio
         .play()
         .then(() => {
+          emitSnapshot({ status: "playing" });
           animateScalarVolume(
             (v) => {
               audio.volume = v;
@@ -545,6 +604,7 @@ function launchHtmlOrSynthFallback(
         })
         .catch(() => {
           activeMode = "none";
+          emitSnapshot({ status: "blocked" });
           blockedListener?.();
         });
       startProgressTicker(track);
@@ -553,6 +613,7 @@ function launchHtmlOrSynthFallback(
   }
 
   activeMode = "synth";
+  emitSnapshot({ status: "playing" });
   runProceduralSynthLoop(ctx, track);
   startProgressTicker(track);
 }
@@ -622,6 +683,14 @@ export function startTrackSynthPreview(
   currentSynthElapsedSec = startRatio * estimatedDur;
   currentSynthLastTick = performance.now();
 
+  emitSnapshot({
+    status: "buffering",
+    trackKey: resolvedTrackKey,
+    progress: startRatio,
+    currentTimeSec: startRatio * estimatedDur,
+    durationSec: estimatedDur
+  });
+
   const launchNext = () => {
     if (ytId && typeof window !== "undefined") {
       if (htmlAudioPlayer) {
@@ -655,16 +724,17 @@ export function startTrackSynthPreview(
             fadeInMs
           );
 
-          // Autoplay-blocked watchdog: if YT stays unstarted (-1) or cued (5) after 1.6s, notify UI
+          // Autoplay-blocked watchdog: if YT stays unstarted (-1), cued (5), or paused (2) after 1.8s, notify UI
           ytBlockCheckTimer = setTimeout(() => {
             if (activeMode !== "youtube" || currentPlayingTrackKey !== resolvedTrackKey) return;
             try {
               const st = ytPlayer?.getPlayerState?.();
               if (st === -1 || st === 5 || st === 2) {
+                emitSnapshot({ status: "blocked" });
                 blockedListener?.();
               }
             } catch {}
-          }, 1600);
+          }, 1800);
         } catch {
           launchHtmlOrSynthFallback(track, currentFallbackUrl, startRatio, fadeInMs);
         }

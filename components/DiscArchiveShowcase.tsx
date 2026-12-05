@@ -13,8 +13,6 @@ import {
 } from "@/lib/animeArchiveData";
 import {
   attachTrackProgressListener,
-  formatTimeMMSS,
-  generateWaveformBars,
   isTrackKeyCurrentlyPlaying,
   playBounceSwapSound,
   playDiveTransitionSound,
@@ -24,6 +22,7 @@ import {
   startTrackSynthPreview,
   stopAllTrackPreviews
 } from "@/lib/webAudioEngine";
+import { DetailTracklist, ShelfRadioBar } from "./AudioPlaybackWidgets";
 
 const TurntableScene = dynamic(() => import("./TurntableScene"), {
   ssr: false,
@@ -58,14 +57,6 @@ function formatRulerYear(yr: number): string {
   return `'${String(yr).slice(2)}`;
 }
 
-function parseTrackDurationSec(durStr: string): number {
-  const parts = durStr.split(":").map(Number);
-  if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
-    return Math.max(10, parts[0] * 60 + parts[1]);
-  }
-  return 210;
-}
-
 function getRatingTier(score: number): { label: string; badgeClass: string } {
   if (score >= 10) {
     return { label: "MASTERPIECE", badgeClass: "bg-[#E05A3A] text-white" };
@@ -80,17 +71,6 @@ function getRatingTier(score: number): { label: string; badgeClass: string } {
     return { label: "GREAT WATCH", badgeClass: "bg-[#181818]/15 text-[#181818]" };
   }
   return { label: "SOLID PICK", badgeClass: "bg-[#181818]/10 text-[#4E4E4A]" };
-}
-
-function LiveEqualizerBars({ paused = false }: { paused?: boolean }) {
-  return (
-    <span className={`eq-bars shrink-0 ${paused ? "eq-paused" : ""}`} aria-hidden="true">
-      <span className="eq-bar eq-bar-1" />
-      <span className="eq-bar eq-bar-2" />
-      <span className="eq-bar eq-bar-3" />
-      <span className="eq-bar eq-bar-4" />
-    </span>
-  );
 }
 
 export default function DiscArchiveShowcase() {
@@ -129,16 +109,9 @@ export default function DiscArchiveShowcase() {
   const [radioBlockedNeedsGesture, setRadioBlockedNeedsGesture] = useState<boolean>(false);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
-  // Release Detail View & Interactive Seekable Audio state
+  // Release Detail View audio track selection (80ms progress isolated inside AudioPlaybackWidgets!)
   const [playingTrackNum, setPlayingTrackNum] = useState<string | null>(null);
-  const [trackProgress, setTrackProgress] = useState<number>(0);
-  const [trackCurrentSec, setTrackCurrentSec] = useState<number>(0);
-  const [trackDurationSec, setTrackDurationSec] = useState<number>(30);
-  const [liveWaveLevels, setLiveWaveLevels] = useState<number[]>([]);
   const [detailMediaMode, setDetailMediaMode] = useState<DetailMediaMode>("key-visual");
-  const [hoverSeekLabel, setHoverSeekLabel] = useState<{ trackNum: string; time: string; pct: number } | null>(
-    null
-  );
 
   // Detail View Next / Prev Spinning Vinyl Bounce Transition State (NO 20% video overlay!)
   const [isDetailSwitching, setIsDetailSwitching] = useState<boolean>(false);
@@ -167,7 +140,6 @@ export default function DiscArchiveShowcase() {
   const releasesDrawerRef = useRef<HTMLDivElement>(null);
   const artistsDrawerRef = useRef<HTMLDivElement>(null);
   const isScrubbingTimelineRef = useRef<boolean>(false);
-  const draggingWaveformRef = useRef<{ track: ArchiveTrack; el: HTMLDivElement } | null>(null);
   const wheelCooldownRef = useRef<boolean>(false);
   const loadingPosterIdsRef = useRef<Set<string>>(new Set());
   const loadingBannerIdsRef = useRef<Set<string>>(new Set());
@@ -443,12 +415,6 @@ export default function DiscArchiveShowcase() {
                   useRealOstUrl: tr.previewUrl || nextRel.songPreviewUrl,
                   fadeInMs: 520,
                   fadeOutPrevMs: 0,
-                  onProgress: ({ progress, currentTimeSec, durationSec, levels }) => {
-                    setTrackProgress(progress);
-                    setTrackCurrentSec(currentTimeSec);
-                    setTrackDurationSec(durationSec);
-                    setLiveWaveLevels(levels);
-                  },
                   onEnded: () => setPlayingTrackNum(null)
                 });
               }
@@ -543,23 +509,6 @@ export default function DiscArchiveShowcase() {
       const trackKey = `${activeRelease.id}::${tr.number}`;
       setPlayingTrackNum(tr.number);
 
-      const handleProgress = ({
-        progress,
-        currentTimeSec,
-        durationSec,
-        levels
-      }: {
-        progress: number;
-        currentTimeSec: number;
-        durationSec: number;
-        levels: number[];
-      }) => {
-        setTrackProgress(progress);
-        setTrackCurrentSec(currentTimeSec);
-        setTrackDurationSec(durationSec);
-        setLiveWaveLevels(levels);
-      };
-
       const handleEnded = () => {
         setPlayingTrackNum(null);
       };
@@ -567,20 +516,16 @@ export default function DiscArchiveShowcase() {
       // SEAMLESS CONTINUITY: If Track 01 is ALREADY playing from the shelf, DO NOT replay it — just sync UI!
       if (isTrackKeyCurrentlyPlaying(trackKey)) {
         setCurrentTrackLoop(false);
-        attachTrackProgressListener(handleProgress, handleEnded);
+        attachTrackProgressListener(undefined, handleEnded);
         return;
       }
 
-      setTrackProgress(0);
-      setTrackCurrentSec(0);
-      setTrackDurationSec(parseTrackDurationSec(tr.duration));
       startTrackSynthPreview(tr, {
         trackKey,
         youtubeId: tr.youtubeId,
         useRealOstUrl: tr.previewUrl || activeRelease.songPreviewUrl,
         fadeInMs: 560,
         fadeOutPrevMs: 180,
-        onProgress: handleProgress,
         onEnded: handleEnded
       });
     }
@@ -660,7 +605,57 @@ export default function DiscArchiveShowcase() {
     setDiveState("shelf");
   }, []);
 
-  // Mouse Wheel & Keyboard navigation (including Left/Right arrow vinyl bounce inside Detail View)
+  // Play, Pause, OR Seek directly to any minute:second on a track's interactive waveform timeline
+  const handleTrackPlayOrSeek = useCallback(
+    (track: ArchiveTrack, seekRatio?: number) => {
+      if (!activeRelease) return;
+      const isSameTrack = playingTrackNum === track.number;
+
+      if (isSameTrack && seekRatio !== undefined) {
+        seekTrackPreview(seekRatio);
+        return;
+      }
+
+      if (isSameTrack && seekRatio === undefined) {
+        stopAllTrackPreviews(160);
+        setPlayingTrackNum(null);
+        return;
+      }
+
+      setPlayingTrackNum(track.number);
+      startTrackSynthPreview(track, {
+        trackKey: `${activeRelease.id}::${track.number}`,
+        youtubeId: track.youtubeId,
+        useRealOstUrl: track.previewUrl || activeRelease.songPreviewUrl,
+        fadeInMs: 280,
+        fadeOutPrevMs: 120,
+        startRatio: seekRatio ?? 0,
+        onEnded: () => {
+          const curIdx = activeRelease.tracks.findIndex((t) => t.number === track.number);
+          const nextTr = curIdx >= 0 ? activeRelease.tracks[curIdx + 1] : undefined;
+          if (nextTr) {
+            handleTrackPlayOrSeek(nextTr, 0);
+          } else {
+            setPlayingTrackNum(null);
+          }
+        }
+      });
+    },
+    [activeRelease, playingTrackNum]
+  );
+
+  const handleToggleShelfSound = useCallback(() => {
+    const nextSound = !soundEnabled;
+    setSoundEnabled(nextSound);
+    if (!nextSound) {
+      stopAllTrackPreviews(200);
+    } else {
+      setRadioBlockedNeedsGesture(false);
+      playActiveDiscRadio(activeRelease, 0);
+    }
+  }, [activeRelease, playActiveDiscRadio, soundEnabled]);
+
+  // Mouse Wheel & Keyboard navigation (including Left/Right arrow vinyl bounce & SPACE audio toggle)
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
       if (diveState !== "shelf" || activeModal !== "none") return;
@@ -692,6 +687,15 @@ export default function DiscArchiveShowcase() {
         if (e.key === "Escape") handleBackToShelf();
         if (e.key === "ArrowRight") transitionDetailToIndex(safeIndex + 1, "next");
         if (e.key === "ArrowLeft") transitionDetailToIndex(safeIndex - 1, "prev");
+        if (e.code === "Space" && tag !== "BUTTON" && activeRelease) {
+          e.preventDefault();
+          if (playingTrackNum) {
+            stopAllTrackPreviews(160);
+            setPlayingTrackNum(null);
+          } else if (activeRelease.tracks[0]) {
+            handleTrackPlayOrSeek(activeRelease.tracks[0]);
+          }
+        }
         return;
       }
       if (diveState === "shelf") {
@@ -704,6 +708,9 @@ export default function DiscArchiveShowcase() {
         } else if (e.key === "Enter") {
           e.preventDefault();
           handleTriggerDive();
+        } else if (e.code === "Space" && tag !== "BUTTON" && radioActive) {
+          e.preventDefault();
+          handleToggleShelfSound();
         }
       }
     };
@@ -716,9 +723,14 @@ export default function DiscArchiveShowcase() {
     };
   }, [
     activeModal,
+    activeRelease,
     diveState,
     handleBackToShelf,
+    handleToggleShelfSound,
+    handleTrackPlayOrSeek,
     handleTriggerDive,
+    playingTrackNum,
+    radioActive,
     safeIndex,
     selectReleaseIndex,
     transitionDetailToIndex
@@ -769,35 +781,17 @@ export default function DiscArchiveShowcase() {
     [releaseTimelinePositions, releases.length, selectReleaseIndex]
   );
 
-  // GLOBAL FULL-WINDOW HOLD & DRAG FOR BOTTOM YEAR TIMELINE + DRAGGABLE TRACK WAVEFORM SCRUB
+  // GLOBAL FULL-WINDOW HOLD & DRAG FOR BOTTOM YEAR TIMELINE (drag anywhere up to the top of the screen!)
   useEffect(() => {
     const onWinPointerMove = (e: PointerEvent) => {
       if (isScrubbingTimelineRef.current) {
         scrubTimelineAtClientX(e.clientX);
-      }
-      if (draggingWaveformRef.current) {
-        const { track, el } = draggingWaveformRef.current;
-        const rect = el.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(0.99, (e.clientX - rect.left) / rect.width));
-        const { currentTimeSec, durationSec } = seekTrackPreview(ratio);
-        setTrackProgress(ratio);
-        setTrackCurrentSec(currentTimeSec);
-        setTrackDurationSec(durationSec);
-        setHoverSeekLabel({
-          trackNum: track.number,
-          time: formatTimeMMSS(ratio * durationSec),
-          pct: ratio * 100
-        });
       }
     };
     const onWinPointerUp = () => {
       if (isScrubbingTimelineRef.current) {
         isScrubbingTimelineRef.current = false;
         setIsHoldingTimeline(false);
-      }
-      if (draggingWaveformRef.current) {
-        draggingWaveformRef.current = null;
-        setHoverSeekLabel(null);
       }
     };
 
@@ -829,55 +823,6 @@ export default function DiscArchiveShowcase() {
       return { index: i, ratio, approxYear, hasRelease, isMajorYear, heightPx };
     });
   }, [releases]);
-
-  // Play, Pause, OR Seek directly to any minute:second on a track's interactive waveform timeline
-  const handleTrackPlayOrSeek = (track: ArchiveTrack, seekRatio?: number) => {
-    const isSameTrack = playingTrackNum === track.number;
-
-    if (isSameTrack && seekRatio !== undefined) {
-      const { currentTimeSec, durationSec } = seekTrackPreview(seekRatio);
-      setTrackProgress(seekRatio);
-      setTrackCurrentSec(currentTimeSec);
-      setTrackDurationSec(durationSec);
-      return;
-    }
-
-    if (isSameTrack && seekRatio === undefined) {
-      stopAllTrackPreviews(160);
-      setPlayingTrackNum(null);
-      return;
-    }
-
-    const estDur = parseTrackDurationSec(track.duration);
-    setPlayingTrackNum(track.number);
-    setTrackProgress(seekRatio ?? 0);
-    setTrackCurrentSec((seekRatio ?? 0) * estDur);
-    setTrackDurationSec(estDur);
-    startTrackSynthPreview(track, {
-      trackKey: `${activeRelease.id}::${track.number}`,
-      youtubeId: track.youtubeId,
-      useRealOstUrl: track.previewUrl || activeRelease.songPreviewUrl,
-      fadeInMs: 280,
-      fadeOutPrevMs: 120,
-      startRatio: seekRatio ?? 0,
-      onProgress: ({ progress, currentTimeSec, durationSec, levels }) => {
-        setTrackProgress(progress);
-        setTrackCurrentSec(currentTimeSec);
-        setTrackDurationSec(durationSec);
-        setLiveWaveLevels(levels);
-      },
-      onEnded: () => {
-        // Auto-advance to the next OP/ED track in this anime's full tracklist!
-        const curIdx = activeRelease.tracks.findIndex((t) => t.number === track.number);
-        const nextTr = curIdx >= 0 ? activeRelease.tracks[curIdx + 1] : undefined;
-        if (nextTr) {
-          handleTrackPlayOrSeek(nextTr, 0);
-        } else {
-          setPlayingTrackNum(null);
-        }
-      }
-    });
-  };
 
   const allGenres = useMemo(() => {
     const set = new Set<string>();
@@ -1202,15 +1147,15 @@ export default function DiscArchiveShowcase() {
               hasInteracted ? "opacity-45" : "opacity-90"
             }`}
           >
-            DRAG / SCROLL / ← → • ENTER TO OPEN
+            DRAG / SCROLL / ← → • SPACE AUDIO • ENTER OPEN
           </div>
         </div>
 
-        {/* Floating Side-Spine Hover Preview Pill (Shows full title & score when hovering an inactive lifted spine!) */}
+        {/* Floating Side-Spine Hover Preview Pill (Desktop only — zero overlap with mobile Radio pill!) */}
         {hoveredSpineRelease && diveState === "shelf" && activeModal === "none" && (
           <div
             aria-live="polite"
-            className="pointer-events-none fixed top-[106px] lg:top-20 left-1/2 z-[25] animate-pillPop flex items-center gap-3 px-3.5 py-2 bg-[#181818]/95 text-[#FAF9F6] border border-white/15 rounded-[3px] shadow-xl max-w-[90vw]"
+            className="pointer-events-none hidden lg:flex fixed top-20 left-1/2 z-[25] animate-pillPop items-center gap-3 px-3.5 py-2 bg-[#181818]/95 text-[#FAF9F6] border border-white/15 rounded-[3px] shadow-xl max-w-[38vw]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -1226,7 +1171,7 @@ export default function DiscArchiveShowcase() {
                   {hoveredSpineRelease.catalogCode} ({hoveredSpineRelease.releaseYear})
                 </span>
               </div>
-              <div className="text-xs sm:text-[13px] font-bold text-white truncate max-w-[230px] sm:max-w-[300px]">
+              <div className="text-xs sm:text-[13px] font-bold text-white truncate max-w-[230px] xl:max-w-[300px]">
                 {hoveredSpineRelease.titleEnglish}
               </div>
             </div>
@@ -1236,36 +1181,14 @@ export default function DiscArchiveShowcase() {
           </div>
         )}
 
-        {/* Top-Right High-Contrast Active Disc Official OST Radio Bar (ON by Default!) */}
+        {/* Top-Right Isolated High-Contrast Active Disc Official OST Radio Bar (Live Progress + Buffering) */}
         {radioActive && diveState === "shelf" && activeRelease && (
-          <div className="fixed top-[108px] lg:top-20 right-4 sm:right-5 md:right-9 z-20 flex items-center gap-3 px-3.5 sm:px-4 py-2.5 bg-[#181818] text-[#FAF9F6] border border-white/10 rounded-[3px] font-mono text-[10px] md:text-[11px] uppercase tracking-wider shadow-[0_12px_32px_rgba(0,0,0,0.22)] transition-all">
-            <LiveEqualizerBars paused={!soundEnabled || radioBlockedNeedsGesture} />
-            <div className="flex flex-col leading-tight max-w-[175px] sm:max-w-[240px]">
-              <span className="truncate font-bold text-[#FFFFFF]">
-                ♪ {activeRelease.songTitle}
-              </span>
-              <span className="text-[10px] text-[#D8D8D4] truncate mt-0.5">
-                {activeRelease.songArtist} • {activeRelease.shortTitle}
-                {radioBlockedNeedsGesture ? " • CLICK TO UNMUTE" : ""}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                const nextSound = !soundEnabled;
-                setSoundEnabled(nextSound);
-                if (!nextSound) {
-                  stopAllTrackPreviews(200);
-                } else {
-                  setRadioBlockedNeedsGesture(false);
-                  playActiveDiscRadio(activeRelease, 0);
-                }
-              }}
-              className="px-2.5 py-1.5 rounded-[2px] bg-[#E05A3A] hover:bg-[#FFFFFF] hover:text-[#181818] text-[#FFFFFF] font-bold text-[10px] tracking-widest transition-all active:scale-95 shrink-0"
-            >
-              {soundEnabled ? "MUTE" : "PLAY"}
-            </button>
-          </div>
+          <ShelfRadioBar
+            activeRelease={activeRelease}
+            soundEnabled={soundEnabled}
+            blockedNeedsGesture={radioBlockedNeedsGesture}
+            onToggleSound={handleToggleShelfSound}
+          />
         )}
 
         {/* ====================================================================
@@ -1276,11 +1199,11 @@ export default function DiscArchiveShowcase() {
           onClick={() => selectReleaseIndex(safeIndex - 1)}
           disabled={safeIndex <= 0}
           aria-label="Previous Release"
-          className={`fixed left-3 sm:left-5 md:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#EAEAE8]/90 backdrop-blur-sm border border-[#181818]/30 shadow-md flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] hover:scale-105 disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 ${
+          className={`fixed left-2 sm:left-5 md:left-8 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-[#EAEAE8]/90 backdrop-blur-sm border border-[#181818]/30 shadow-md flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] hover:scale-105 disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 ${
             diveState === "shelf" ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
         >
-          <span className="text-lg leading-none font-semibold">←</span>
+          <span className="text-base sm:text-lg leading-none font-semibold">←</span>
         </button>
 
         <button
@@ -1288,11 +1211,11 @@ export default function DiscArchiveShowcase() {
           onClick={() => selectReleaseIndex(safeIndex + 1)}
           disabled={safeIndex >= releases.length - 1}
           aria-label="Next Release"
-          className={`fixed right-3 sm:right-5 md:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#EAEAE8]/90 backdrop-blur-sm border border-[#181818]/30 shadow-md flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] hover:scale-105 disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 ${
+          className={`fixed right-2 sm:right-5 md:right-8 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-[#EAEAE8]/90 backdrop-blur-sm border border-[#181818]/30 shadow-md flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] hover:scale-105 disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 ${
             diveState === "shelf" ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
         >
-          <span className="text-lg leading-none font-semibold">→</span>
+          <span className="text-base sm:text-lg leading-none font-semibold">→</span>
         </button>
 
         {/* ====================================================================
@@ -1517,23 +1440,39 @@ export default function DiscArchiveShowcase() {
                 )}
               </div>
 
-              <div className="flex items-center gap-2 font-mono text-xs">
-                <button
-                  type="button"
-                  onClick={() => transitionDetailToIndex(safeIndex - 1, "prev")}
-                  disabled={safeIndex <= 0 || isDetailSwitching}
-                  className="px-3.5 py-1.5 rounded-[2px] bg-white/60 border border-[#181818]/25 text-[#181818] font-semibold hover:bg-[#181818] hover:text-[#FAF9F6] hover:border-[#181818] disabled:opacity-30 transition-all active:scale-95"
-                >
-                  ← PREV
-                </button>
-                <button
-                  type="button"
-                  onClick={() => transitionDetailToIndex(safeIndex + 1, "next")}
-                  disabled={safeIndex >= releases.length - 1 || isDetailSwitching}
-                  className="px-3.5 py-1.5 rounded-[2px] bg-white/60 border border-[#181818]/25 text-[#181818] font-semibold hover:bg-[#181818] hover:text-[#FAF9F6] hover:border-[#181818] disabled:opacity-30 transition-all active:scale-95"
-                >
-                  NEXT →
-                </button>
+              <div className="flex items-center gap-3 font-mono text-xs">
+                <div className="hidden xl:flex items-center gap-2.5 text-[10px] text-[#52524E] pr-2 border-r border-[#181818]/15">
+                  <span className="inline-flex items-center gap-1">
+                    <kbd className="kbd-hint">ESC</kbd>
+                    <span>SHELF</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <kbd className="kbd-hint">SPACE</kbd>
+                    <span>AUDIO</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <kbd className="kbd-hint">←</kbd>
+                    <kbd className="kbd-hint">→</kbd>
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => transitionDetailToIndex(safeIndex - 1, "prev")}
+                    disabled={safeIndex <= 0 || isDetailSwitching}
+                    className="px-3.5 py-1.5 rounded-[2px] bg-white/60 border border-[#181818]/25 text-[#181818] font-semibold hover:bg-[#181818] hover:text-[#FAF9F6] hover:border-[#181818] disabled:opacity-30 transition-all active:scale-95"
+                  >
+                    ← PREV
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => transitionDetailToIndex(safeIndex + 1, "next")}
+                    disabled={safeIndex >= releases.length - 1 || isDetailSwitching}
+                    className="px-3.5 py-1.5 rounded-[2px] bg-white/60 border border-[#181818]/25 text-[#181818] font-semibold hover:bg-[#181818] hover:text-[#FAF9F6] hover:border-[#181818] disabled:opacity-30 transition-all active:scale-95"
+                  >
+                    NEXT →
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1579,10 +1518,10 @@ export default function DiscArchiveShowcase() {
                 <div
                   className={`relative w-full rounded-[3px] ${
                     detailMediaMode === "trailer" ? "aspect-video" : "aspect-square"
-                  } bg-[#141413] overflow-hidden border border-[#181818]/20 shadow-[0_18px_42px_rgba(24,24,24,0.16)] transition-all duration-300`}
+                  } bg-[#141413] overflow-hidden border border-[#181818]/20 shadow-[0_18px_42px_rgba(24,24,24,0.16)] transition-all duration-300 ease-out`}
                 >
                   {detailMediaMode === "key-visual" && (
-                    <div key="key-visual" className="w-full h-full relative group animate-fadeIn">
+                    <div key="key-visual" className="w-full h-full relative group animate-tabMorph">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={activeRelease.coverUrl}
@@ -1617,7 +1556,7 @@ export default function DiscArchiveShowcase() {
                   )}
 
                   {detailMediaMode === "trailer" && (
-                    <div key="trailer" className="w-full h-full bg-[#111110] flex flex-col animate-fadeIn">
+                    <div key="trailer" className="w-full h-full bg-[#111110] flex flex-col animate-tabMorph">
                       <iframe
                         key={activeRelease.youtubeId}
                         title={`${activeRelease.titleEnglish} Official Trailer / OP`}
@@ -1735,160 +1674,12 @@ export default function DiscArchiveShowcase() {
                     </blockquote>
                   </div>
 
-                  {/* PLAYABLE & SEEKABLE FULL-LENGTH OFFICIAL OP & ED TRACKLIST */}
-                  <div className="mt-8">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-[#181818]">
-                      <span className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-[#181818]">
-                        OFFICIAL OP &amp; ED TRACKLIST ({activeRelease.tracks.length} FULL TRACKS)
-                      </span>
-                      <span className="font-mono text-[11px] uppercase text-[#E05A3A] font-bold">
-                        FULL SONG • CLICK OR DRAG WAVEFORM TO SEEK
-                      </span>
-                    </div>
-
-                    <div className="divide-y divide-[#181818]/15">
-                      {activeRelease.tracks.map((track) => {
-                        const isPlaying = playingTrackNum === track.number;
-                        const bars = generateWaveformBars(track.waveformSeed, 44);
-                        const activeHover =
-                          hoverSeekLabel?.trackNum === track.number ? hoverSeekLabel : null;
-
-                        return (
-                          <div
-                            key={track.number}
-                            className={`py-3.5 px-2.5 -mx-1 rounded-[3px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
-                              isPlaying
-                                ? "bg-white/85 shadow-sm border-l-2 border-[#E05A3A]"
-                                : "hover:bg-white/50"
-                            }`}
-                          >
-                            {/* Play/Pause Button & Track Title */}
-                            <div
-                              onClick={() => handleTrackPlayOrSeek(track)}
-                              className="flex items-center gap-3.5 min-w-0 cursor-pointer flex-1"
-                            >
-                              <button
-                                type="button"
-                                aria-label={isPlaying ? "Stop Track" : "Play Track"}
-                                className={`w-9 h-9 rounded-full border flex items-center justify-center font-mono text-xs shrink-0 transition-all active:scale-95 ${
-                                  isPlaying
-                                    ? "border-[#E05A3A] bg-[#E05A3A] text-white shadow-sm"
-                                    : "border-[#181818]/35 bg-white/70 text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-white"
-                                }`}
-                              >
-                                {isPlaying ? "■" : "▶"}
-                              </button>
-
-                              <span className="font-mono text-xs font-semibold text-[#52524E] w-6 shrink-0 tabular-nums">
-                                {track.number}
-                              </span>
-
-                              <div className="min-w-0 flex-1">
-                                <div className="font-bold text-[14.5px] text-[#181818] truncate flex items-center gap-2">
-                                  <span className="truncate">{track.title}</span>
-                                  {track.isOfficialOst && (
-                                    <span className="px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-mono font-bold uppercase bg-[#E05A3A] text-white shrink-0">
-                                      OFFICIAL
-                                    </span>
-                                  )}
-                                  {isPlaying && <LiveEqualizerBars />}
-                                </div>
-                                <div className="font-mono text-[11.5px] text-[#4E4E4A] truncate mt-0.5">
-                                  {track.role} • {track.bpm} BPM
-                                </div>
-                              </div>
-                            </div>
-
-                            {/* INTERACTIVE CLICK & DRAG SEEKABLE WAVEFORM TIMELINE BAR */}
-                            <div className="flex items-center gap-3 self-end sm:self-center shrink-0">
-                              <div
-                                onPointerDown={(e) => {
-                                  e.stopPropagation();
-                                  const el = e.currentTarget;
-                                  const rect = el.getBoundingClientRect();
-                                  const ratio = Math.max(
-                                    0,
-                                    Math.min(0.99, (e.clientX - rect.left) / rect.width)
-                                  );
-                                  handleTrackPlayOrSeek(track, ratio);
-                                  draggingWaveformRef.current = { track, el };
-                                }}
-                                onMouseMove={(e) => {
-                                  const rect = e.currentTarget.getBoundingClientRect();
-                                  const ratio = Math.max(
-                                    0,
-                                    Math.min(1, (e.clientX - rect.left) / rect.width)
-                                  );
-                                  const estDur = isPlaying
-                                    ? trackDurationSec
-                                    : parseTrackDurationSec(track.duration);
-                                  setHoverSeekLabel({
-                                    trackNum: track.number,
-                                    time: formatTimeMMSS(ratio * estDur),
-                                    pct: ratio * 100
-                                  });
-                                }}
-                                onMouseLeave={() => {
-                                  if (!draggingWaveformRef.current) setHoverSeekLabel(null);
-                                }}
-                                title="Click or drag anywhere on waveform to jump to timestamp"
-                                className={`relative flex items-end gap-[2px] h-9 w-36 sm:w-44 px-2 py-1.5 rounded-[2px] border cursor-ew-resize transition-colors select-none ${
-                                  isPlaying
-                                    ? "bg-[#EAEAE8]/90 border-[#E05A3A]/70"
-                                    : "bg-[#181818]/[0.05] border-[#181818]/20 hover:border-[#E05A3A]"
-                                }`}
-                              >
-                                {bars.map((barH, bIdx) => {
-                                  const ratio = bIdx / bars.length;
-                                  const activeBar = isPlaying && ratio <= trackProgress;
-                                  const dynamicH = isPlaying
-                                    ? liveWaveLevels[bIdx % liveWaveLevels.length] || barH
-                                    : barH;
-                                  return (
-                                    <span
-                                      key={bIdx}
-                                      style={{ height: `${Math.round(dynamicH * 100)}%` }}
-                                      className={`flex-1 rounded-t-[1px] pointer-events-none transition-all duration-75 ${
-                                        activeBar
-                                          ? "bg-[#E05A3A]"
-                                          : isPlaying
-                                          ? "bg-[#181818]/45"
-                                          : "bg-[#575752]/50"
-                                      }`}
-                                    />
-                                  );
-                                })}
-
-                                {/* Active Coral Playhead Line */}
-                                {isPlaying && (
-                                  <span
-                                    className="pointer-events-none absolute top-0 bottom-0 w-[2px] bg-[#E05A3A] shadow-[0_0_6px_rgba(224,90,58,0.6)]"
-                                    style={{ left: `${trackProgress * 100}%` }}
-                                  />
-                                )}
-
-                                {/* Hover / Drag Seek Timestamp Tooltip */}
-                                {activeHover && (
-                                  <span
-                                    className="pointer-events-none absolute -top-7 -translate-x-1/2 px-2 py-0.5 bg-[#181818] text-white font-mono text-[10px] font-bold rounded-[2px] shadow-md tabular-nums"
-                                    style={{ left: `${activeHover.pct}%` }}
-                                  >
-                                    {activeHover.time}
-                                  </span>
-                                )}
-                              </div>
-
-                              <span className="font-mono text-[11.5px] font-semibold text-[#454540] whitespace-nowrap min-w-[84px] text-right tabular-nums shrink-0">
-                                {isPlaying
-                                  ? `${formatTimeMMSS(trackCurrentSec)} / ${formatTimeMMSS(trackDurationSec)}`
-                                  : track.duration}
-                              </span>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
+                  {/* ISOLATED PLAYABLE & SEEKABLE FULL-LENGTH OFFICIAL OP & ED TRACKLIST */}
+                  <DetailTracklist
+                    activeRelease={activeRelease}
+                    playingTrackNum={playingTrackNum}
+                    onTrackPlayOrSeek={handleTrackPlayOrSeek}
+                  />
                 </div>
 
                 {/* Elevated Archival Credits & Specifications Grid */}

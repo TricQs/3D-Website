@@ -214,27 +214,33 @@ function DigipakSleeveMesh({
   const materials = useMemo(() => {
     const spineMat = new THREE.MeshStandardMaterial({
       map: spineTex,
-      roughness: 0.38,
-      metalness: 0.08
+      roughness: 0.42,
+      metalness: 0.06
     });
     const frontMat = new THREE.MeshStandardMaterial({
       map: frontTex,
-      roughness: 0.32,
-      metalness: 0.06
+      roughness: 0.34,
+      metalness: 0.05
     });
     const backMat = new THREE.MeshStandardMaterial({
       map: backTex,
-      roughness: 0.4,
-      metalness: 0.08
+      roughness: 0.42,
+      metalness: 0.06
     });
     const edgeMat = new THREE.MeshStandardMaterial({
       color: release.spineColor,
-      roughness: 0.48,
-      metalness: 0.08
+      roughness: 0.5,
+      metalness: 0.06
     });
 
     return [spineMat, spineMat, edgeMat, edgeMat, frontMat, backMat];
   }, [spineTex, frontTex, backTex, release.spineColor]);
+
+  useEffect(() => {
+    return () => {
+      materials.forEach((mat) => mat.dispose());
+    };
+  }, [materials]);
 
   useFrame((_, delta) => {
     if (!groupRef.current) return;
@@ -381,7 +387,7 @@ function FloatingVinylDisc({
   diveState: "shelf" | "diving-in" | "detail" | "diving-out";
 }) {
   const spinGroupRef = useRef<THREE.Group>(null);
-  const discMatRef = useRef<THREE.MeshStandardMaterial>(null);
+  const discMatRef = useRef<THREE.MeshPhysicalMaterial>(null);
   const overlayMatRef = useRef<THREE.MeshBasicMaterial>(null);
   const [videoTexture, setVideoTexture] = useState<THREE.VideoTexture | null>(null);
 
@@ -409,6 +415,24 @@ function FloatingVinylDisc({
     tex.colorSpace = THREE.SRGBColorSpace;
     return { reelCtx: ctx, reelTexture: tex };
   }, []);
+
+  useEffect(() => {
+    return () => {
+      discGeometry.dispose();
+    };
+  }, [discGeometry]);
+
+  useEffect(() => {
+    return () => {
+      opOverlayGeometry.dispose();
+    };
+  }, [opOverlayGeometry]);
+
+  useEffect(() => {
+    return () => {
+      reelTexture.dispose();
+    };
+  }, [reelTexture]);
 
   // Load real creditless OP .webm video into THREE.VideoTexture when resolved by /api/op-video
   useEffect(() => {
@@ -581,11 +605,14 @@ function FloatingVinylDisc({
             onHoverCenter(false);
           }}
         >
-          <meshStandardMaterial
+          <meshPhysicalMaterial
             ref={discMatRef}
             map={discTexture}
-            roughness={0.22}
-            metalness={0.38}
+            roughness={0.2}
+            metalness={0.44}
+            clearcoat={0.72}
+            clearcoatRoughness={0.14}
+            reflectivity={0.85}
             transparent
             opacity={1}
             side={THREE.DoubleSide}
@@ -818,10 +845,10 @@ function ArchiveStageInner({
 
   return (
     <>
-      <ambientLight intensity={1.08} color="#FAF9F5" />
+      <ambientLight intensity={1.04} color="#FAF9F5" />
       <directionalLight
         position={[4.5, 9.5, 7.5]}
-        intensity={0.96}
+        intensity={0.94}
         color="#FFFDF8"
         castShadow
         shadow-mapSize-width={2048}
@@ -834,9 +861,9 @@ function ArchiveStageInner({
         shadow-camera-bottom={-5}
         shadow-bias={-0.0004}
       />
-      <directionalLight position={[-6, 4.5, 4]} intensity={0.4} color="#E8EAEF" />
-      <pointLight position={[1.3, 2.3, 3.6]} intensity={0.28} color="#FFFDF8" />
-      <pointLight position={[-1.8, 1.9, -1.6]} intensity={0.18} color="#FFFFFF" />
+      <directionalLight position={[-6, 4.5, 4]} intensity={0.38} color="#E8EAEF" />
+      <pointLight position={[1.55, 2.15, 3.3]} intensity={0.36} color="#FFFBF4" />
+      <pointLight position={[-1.8, 1.9, -1.6]} intensity={0.2} color="#FFFFFF" />
 
       {/* Clean Minimalist Brushed Silver Studio Turntable Pedestal */}
       <CleanStudioPlatterPedestal scrollRef={scrollRef} />
@@ -886,41 +913,92 @@ export default function TurntableScene(props: TurntableSceneProps) {
     isDragging: boolean;
     startX: number;
     startIndex: number;
+    lastX: number;
+    lastTime: number;
+    velocity: number;
+    currentIdx: number;
   }>({
     isDragging: false,
     startX: 0,
-    startIndex: 0
+    startIndex: 0,
+    lastX: 0,
+    lastTime: 0,
+    velocity: 0,
+    currentIdx: props.activeIndex
   });
+  const momentumTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const clearMomentum = () => {
+    momentumTimersRef.current.forEach((id) => clearTimeout(id));
+    momentumTimersRef.current = [];
+  };
+
+  useEffect(() => {
+    dragStateRef.current.currentIdx = props.activeIndex;
+  }, [props.activeIndex]);
+
+  useEffect(() => () => clearMomentum(), []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (props.diveState !== "shelf") return;
+    clearMomentum();
+    const now = performance.now();
     dragStateRef.current = {
       isDragging: true,
       startX: e.clientX,
-      startIndex: props.activeIndex
+      startIndex: props.activeIndex,
+      lastX: e.clientX,
+      lastTime: now,
+      velocity: 0,
+      currentIdx: props.activeIndex
     };
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragStateRef.current.isDragging || props.diveState !== "shelf") return;
+    const now = performance.now();
+    const dt = Math.max(1, now - dragStateRef.current.lastTime);
+    const instVel = (e.clientX - dragStateRef.current.lastX) / dt;
+    dragStateRef.current.velocity = dragStateRef.current.velocity * 0.55 + instVel * 0.45;
+    dragStateRef.current.lastX = e.clientX;
+    dragStateRef.current.lastTime = now;
+
     const dx = e.clientX - dragStateRef.current.startX;
-    const stepOffset = Math.round(-dx / 64);
+    const stepPitch = e.pointerType === "touch" ? 50 : 64;
+    const stepOffset = Math.round(-dx / stepPitch);
     const nextIdx = Math.max(
       0,
       Math.min(props.releases.length - 1, dragStateRef.current.startIndex + stepOffset)
     );
-    if (nextIdx !== props.activeIndex) {
+    if (nextIdx !== dragStateRef.current.currentIdx) {
+      dragStateRef.current.currentIdx = nextIdx;
       props.onSelectIndex(nextIdx);
     }
   };
 
   const handlePointerUp = () => {
+    if (!dragStateRef.current.isDragging) return;
     dragStateRef.current.isDragging = false;
+
+    // Smooth touch/pointer flick momentum coasting
+    const v = dragStateRef.current.velocity;
+    if (Math.abs(v) > 0.38 && props.diveState === "shelf") {
+      const dir = v < 0 ? 1 : -1;
+      const extraSteps = Math.min(3, Math.floor(Math.abs(v) / 0.42));
+      const baseIdx = dragStateRef.current.currentIdx;
+      for (let s = 1; s <= extraSteps; s++) {
+        const target = Math.max(0, Math.min(props.releases.length - 1, baseIdx + dir * s));
+        const tId = setTimeout(() => {
+          props.onSelectIndex(target);
+        }, s * 95);
+        momentumTimersRef.current.push(tId);
+      }
+    }
   };
 
   return (
     <div
-      className="relative w-full h-full select-none cursor-grab active:cursor-grabbing"
+      className="relative w-full h-full select-none touch-pan-y cursor-grab active:cursor-grabbing"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
