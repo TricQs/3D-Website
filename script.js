@@ -2147,32 +2147,47 @@ function transitionDetailWithVinylBounce(nextIdx, direction) {
     }
   });
 
+  const dirSign = direction === "next" ? 1 : -1;
   if (innerEl) {
-    tl.to(innerEl, { opacity: 0.18, scale: 0.95, x: direction === "next" ? -28 : 28, duration: 0.28, ease: "power2.in" }, 0);
+    tl.to(innerEl, { opacity: 0, scale: 0.965, x: -dirSign * 52, duration: 0.26, ease: "power3.in" }, 0);
   }
-  tl.fromTo(discEl, { scale: 0.12, opacity: 0, y: 40 }, { scale: 1.05, opacity: 1, y: 0, duration: 0.34, ease: "back.out(1.45)" }, 0);
-  tl.fromTo(spinEl, { rotation: 0 }, { rotation: direction === "next" ? 420 : -420, duration: 0.92, ease: "power2.inOut" }, 0);
+  tl.fromTo(
+    discEl,
+    { scale: 0.16, opacity: 0, x: dirSign * 72, y: 24, rotateY: dirSign * -28 },
+    { scale: 1.04, opacity: 1, x: 0, y: 0, rotateY: 0, duration: 0.34, ease: "back.out(1.45)" },
+    0.02
+  );
+  tl.fromTo(spinEl, { rotation: 0 }, { rotation: dirSign * 520, duration: 0.88, ease: "power2.inOut" }, 0.02);
 
-  tl.to(discEl, {
-    scale: 1.24,
-    duration: 0.13,
-    ease: "power2.out",
-    onComplete: () => {
-      appState.activeIndex = clamped;
-      updateActiveDiscTexture();
-      syncStageHUD();
-      populateDetailViewDOM();
-      if (imgEl) imgEl.src = nextRel.coverUrl;
-      if (codeEl) codeEl.textContent = nextRel.catalogCode;
-      if (titleEl) titleEl.textContent = nextRel.shortTitle;
-    }
-  }, 0.34);
-  tl.to(discEl, { scale: 0.92, duration: 0.12, ease: "power2.inOut" }, 0.47);
-  tl.to(discEl, { scale: 1.04, duration: 0.1, ease: "power2.out" }, 0.59);
-  tl.to(discEl, { scale: 0.08, opacity: 0, duration: 0.28, ease: "power3.in" }, 0.69);
+  tl.to(
+    discEl,
+    {
+      scale: 0.88,
+      rotateY: dirSign * 42,
+      duration: 0.11,
+      ease: "power2.in",
+      onComplete: () => {
+        appState.activeIndex = clamped;
+        updateActiveDiscTexture();
+        syncStageHUD();
+        populateDetailViewDOM();
+        if (imgEl) imgEl.src = nextRel.coverUrl;
+        if (codeEl) codeEl.textContent = nextRel.catalogCode;
+        if (titleEl) titleEl.textContent = nextRel.shortTitle;
+      }
+    },
+    0.32
+  );
+  tl.to(discEl, { scale: 1.16, rotateY: 0, duration: 0.16, ease: "back.out(2.1)" }, 0.43);
+  tl.to(discEl, { scale: 0.08, opacity: 0, x: -dirSign * 36, duration: 0.26, ease: "power3.in" }, 0.6);
 
   if (innerEl) {
-    tl.fromTo(innerEl, { opacity: 0.18, scale: 0.96, x: direction === "next" ? 36 : -36 }, { opacity: 1, scale: 1, x: 0, duration: 0.42, ease: "expo.out", clearProps: "transform" }, 0.58);
+    tl.fromTo(
+      innerEl,
+      { opacity: 0, scale: 0.975, x: dirSign * 52 },
+      { opacity: 1, scale: 1, x: 0, duration: 0.42, ease: "expo.out", clearProps: "transform" },
+      0.52
+    );
   }
 }
 

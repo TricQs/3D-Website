@@ -116,8 +116,14 @@ export default function DiscArchiveShowcase() {
   // Detail View Next / Prev Spinning Vinyl Bounce Transition State (NO 20% video overlay!)
   const [isDetailSwitching, setIsDetailSwitching] = useState<boolean>(false);
   const [bounceDiscRelease, setBounceDiscRelease] = useState<AnimeRelease | null>(null);
+  const [bounceTargetRelease, setBounceTargetRelease] = useState<AnimeRelease | null>(null);
   const bounceDiscRef = useRef<HTMLDivElement>(null);
   const bounceSpinRef = useRef<HTMLDivElement>(null);
+  const bounceBackdropRef = useRef<HTMLDivElement>(null);
+  const bounceBadgeRef = useRef<HTMLDivElement>(null);
+  const detailScrollRef = useRef<HTMLElement>(null);
+  const detailSwitchTlRef = useRef<gsap.core.Timeline | null>(null);
+  const prevDiveStateRef = useRef<"shelf" | "diving-in" | "detail" | "diving-out">("shelf");
 
   // Global full-window timeline hold & drag state
   const [isHoldingTimeline, setIsHoldingTimeline] = useState<boolean>(false);
@@ -235,6 +241,23 @@ export default function DiscArchiveShowcase() {
     }, 300);
     return () => clearTimeout(timer);
   }, [releases, safeIndex, loadCorsSafeMediaImages]);
+
+  // Pre-decode direct cover & banner URLs for adjacent releases so Detail View Next/Prev swaps instantaneously
+  useEffect(() => {
+    const neighbors = [releases[safeIndex], releases[safeIndex - 1], releases[safeIndex + 1]].filter(
+      (r): r is AnimeRelease => Boolean(r)
+    );
+    neighbors.forEach((rel) => {
+      if (rel.coverUrl) {
+        const cImg = new Image();
+        cImg.src = rel.coverUrl;
+      }
+      if (rel.bannerUrl) {
+        const bImg = new Image();
+        bImg.src = rel.bannerUrl;
+      }
+    });
+  }, [releases, safeIndex]);
 
   // Fetch direct creditless AnimeThemes .webm OP video for active disc's 20%-opacity spinning vinyl overlay
   useEffect(() => {
@@ -370,8 +393,9 @@ export default function DiscArchiveShowcase() {
   );
 
   /**
-   * INSIDE RELEASE DETAIL VIEW: Spinning Black Vinyl Disc Scale-In -> Elastic Bounce Swap -> Scale-Down Exit
-   * (NO 20% video layer on this transition disc — pure crisp glossy vinyl & anime center label!)
+   * INSIDE RELEASE DETAIL VIEW: Cinema-Grade Directional Glide + Spinning Black Vinyl Flip-Bounce
+   * - Single-pass unified choreography (eliminates post-complete useEffect double-reveal!)
+   * - Pure glossy 180g black vinyl & center label (NO 20% video overlay!)
    */
   const transitionDetailToIndex = useCallback(
     (nextIdx: number, direction: "next" | "prev") => {
@@ -383,28 +407,43 @@ export default function DiscArchiveShowcase() {
       const nextRel = releases[clamped];
       if (!currentRel || !nextRel) return;
 
+      detailSwitchTlRef.current?.kill();
       setIsDetailSwitching(true);
       setBounceDiscRelease(currentRel);
-      stopAllTrackPreviews(200);
+      setBounceTargetRelease(nextRel);
+      stopAllTrackPreviews(180);
       setPlayingTrackNum(null);
       setDetailMediaMode("key-visual");
       playBounceSwapSound(soundEnabled);
 
+      if (detailScrollRef.current && detailScrollRef.current.scrollTop > 0) {
+        detailScrollRef.current.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
       requestAnimationFrame(() => {
         const discEl = bounceDiscRef.current;
         const spinEl = bounceSpinRef.current;
+        const backdropEl = bounceBackdropRef.current;
+        const badgeEl = bounceBadgeRef.current;
         const detailEl = detailContainerRef.current;
+
         if (!discEl || !spinEl) {
           setActiveIndex(clamped);
           setIsDetailSwitching(false);
           setBounceDiscRelease(null);
+          setBounceTargetRelease(null);
           return;
         }
 
+        const dirSign = direction === "next" ? 1 : -1;
+
         const tl = gsap.timeline({
           onComplete: () => {
-            setIsDetailSwitching(false);
+            detailSwitchTlRef.current = null;
             setBounceDiscRelease(null);
+            setBounceTargetRelease(null);
+            setIsDetailSwitching(false);
+
             if (soundEnabled) {
               const tr = nextRel.tracks[0];
               if (tr) {
@@ -413,7 +452,7 @@ export default function DiscArchiveShowcase() {
                   trackKey: `${nextRel.id}::${tr.number}`,
                   youtubeId: tr.youtubeId,
                   useRealOstUrl: tr.previewUrl || nextRel.songPreviewUrl,
-                  fadeInMs: 520,
+                  fadeInMs: 480,
                   fadeOutPrevMs: 0,
                   onEnded: () => setPlayingTrackNum(null)
                 });
@@ -421,69 +460,157 @@ export default function DiscArchiveShowcase() {
             }
           }
         });
+        detailSwitchTlRef.current = tl;
+
+        // 1. Fade out outgoing Detail View completely (opacity -> 0) so DOM swap is 100% invisible
+        if (backdropEl) {
+          tl.fromTo(
+            backdropEl,
+            { opacity: 0 },
+            { opacity: 1, duration: 0.24, ease: "power2.out" },
+            0
+          );
+        }
 
         if (detailEl) {
           tl.to(
             detailEl,
             {
-              opacity: 0.18,
-              scale: 0.95,
-              x: direction === "next" ? -28 : 28,
-              duration: 0.28,
-              ease: "power2.in"
+              opacity: 0,
+              scale: 0.965,
+              x: -dirSign * 52,
+              duration: 0.26,
+              ease: "power3.in"
             },
             0
           );
         }
 
+        // 2. Sweep spinning black vinyl onto center stage along a tactile directional arc
         tl.fromTo(
           discEl,
-          { scale: 0.12, opacity: 0, y: 40 },
-          { scale: 1.05, opacity: 1, y: 0, duration: 0.34, ease: "back.out(1.45)" },
-          0
+          {
+            scale: 0.16,
+            opacity: 0,
+            x: dirSign * 72,
+            y: 24,
+            rotateY: dirSign * -28
+          },
+          {
+            scale: 1.04,
+            opacity: 1,
+            x: 0,
+            y: 0,
+            rotateY: 0,
+            duration: 0.34,
+            ease: "back.out(1.45)"
+          },
+          0.02
         );
+
+        if (badgeEl) {
+          tl.fromTo(
+            badgeEl,
+            { opacity: 0, y: 12, scale: 0.94 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "power3.out" },
+            0.1
+          );
+        }
+
         tl.fromTo(
           spinEl,
           { rotation: 0 },
-          { rotation: direction === "next" ? 420 : -420, duration: 0.92, ease: "power2.inOut" },
-          0
+          { rotation: dirSign * 520, duration: 0.88, ease: "power2.inOut" },
+          0.02
         );
 
+        // 3. Center tactile compression -> 3D flip-bounce swap to Next/Prev release while page is at opacity 0!
         tl.to(
           discEl,
           {
-            scale: 1.24,
-            duration: 0.13,
-            ease: "power2.out",
+            scale: 0.88,
+            rotateY: dirSign * 42,
+            duration: 0.11,
+            ease: "power2.in",
             onComplete: () => {
               setBounceDiscRelease(nextRel);
               setActiveIndex(clamped);
             }
           },
-          0.34
+          0.32
         );
-        tl.to(discEl, { scale: 0.92, duration: 0.12, ease: "power2.inOut" }, 0.47);
-        tl.to(discEl, { scale: 1.04, duration: 0.1, ease: "power2.out" }, 0.59);
 
         tl.to(
           discEl,
-          { scale: 0.08, opacity: 0, duration: 0.28, ease: "power3.in" },
-          0.69
+          {
+            scale: 1.16,
+            rotateY: 0,
+            duration: 0.16,
+            ease: "back.out(2.1)"
+          },
+          0.43
         );
+
+        // 4. Retract vinyl smoothly into center spindle while incoming Detail View glides in ONCE!
+        if (badgeEl) {
+          tl.to(
+            badgeEl,
+            { opacity: 0, y: -8, scale: 0.94, duration: 0.18, ease: "power2.in" },
+            0.58
+          );
+        }
+
+        tl.to(
+          discEl,
+          {
+            scale: 0.08,
+            opacity: 0,
+            x: -dirSign * 36,
+            duration: 0.26,
+            ease: "power3.in"
+          },
+          0.6
+        );
+
+        if (backdropEl) {
+          tl.to(backdropEl, { opacity: 0, duration: 0.26, ease: "power2.inOut" }, 0.6);
+        }
 
         if (detailEl) {
           tl.fromTo(
             detailEl,
-            { opacity: 0.18, scale: 0.96, x: direction === "next" ? 36 : -36 },
+            {
+              opacity: 0,
+              scale: 0.975,
+              x: dirSign * 52
+            },
             {
               opacity: 1,
               scale: 1,
               x: 0,
               duration: 0.42,
               ease: "expo.out",
-              clearProps: "transform"
+              clearProps: "transform",
+              onStart: () => {
+                // Sweep the newly mounted Rating Audit bars cleanly once during the incoming glide!
+                const bars = detailEl.querySelectorAll(".rating-bar-fill");
+                if (bars.length > 0) {
+                  gsap.fromTo(
+                    bars,
+                    { scaleX: 0 },
+                    {
+                      scaleX: 1,
+                      duration: 0.64,
+                      stagger: 0.055,
+                      ease: "power3.out",
+                      transformOrigin: "left center",
+                      overwrite: true
+                    }
+                  );
+                }
+              }
             },
-            0.58
+            0.52
           );
         }
       });
@@ -531,9 +658,12 @@ export default function DiscArchiveShowcase() {
     }
   }, [activeRelease, soundEnabled]);
 
-  // Choreographed GSAP Entrance & Animated Rating Bar Sweep inside Release Detail View
+  // Choreographed GSAP Entrance ONLY when initially diving in from the 3D Shelf
+  // (Never re-runs after Next/Prev completion, eliminating the double-load/double-appear glitch!)
   useEffect(() => {
-    if (diveState !== "detail" || !detailContainerRef.current || isDetailSwitching) return;
+    const justDivedIn = prevDiveStateRef.current !== "detail" && diveState === "detail";
+    prevDiveStateRef.current = diveState;
+    if (!justDivedIn || !detailContainerRef.current) return;
 
     const elements = detailContainerRef.current.querySelectorAll(".detail-stagger");
     gsap.fromTo(
@@ -565,7 +695,7 @@ export default function DiscArchiveShowcase() {
         }
       );
     }
-  }, [diveState, activeRelease?.id, isDetailSwitching]);
+  }, [diveState]);
 
   // Reverse GSAP Camera Dive back out through the spinning spindle hole
   const handleBackToShelf = useCallback(() => {
@@ -1193,17 +1323,25 @@ export default function DiscArchiveShowcase() {
 
         {/* ====================================================================
             3. LEFT & RIGHT EDGE SHELF NAVIGATION BUTTONS (← PREV / NEXT →)
+            (With expandable neighbor title peek pill & tactile arrow glide!)
             ==================================================================== */}
         <button
           type="button"
           onClick={() => selectReleaseIndex(safeIndex - 1)}
           disabled={safeIndex <= 0}
           aria-label="Previous Release"
-          className={`fixed left-2 sm:left-5 md:left-8 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-[#EAEAE8]/90 backdrop-blur-sm border border-[#181818]/30 shadow-md flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] hover:scale-105 disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 ${
+          className={`group fixed left-2 sm:left-5 md:left-8 top-1/2 -translate-y-1/2 z-20 h-9 sm:h-11 md:h-12 px-2.5 sm:px-3.5 rounded-full bg-[#EAEAE8]/90 backdrop-blur-md border border-[#181818]/30 shadow-md flex items-center gap-0 hover:gap-2.5 text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] disabled:opacity-25 disabled:pointer-events-none transition-all duration-300 ease-out active:scale-95 ${
             diveState === "shelf" ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
         >
-          <span className="text-base sm:text-lg leading-none font-semibold">←</span>
+          <span className="text-base sm:text-lg leading-none font-semibold transition-transform duration-200 group-hover:-translate-x-0.5">
+            ←
+          </span>
+          {releases[safeIndex - 1] && (
+            <span className="hidden lg:inline-block max-w-0 overflow-hidden opacity-0 group-hover:max-w-[170px] group-hover:opacity-100 transition-all duration-300 ease-out font-mono text-[10.5px] font-bold uppercase tracking-wider whitespace-nowrap">
+              {releases[safeIndex - 1].shortTitle}
+            </span>
+          )}
         </button>
 
         <button
@@ -1211,11 +1349,18 @@ export default function DiscArchiveShowcase() {
           onClick={() => selectReleaseIndex(safeIndex + 1)}
           disabled={safeIndex >= releases.length - 1}
           aria-label="Next Release"
-          className={`fixed right-2 sm:right-5 md:right-8 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-[#EAEAE8]/90 backdrop-blur-sm border border-[#181818]/30 shadow-md flex items-center justify-center text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] hover:scale-105 disabled:opacity-25 disabled:pointer-events-none transition-all active:scale-95 ${
+          className={`group fixed right-2 sm:right-5 md:right-8 top-1/2 -translate-y-1/2 z-20 h-9 sm:h-11 md:h-12 px-2.5 sm:px-3.5 rounded-full bg-[#EAEAE8]/90 backdrop-blur-md border border-[#181818]/30 shadow-md flex items-center gap-0 hover:gap-2.5 text-[#181818] hover:border-[#181818] hover:bg-[#181818] hover:text-[#FAF9F6] disabled:opacity-25 disabled:pointer-events-none transition-all duration-300 ease-out active:scale-95 ${
             diveState === "shelf" ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
         >
-          <span className="text-base sm:text-lg leading-none font-semibold">→</span>
+          {releases[safeIndex + 1] && (
+            <span className="hidden lg:inline-block max-w-0 overflow-hidden opacity-0 group-hover:max-w-[170px] group-hover:opacity-100 transition-all duration-300 ease-out font-mono text-[10.5px] font-bold uppercase tracking-wider whitespace-nowrap">
+              {releases[safeIndex + 1].shortTitle}
+            </span>
+          )}
+          <span className="text-base sm:text-lg leading-none font-semibold transition-transform duration-200 group-hover:translate-x-0.5">
+            →
+          </span>
         </button>
 
         {/* ====================================================================
@@ -1371,43 +1516,77 @@ export default function DiscArchiveShowcase() {
           ==================================================================== */}
       {diveState === "detail" && activeRelease && (
         <section
+          ref={detailScrollRef}
           aria-label="Anime Release Detail and Soundtrack Dossier"
-          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-[#EAEAE8]"
+          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto overflow-x-hidden bg-[#EAEAE8]"
         >
           {/* NEXT / PREV SPINNING VINYL DISC BOUNCE TRANSITION OVERLAY (PURE GLOSSY BLACK VINYL, NO 20% VIDEO!) */}
           {bounceDiscRelease && (
-            <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center">
+            <div
+              className="pointer-events-none fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col items-center justify-center gap-5"
+              style={{ perspective: "1100px" }}
+            >
+              {/* Subtle Frosted Studio Focus Veil */}
+              <div
+                ref={bounceBackdropRef}
+                style={{ opacity: 0 }}
+                className="absolute inset-0 bg-[#EAEAE8]/70 backdrop-blur-[3px]"
+              />
+
+              {/* 180g Glossy Obsidian Vinyl Disc (Starts invisible on frame 0 to prevent any mount flash) */}
               <div
                 ref={bounceDiscRef}
-                className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full shadow-[0_28px_70px_rgba(0,0,0,0.45)] flex items-center justify-center"
+                style={{ opacity: 0, transform: "scale(0.16)" }}
+                className="relative z-10 w-64 h-64 sm:w-80 sm:h-80 rounded-full shadow-[0_32px_80px_rgba(0,0,0,0.48)] flex items-center justify-center will-change-transform"
               >
                 <div
                   ref={bounceSpinRef}
-                  className="w-full h-full rounded-full relative flex items-center justify-center border-2 border-[#2A2A28]"
+                  className="w-full h-full rounded-full relative flex items-center justify-center border-[2.5px] border-[#2C2C2A]"
                   style={{
                     background:
-                      "conic-gradient(from 35deg, #111110 0deg, #272725 42deg, #111110 85deg, #111110 180deg, #272725 222deg, #111110 265deg, #111110 360deg)"
+                      "conic-gradient(from 32deg, #0D0D0C 0deg, #2E2E2B 38deg, #131312 76deg, #0D0D0C 145deg, #2B2B28 212deg, #131312 250deg, #0D0D0C 325deg, #0D0D0C 360deg)"
                   }}
                 >
-                  <div className="absolute inset-4 rounded-full border border-white/10" />
-                  <div className="absolute inset-8 rounded-full border border-white/10" />
-                  <div className="absolute inset-12 rounded-full border border-white/10" />
-                  <div className="absolute inset-16 rounded-full border border-white/10" />
+                  <div className="absolute inset-3 rounded-full border border-white/15" />
+                  <div className="absolute inset-6 rounded-full border border-white/10" />
+                  <div className="absolute inset-10 rounded-full border border-white/15" />
+                  <div className="absolute inset-14 rounded-full border border-white/10" />
+                  <div className="absolute inset-[72px] rounded-full border border-white/10" />
 
                   <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-[3px] border-[#E05A3A] shadow-inner flex items-center justify-center bg-[#181818]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
+                      key={bounceDiscRelease.id}
                       src={bounceDiscRelease.coverUrl}
                       alt={bounceDiscRelease.shortTitle}
-                      className="w-full h-full object-cover opacity-85"
+                      className="w-full h-full object-cover opacity-90"
                     />
-                    <div className="absolute inset-0 bg-[#141413]/40 flex flex-col items-center justify-between py-2.5 text-center font-mono text-[9px] sm:text-[10px] font-bold text-white">
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#141413]/55 via-transparent to-[#141413]/70 flex flex-col items-center justify-between py-2.5 text-center font-mono text-[9px] sm:text-[10px] font-bold text-white">
                       <span>{bounceDiscRelease.catalogCode}</span>
-                      <span className="truncate max-w-[90%]">{bounceDiscRelease.shortTitle}</span>
+                      <span className="truncate max-w-[88%]">{bounceDiscRelease.shortTitle}</span>
                     </div>
                     <div className="absolute w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EAEAE8] border-2 border-[#B8B9B4] shadow-inner" />
                   </div>
                 </div>
+              </div>
+
+              {/* Floating Editorial Swap Indicator Pill beneath Spinning Disc */}
+              <div
+                ref={bounceBadgeRef}
+                style={{ opacity: 0 }}
+                className="relative z-10 px-4 py-1.5 rounded-[3px] bg-[#181818] text-[#FAF9F6] border border-white/15 shadow-xl font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.16em] flex items-center gap-2.5"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#E05A3A] animate-pulse" />
+                <span>{bounceDiscRelease.catalogCode}</span>
+                <span className="text-white/40">—</span>
+                <span className="truncate max-w-[200px] sm:max-w-[260px]">
+                  {bounceTargetRelease && bounceDiscRelease.id !== bounceTargetRelease.id
+                    ? `${bounceDiscRelease.shortTitle} → ${bounceTargetRelease.shortTitle}`
+                    : bounceDiscRelease.titleEnglish}
+                </span>
+                <span className="text-[#E05A3A] tabular-nums">
+                  ★ {bounceDiscRelease.rating.toFixed(1)}
+                </span>
               </div>
             </div>
           )}
@@ -1460,17 +1639,39 @@ export default function DiscArchiveShowcase() {
                     type="button"
                     onClick={() => transitionDetailToIndex(safeIndex - 1, "prev")}
                     disabled={safeIndex <= 0 || isDetailSwitching}
-                    className="px-3.5 py-1.5 rounded-[2px] bg-white/60 border border-[#181818]/25 text-[#181818] font-semibold hover:bg-[#181818] hover:text-[#FAF9F6] hover:border-[#181818] disabled:opacity-30 transition-all active:scale-95"
+                    title={
+                      releases[safeIndex - 1]
+                        ? `Previous: ${releases[safeIndex - 1].titleEnglish}`
+                        : "Previous Release"
+                    }
+                    className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[2px] bg-white/75 border border-[#181818]/25 text-[#181818] font-semibold hover:bg-[#181818] hover:text-[#FAF9F6] hover:border-[#181818] disabled:opacity-30 disabled:pointer-events-none transition-all duration-200 active:scale-95"
                   >
-                    ← PREV
+                    <span className="transition-transform duration-200 group-hover:-translate-x-0.5">←</span>
+                    <span>PREV</span>
+                    {releases[safeIndex - 1] && (
+                      <span className="hidden md:inline text-[10px] opacity-65 group-hover:opacity-95 max-w-[96px] truncate">
+                        · {releases[safeIndex - 1].shortTitle}
+                      </span>
+                    )}
                   </button>
                   <button
                     type="button"
                     onClick={() => transitionDetailToIndex(safeIndex + 1, "next")}
                     disabled={safeIndex >= releases.length - 1 || isDetailSwitching}
-                    className="px-3.5 py-1.5 rounded-[2px] bg-white/60 border border-[#181818]/25 text-[#181818] font-semibold hover:bg-[#181818] hover:text-[#FAF9F6] hover:border-[#181818] disabled:opacity-30 transition-all active:scale-95"
+                    title={
+                      releases[safeIndex + 1]
+                        ? `Next: ${releases[safeIndex + 1].titleEnglish}`
+                        : "Next Release"
+                    }
+                    className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[2px] bg-white/75 border border-[#181818]/25 text-[#181818] font-semibold hover:bg-[#181818] hover:text-[#FAF9F6] hover:border-[#181818] disabled:opacity-30 disabled:pointer-events-none transition-all duration-200 active:scale-95"
                   >
-                    NEXT →
+                    {releases[safeIndex + 1] && (
+                      <span className="hidden md:inline text-[10px] opacity-65 group-hover:opacity-95 max-w-[96px] truncate">
+                        {releases[safeIndex + 1].shortTitle} ·
+                      </span>
+                    )}
+                    <span>NEXT</span>
+                    <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                   </button>
                 </div>
               </div>
@@ -1524,6 +1725,7 @@ export default function DiscArchiveShowcase() {
                     <div key="key-visual" className="w-full h-full relative group animate-tabMorph">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
+                        key={activeRelease.id}
                         src={activeRelease.coverUrl}
                         alt={activeRelease.titleEnglish}
                         className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
@@ -1628,6 +1830,7 @@ export default function DiscArchiveShowcase() {
                     <div className="mb-5 w-full h-32 sm:h-40 rounded-[3px] overflow-hidden border border-[#181818]/15 relative shadow-sm group bg-[#181818]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
+                        key={activeRelease.id}
                         src={activeRelease.bannerUrl}
                         alt={`${activeRelease.titleEnglish} Wallpaper`}
                         className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
